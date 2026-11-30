@@ -1,0 +1,18 @@
+{
+ "items": {
+  "attpauwe@live-matched": {
+   "first_window_ms": 1796017200000,
+   "on_time": false
+  },
+  "attpauwe@live-strict": {
+   "first_window_ms": 1796022000000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "items.jsonl": "3cfe97f28bd58eeeff3c973dc4ee78900311e11ebbfbad343faed7e427afa6a0"
+ },
+ "record_sha256": "29974ef1d955be3b2a195f46449689f07ff7c5400239f44bb1706f877be89068",
+ "sealed_ms": 1796017439102
+}
