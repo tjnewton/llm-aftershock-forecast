@@ -4840,3 +4840,189 @@
 {"events": 1, "kind": "poll", "poll_ms": 1795943027165, "since_ms": 1795942427152}
 {"events": 1, "kind": "poll", "poll_ms": 1795943627178, "since_ms": 1795943027165}
 {"events": 1, "kind": "poll", "poll_ms": 1795944227192, "since_ms": 1795943627178}
+{"events": 1, "kind": "poll", "poll_ms": 1795944827206, "since_ms": 1795944227192}
+{"events": 1, "kind": "poll", "poll_ms": 1795945427219, "since_ms": 1795944827206}
+{"events": 1, "kind": "poll", "poll_ms": 1795946027234, "since_ms": 1795945427219}
+{"events": 1, "kind": "poll", "poll_ms": 1795946627247, "since_ms": 1795946027234}
+{"events": 1, "kind": "poll", "poll_ms": 1795947227260, "since_ms": 1795946627247}
+{"events": 1, "kind": "poll", "poll_ms": 1795947827273, "since_ms": 1795947227260}
+{"events": 1, "kind": "poll", "poll_ms": 1795948427286, "since_ms": 1795947827273}
+{"events": 1, "kind": "poll", "poll_ms": 1795949027300, "since_ms": 1795948427286}
+{"events": 1, "kind": "poll", "poll_ms": 1795949627313, "since_ms": 1795949027300}
+{"events": 1, "kind": "poll", "poll_ms": 1795950227326, "since_ms": 1795949627313}
+{"events": 1, "kind": "poll", "poll_ms": 1795950827339, "since_ms": 1795950227326}
+{"events": 2, "kind": "poll", "poll_ms": 1795951427354, "since_ms": 1795950827339}
+{"events": 2, "kind": "poll", "poll_ms": 1795952027371, "since_ms": 1795951427354}
+{"events": 2, "kind": "poll", "poll_ms": 1795952627388, "since_ms": 1795952027371}
+{"backlog": false, "detect_latency_s": 186.636, "event_id": "ci41581136", "fetch_s": 2.7995493412017822, "inclusion": "included", "index_ms": 1795952440752, "key": "ci41581136", "kind": "detection", "mag": 5.01, "matched_update_ms": 1795952434996, "net": "ci", "pipeline": "prospective", "poll_ms": 1795952627388, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1795952434996}
+{"events": 2, "kind": "poll", "poll_ms": 1795953227404, "since_ms": 1795952627388}
+{"events": 2, "kind": "poll", "poll_ms": 1795953827420, "since_ms": 1795953227404}
+{"events": 3, "kind": "poll", "poll_ms": 1795954427436, "since_ms": 1795953827420}
+{"backlog": false, "detect_latency_s": 495.84, "event_id": "us6000ud73", "fetch_s": 2.985297441482544, "inclusion": "included", "index_ms": 1795953931596, "key": "us6000ud73", "kind": "detection", "mag": 5, "matched_update_ms": 1795953925484, "net": "us", "pipeline": "prospective", "poll_ms": 1795954427436, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1795953925484}
+{"events": 3, "kind": "poll", "poll_ms": 1795955027450, "since_ms": 1795954427436}
+{"events": 2, "kind": "poll", "poll_ms": 1795955627464, "since_ms": 1795955027450}
+{"events": 2, "kind": "poll", "poll_ms": 1795956227477, "since_ms": 1795955627464}
+{"events": 2, "kind": "poll", "poll_ms": 1795956827490, "since_ms": 1795956227477}
+{"events": 2, "kind": "poll", "poll_ms": 1795957427503, "since_ms": 1795956827490}
+{"events": 2, "kind": "poll", "poll_ms": 1795958027517, "since_ms": 1795957427503}
+{"events": 1, "kind": "poll", "poll_ms": 1795958627530, "since_ms": 1795958027517}
+{"events": 1, "kind": "poll", "poll_ms": 1795959227544, "since_ms": 1795958627530}
+{"events": 1, "kind": "poll", "poll_ms": 1795959827557, "since_ms": 1795959227544}
+{"events": 1, "kind": "poll", "poll_ms": 1795960427571, "since_ms": 1795959827557}
+{"events": 1, "kind": "poll", "poll_ms": 1795961027584, "since_ms": 1795960427571}
+{"events": 1, "kind": "poll", "poll_ms": 1795961627597, "since_ms": 1795961027584}
+{"events": 1, "kind": "poll", "poll_ms": 1795962227616, "since_ms": 1795961627597}
+{"events": 1, "kind": "poll", "poll_ms": 1795962827630, "since_ms": 1795962227616}
+{"events": 1, "kind": "poll", "poll_ms": 1795963427644, "since_ms": 1795962827630}
+{"events": 1, "kind": "poll", "poll_ms": 1795964027657, "since_ms": 1795963427644}
+{"events": 1, "kind": "poll", "poll_ms": 1795964627670, "since_ms": 1795964027657}
+{"events": 1, "kind": "poll", "poll_ms": 1795965227683, "since_ms": 1795964627670}
+{"events": 1, "kind": "poll", "poll_ms": 1795965827696, "since_ms": 1795965227683}
+{"events": 1, "kind": "poll", "poll_ms": 1795966427709, "since_ms": 1795965827696}
+{"events": 1, "kind": "poll", "poll_ms": 1795967027723, "since_ms": 1795966427709}
+{"events": 1, "kind": "poll", "poll_ms": 1795967627736, "since_ms": 1795967027723}
+{"events": 1, "kind": "poll", "poll_ms": 1795968227749, "since_ms": 1795967627736}
+{"events": 1, "kind": "poll", "poll_ms": 1795968827763, "since_ms": 1795968227749}
+{"events": 1, "kind": "poll", "poll_ms": 1795969427776, "since_ms": 1795968827763}
+{"events": 1, "kind": "poll", "poll_ms": 1795970027789, "since_ms": 1795969427776}
+{"events": 3, "kind": "poll", "poll_ms": 1795970627803, "since_ms": 1795970027789}
+{"backlog": false, "detect_latency_s": 540.394, "event_id": "us7000tz1c", "inclusion": "magnitude", "index_ms": 1795970087409, "key": "us7000tz1c", "kind": "detection", "mag": 4.2, "net": "us", "pipeline": "prospective", "poll_ms": 1795970627803, "superseded": false, "tier": null, "update_ms": 1795970082758}
+{"events": 3, "kind": "poll", "poll_ms": 1795971227817, "since_ms": 1795970627803}
+{"events": 3, "kind": "poll", "poll_ms": 1795971827830, "since_ms": 1795971227817}
+{"events": 3, "kind": "poll", "poll_ms": 1795972427847, "since_ms": 1795971827830}
+{"events": 3, "kind": "poll", "poll_ms": 1795973027860, "since_ms": 1795972427847}
+{"events": 3, "kind": "poll", "poll_ms": 1795973627903, "since_ms": 1795973027860}
+{"events": 3, "kind": "poll", "poll_ms": 1795974227916, "since_ms": 1795973627903}
+{"answers_sha256": "b5e7afe43513cf3edf2c1291950a2bd630701e9778df785a426845158302e2d8", "backlog": false, "baselines_s": 15.993176460266113, "baselines_sha256": "bdcc94bf355caf6b22755ba4345e76b7ac24c67c3fadac67acc459a1976a060a", "build_s": 0.4787764549255371, "detect_latency_s": 190.886, "event_id": "ci41581136", "fetch_s": 2.615774154663086, "inclusion": "included", "index_ms": 1795974037030, "key": "ci41581136", "kind": "detection", "mag": 5.01, "matched_first_ms": 1795974000000, "matched_margin_s": -232.331, "matched_update_ms": 1795974031327, "net": "ci", "pipeline": "prospective", "poll_ms": 1795974227916, "published": {"answers": {"branch": "live-test", "commit": "c95bc202e28731d6d49bda88c57d77267ea6478c", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "186878efb7f4d8edb5142b1487d1295e445346c1", "pushed_ms": 1795974237154, "repo": "tjnewton/llm-aftershock-forecast"}, "baselines": {"branch": "live-test", "commit": "4db7d8ee3dc32c43cd34353b517ec7fb7dc06f44", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "79164dc84a2ce56fb9f07606f5d0d422217a467d", "pushed_ms": 1795974253838, "repo": "tjnewton/llm-aftershock-forecast"}}, "slot": "1d", "strict_margin_s": 4567.669, "superseded": false, "tier": "primary", "update_ms": 1795974031327}
+{"commit": "c95bc202e28731d6d49bda88c57d77267ea6478c", "kind": "receipt", "matched_receipt_margin_s": -236.0, "pushed_ms": 1795974237154, "receipt_lag_s": -1.154, "receipt_ms": 1795974236000, "rel": "ci41581136/1795974031327", "source": "api.github.com/repos/tjnewton/llm-aftershock-forecast/activity (push to live-test)"}
+{"events": 1, "kind": "poll", "poll_ms": 1795974827947, "since_ms": 1795974227916}
+{"events": 1, "kind": "poll", "poll_ms": 1795975427961, "since_ms": 1795974827947}
+{"events": 1, "kind": "poll", "poll_ms": 1795976027973, "since_ms": 1795975427961}
+{"events": 1, "kind": "poll", "poll_ms": 1795976627987, "since_ms": 1795976027973}
+{"events": 1, "kind": "poll", "poll_ms": 1795977227999, "since_ms": 1795976627987}
+{"events": 1, "kind": "poll", "poll_ms": 1795977828013, "since_ms": 1795977227999}
+{"events": 1, "kind": "poll", "poll_ms": 1795978428026, "since_ms": 1795977828013}
+{"events": 1, "kind": "poll", "poll_ms": 1795979028039, "since_ms": 1795978428026}
+{"events": 1, "kind": "poll", "poll_ms": 1795979628052, "since_ms": 1795979028039}
+{"events": 1, "kind": "poll", "poll_ms": 1795980228065, "since_ms": 1795979628052}
+{"events": 1, "kind": "poll", "poll_ms": 1795980828079, "since_ms": 1795980228065}
+{"events": 1, "kind": "poll", "poll_ms": 1795981428096, "since_ms": 1795980828079}
+{"events": 1, "kind": "poll", "poll_ms": 1795982028109, "since_ms": 1795981428096}
+{"events": 1, "kind": "poll", "poll_ms": 1795982628122, "since_ms": 1795982028109}
+{"events": 1, "kind": "poll", "poll_ms": 1795983228135, "since_ms": 1795982628122}
+{"events": 2, "kind": "poll", "poll_ms": 1795983828149, "since_ms": 1795983228135}
+{"events": 2, "kind": "poll", "poll_ms": 1795984428164, "since_ms": 1795983828149}
+{"events": 2, "kind": "poll", "poll_ms": 1795985028178, "since_ms": 1795984428164}
+{"events": 2, "kind": "poll", "poll_ms": 1795985628192, "since_ms": 1795985028178}
+{"events": 2, "kind": "poll", "poll_ms": 1795986228206, "since_ms": 1795985628192}
+{"events": 2, "kind": "poll", "poll_ms": 1795986828219, "since_ms": 1795986228206}
+{"events": 3, "kind": "poll", "poll_ms": 1795987428243, "since_ms": 1795986828219}
+{"events": 2, "kind": "poll", "poll_ms": 1795988028256, "since_ms": 1795987428243}
+{"events": 3, "kind": "poll", "poll_ms": 1795988628269, "since_ms": 1795988028256}
+{"backlog": false, "detect_latency_s": 281.984, "event_id": "us6000ubw3", "fetch_s": 2.8738558292388916, "inclusion": "included", "index_ms": 1795988346285, "key": "us6000ubw3", "kind": "detection", "mag": 5.2, "matched_update_ms": 1795988340814, "net": "us", "pipeline": "prospective", "poll_ms": 1795988628269, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1795988340814}
+{"events": 3, "kind": "poll", "poll_ms": 1795989228283, "since_ms": 1795988628269}
+{"events": 3, "kind": "poll", "poll_ms": 1795989828296, "since_ms": 1795989228283}
+{"events": 3, "kind": "poll", "poll_ms": 1795990428310, "since_ms": 1795989828296}
+{"events": 3, "kind": "poll", "poll_ms": 1795991028323, "since_ms": 1795990428310}
+{"events": 2, "kind": "poll", "poll_ms": 1795991628336, "since_ms": 1795991028323}
+{"events": 3, "kind": "poll", "poll_ms": 1795992228350, "since_ms": 1795991628336}
+{"events": 3, "kind": "poll", "poll_ms": 1795992828364, "since_ms": 1795992228350}
+{"events": 3, "kind": "poll", "poll_ms": 1795993428377, "since_ms": 1795992828364}
+{"events": 3, "kind": "poll", "poll_ms": 1795994028390, "since_ms": 1795993428377}
+{"events": 3, "kind": "poll", "poll_ms": 1795994628404, "since_ms": 1795994028390}
+{"events": 3, "kind": "poll", "poll_ms": 1795995228417, "since_ms": 1795994628404}
+{"events": 3, "kind": "poll", "poll_ms": 1795995828430, "since_ms": 1795995228417}
+{"events": 2, "kind": "poll", "poll_ms": 1795996428443, "since_ms": 1795995828430}
+{"events": 1, "kind": "poll", "poll_ms": 1795997028457, "since_ms": 1795996428443}
+{"events": 1, "kind": "poll", "poll_ms": 1795997628470, "since_ms": 1795997028457}
+{"events": 1, "kind": "poll", "poll_ms": 1795998228483, "since_ms": 1795997628470}
+{"events": 1, "kind": "poll", "poll_ms": 1795998828496, "since_ms": 1795998228483}
+{"events": 3, "kind": "poll", "poll_ms": 1795999428510, "since_ms": 1795998828496}
+{"events": 3, "kind": "poll", "poll_ms": 1796000028523, "since_ms": 1795999428510}
+{"events": 3, "kind": "poll", "poll_ms": 1796000628537, "since_ms": 1796000028523}
+{"events": 3, "kind": "poll", "poll_ms": 1796001228551, "since_ms": 1796000628537}
+{"events": 3, "kind": "poll", "poll_ms": 1796001828567, "since_ms": 1796001228551}
+{"events": 3, "kind": "poll", "poll_ms": 1796002428580, "since_ms": 1796001828567}
+{"events": 3, "kind": "poll", "poll_ms": 1796003028594, "since_ms": 1796002428580}
+{"events": 1, "kind": "poll", "poll_ms": 1796003628607, "since_ms": 1796003028594}
+{"events": 1, "kind": "poll", "poll_ms": 1796004228620, "since_ms": 1796003628607}
+{"events": 1, "kind": "poll", "poll_ms": 1796004828634, "since_ms": 1796004228620}
+{"events": 1, "kind": "poll", "poll_ms": 1796005428647, "since_ms": 1796004828634}
+{"events": 2, "kind": "poll", "poll_ms": 1796006028660, "since_ms": 1796005428647}
+{"backlog": false, "detect_latency_s": 32.21, "event_id": "us7000tywi", "fetch_s": 2.894245147705078, "inclusion": "included", "index_ms": 1796005996450, "key": "us7000tywi", "kind": "detection", "mag": 5.8, "matched_update_ms": 1796005989803, "net": "us", "pipeline": "prospective", "poll_ms": 1796006028660, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796005989803}
+{"events": 2, "kind": "poll", "poll_ms": 1796006628674, "since_ms": 1796006028660}
+{"events": 2, "kind": "poll", "poll_ms": 1796007228687, "since_ms": 1796006628674}
+{"events": 2, "kind": "poll", "poll_ms": 1796007828701, "since_ms": 1796007228687}
+{"events": 2, "kind": "poll", "poll_ms": 1796008428714, "since_ms": 1796007828701}
+{"events": 2, "kind": "poll", "poll_ms": 1796009028727, "since_ms": 1796008428714}
+{"events": 3, "kind": "poll", "poll_ms": 1796009628740, "since_ms": 1796009028727}
+{"answers_sha256": "b68011f0100ca276fefb67dc7ddbf85c98ffa04145e5cd59062b2fecb0c33686", "backlog": false, "baselines_s": 25.480666637420654, "baselines_sha256": "992a8227a6440c4175b565b1e98777a00671bb1d84d2b71a65bf74141689ab40", "build_s": 0.13584041595458984, "detect_latency_s": 345.639, "event_id": "us6000uee5", "fetch_s": 2.7158193588256836, "inclusion": "included", "index_ms": 1796009283101, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_first_ms": 1796008800000, "matched_margin_s": -839.522, "matched_update_ms": 1796009276952, "net": "us", "pipeline": "prospective", "poll_ms": 1796009628740, "published": {"answers": {"branch": "live-test", "commit": "572cfae702607a39aa501f38eb4763d2c4050650", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "d052c7094335cd4beadcb422a24542a5a935f43f", "pushed_ms": 1796009644051, "repo": "tjnewton/llm-aftershock-forecast"}, "baselines": {"branch": "live-test", "commit": "ccbc25acc93b131b8ec732a5cf452807d8e023c3", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "542be38a5b2b5c83786423e7a8b87fe755d690d6", "pushed_ms": 1796009664670, "repo": "tjnewton/llm-aftershock-forecast"}}, "slot": "first", "strict_margin_s": 5160.478, "superseded": false, "tier": "primary", "update_ms": 1796009276952}
+{"commit": "572cfae702607a39aa501f38eb4763d2c4050650", "kind": "receipt", "matched_receipt_margin_s": -843.0, "pushed_ms": 1796009644051, "receipt_lag_s": -1.051, "receipt_ms": 1796009643000, "rel": "us6000uee5/1796009276952", "source": "api.github.com/repos/tjnewton/llm-aftershock-forecast/activity (push to live-test)"}
+{"events": 2, "kind": "poll", "poll_ms": 1796010228753, "since_ms": 1796009628740}
+{"events": 2, "kind": "poll", "poll_ms": 1796010828766, "since_ms": 1796010228753}
+{"backlog": false, "detect_latency_s": 354.995, "event_id": "us6000uee5", "fetch_s": 2.5998847484588623, "inclusion": "included", "index_ms": 1796010473771, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796010468089, "net": "us", "pipeline": "prospective", "poll_ms": 1796010828766, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796010468089}
+{"events": 2, "kind": "poll", "poll_ms": 1796011428797, "since_ms": 1796010828766}
+{"events": 2, "kind": "poll", "poll_ms": 1796012028810, "since_ms": 1796011428797}
+{"backlog": false, "detect_latency_s": 456.734, "event_id": "us6000uee5", "fetch_s": 2.8491687774658203, "inclusion": "included", "index_ms": 1796011572076, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796011566804, "net": "us", "pipeline": "prospective", "poll_ms": 1796012028810, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796011566804}
+{"events": 3, "kind": "poll", "poll_ms": 1796012628823, "since_ms": 1796012028810}
+{"events": 3, "kind": "poll", "poll_ms": 1796013228837, "since_ms": 1796012628823}
+{"events": 3, "kind": "poll", "poll_ms": 1796013828849, "since_ms": 1796013228837}
+{"events": 3, "kind": "poll", "poll_ms": 1796014428863, "since_ms": 1796013828849}
+{"events": 3, "kind": "poll", "poll_ms": 1796015028876, "since_ms": 1796014428863}
+{"events": 4, "kind": "poll", "poll_ms": 1796015628890, "since_ms": 1796015028876}
+{"backlog": false, "detect_latency_s": 450.821, "event_id": "nc75462637", "fetch_s": 2.887765645980835, "inclusion": "included", "index_ms": 1796015178069, "key": "nc75462637", "kind": "detection", "mag": 4.96, "matched_update_ms": 1796015171837, "net": "nc", "pipeline": "prospective", "poll_ms": 1796015628890, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "secondary", "update_ms": 1796015171837}
+{"events": 4, "kind": "poll", "poll_ms": 1796016228903, "since_ms": 1796015628890}
+{"backlog": false, "detect_latency_s": 360.36, "event_id": "us6000uee5", "fetch_s": 2.6321966648101807, "inclusion": "included", "index_ms": 1796015868543, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796015864147, "net": "us", "pipeline": "prospective", "poll_ms": 1796016228903, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796015864147}
+{"events": 3, "kind": "poll", "poll_ms": 1796016828917, "since_ms": 1796016228903}
+{"events": 5, "kind": "poll", "poll_ms": 1796017428932, "since_ms": 1796016828917}
+{"answers_sha256": "29974ef1d955be3b2a195f46449689f07ff7c5400239f44bb1706f877be89068", "backlog": false, "baselines_s": 15.612245321273804, "baselines_sha256": "22c6539646143a1af82e811b432e18164d2b545a2b5bbc2651546732edade1df", "build_s": 0.10512638092041016, "detect_latency_s": 110.344, "event_id": "attpauwe", "fetch_s": 2.6144042015075684, "inclusion": "included", "index_ms": 1796017318588, "key": "attpauwe", "kind": "detection", "mag": 5.5, "matched_first_ms": 1796017200000, "matched_margin_s": -239.102, "matched_update_ms": 1796017313573, "net": "at", "pipeline": "prospective", "poll_ms": 1796017428932, "published": {"answers": {"branch": "live-test", "commit": "d2de1754a84afc3c704c12f215fa1c4474aea7af", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "f6dbec1effd013e60de4f398b907a92b642a8f6d", "pushed_ms": 1796017443125, "repo": "tjnewton/llm-aftershock-forecast"}, "baselines": {"branch": "live-test", "commit": "1d70d83701ec048dab0f6111589f593b9289663f", "ots": {"https://a.pool.eternitywall.com": "pending", "https://a.pool.opentimestamps.org": "pending", "https://b.pool.opentimestamps.org": "pending"}, "ots_commit": "eee32c15dbdba46b47169a0d213f71dd9e695c80", "pushed_ms": 1796017460048, "repo": "tjnewton/llm-aftershock-forecast"}}, "slot": "first", "strict_margin_s": 4560.898, "superseded": false, "tier": "primary", "update_ms": 1796017313573}
+{"backlog": false, "detect_latency_s": 142.83, "event_id": "us6000uee5", "fetch_s": 2.8179125785827637, "inclusion": "included", "index_ms": 1796017286102, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796017280967, "net": "us", "pipeline": "prospective", "poll_ms": 1796017428932, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796017280967}
+{"commit": "d2de1754a84afc3c704c12f215fa1c4474aea7af", "kind": "receipt", "matched_receipt_margin_s": -242.0, "pushed_ms": 1796017443125, "receipt_lag_s": -1.125, "receipt_ms": 1796017442000, "rel": "attpauwe/1796017313573", "source": "api.github.com/repos/tjnewton/llm-aftershock-forecast/activity (push to live-test)"}
+{"events": 5, "kind": "poll", "poll_ms": 1796018028947, "since_ms": 1796017428932}
+{"events": 5, "kind": "poll", "poll_ms": 1796018628962, "since_ms": 1796018028947}
+{"backlog": false, "detect_latency_s": 107.587, "event_id": "attpauwe", "fetch_s": 2.6111857891082764, "inclusion": "included", "index_ms": 1796018521375, "key": "attpauwe", "kind": "detection", "mag": 5.5, "matched_update_ms": 1796018516260, "net": "at", "pipeline": "prospective", "poll_ms": 1796018628962, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796018516260}
+{"events": 5, "kind": "poll", "poll_ms": 1796019228979, "since_ms": 1796018628962}
+{"events": 4, "kind": "poll", "poll_ms": 1796019829001, "since_ms": 1796019228979}
+{"backlog": false, "detect_latency_s": 103.98, "event_id": "attpauwe", "fetch_s": 2.7128405570983887, "inclusion": "included", "index_ms": 1796019725021, "key": "attpauwe", "kind": "detection", "mag": 5.5, "matched_update_ms": 1796019719589, "net": "at", "pipeline": "prospective", "poll_ms": 1796019829001, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796019719589}
+{"events": 4, "kind": "poll", "poll_ms": 1796020429015, "since_ms": 1796019829001}
+{"events": 4, "kind": "poll", "poll_ms": 1796021029029, "since_ms": 1796020429015}
+{"events": 3, "kind": "poll", "poll_ms": 1796021629042, "since_ms": 1796021029029}
+{"events": 4, "kind": "poll", "poll_ms": 1796022229057, "since_ms": 1796021629042}
+{"backlog": false, "detect_latency_s": 264.684, "event_id": "nc75468702", "fetch_s": 3.368067741394043, "inclusion": "included", "index_ms": 1796021964373, "key": "nc75468702", "kind": "detection", "mag": 4.98, "matched_update_ms": 1796021960344, "net": "nc", "pipeline": "prospective", "poll_ms": 1796022229057, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796021960344}
+{"events": 4, "kind": "poll", "poll_ms": 1796022829070, "since_ms": 1796022229057}
+{"events": 4, "kind": "poll", "poll_ms": 1796023429084, "since_ms": 1796022829070}
+{"backlog": false, "detect_latency_s": 351.264, "event_id": "us6000uee5", "fetch_s": 2.530306339263916, "inclusion": "included", "index_ms": 1796023077820, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796023074107, "net": "us", "pipeline": "prospective", "poll_ms": 1796023429084, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796023074107}
+{"events": 3, "kind": "poll", "poll_ms": 1796024029098, "since_ms": 1796023429084}
+{"events": 3, "kind": "poll", "poll_ms": 1796024629112, "since_ms": 1796024029098}
+{"backlog": false, "detect_latency_s": 564.912, "event_id": "us6000uee5", "fetch_s": 2.6320960521698, "inclusion": "included", "index_ms": 1796024064200, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796024058602, "net": "us", "pipeline": "prospective", "poll_ms": 1796024629112, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796024058602}
+{"events": 4, "kind": "poll", "poll_ms": 1796025229125, "since_ms": 1796024629112}
+{"backlog": false, "detect_latency_s": 173.297, "event_id": "us6000ude6", "inclusion": "magnitude", "index_ms": 1796025055828, "key": "us6000ude6", "kind": "detection", "mag": 4.1, "net": "us", "pipeline": "prospective", "poll_ms": 1796025229125, "superseded": false, "tier": null, "update_ms": 1796025051091}
+{"events": 4, "kind": "poll", "poll_ms": 1796025829138, "since_ms": 1796025229125}
+{"events": 3, "kind": "poll", "poll_ms": 1796026429193, "since_ms": 1796025829138}
+{"events": 3, "kind": "poll", "poll_ms": 1796027029206, "since_ms": 1796026429193}
+{"events": 3, "kind": "poll", "poll_ms": 1796027629219, "since_ms": 1796027029206}
+{"events": 3, "kind": "poll", "poll_ms": 1796028229232, "since_ms": 1796027629219}
+{"events": 2, "kind": "poll", "poll_ms": 1796028829246, "since_ms": 1796028229232}
+{"events": 1, "kind": "poll", "poll_ms": 1796029429261, "since_ms": 1796028829246}
+{"events": 1, "kind": "poll", "poll_ms": 1796030029275, "since_ms": 1796029429261}
+{"events": 2, "kind": "poll", "poll_ms": 1796030629288, "since_ms": 1796030029275}
+{"backlog": false, "detect_latency_s": 359.024, "event_id": "us6000uee5", "fetch_s": 3.05108904838562, "inclusion": "included", "index_ms": 1796030270264, "key": "us6000uee5", "kind": "detection", "mag": 7.4, "matched_update_ms": 1796030266309, "net": "us", "pipeline": "prospective", "poll_ms": 1796030629288, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796030266309}
+{"events": 2, "kind": "poll", "poll_ms": 1796031229301, "since_ms": 1796030629288}
+{"events": 2, "kind": "poll", "poll_ms": 1796031829314, "since_ms": 1796031229301}
+{"events": 2, "kind": "poll", "poll_ms": 1796032429327, "since_ms": 1796031829314}
+{"events": 2, "kind": "poll", "poll_ms": 1796033029340, "since_ms": 1796032429327}
+{"events": 2, "kind": "poll", "poll_ms": 1796033629354, "since_ms": 1796033029340}
+{"events": 2, "kind": "poll", "poll_ms": 1796034229367, "since_ms": 1796033629354}
+{"events": 1, "kind": "poll", "poll_ms": 1796034829380, "since_ms": 1796034229367}
+{"events": 1, "kind": "poll", "poll_ms": 1796035429394, "since_ms": 1796034829380}
+{"events": 1, "kind": "poll", "poll_ms": 1796036029408, "since_ms": 1796035429394}
+{"events": 1, "kind": "poll", "poll_ms": 1796036629421, "since_ms": 1796036029408}
+{"events": 1, "kind": "poll", "poll_ms": 1796037229443, "since_ms": 1796036629421}
+{"events": 1, "kind": "poll", "poll_ms": 1796037829456, "since_ms": 1796037229443}
+{"events": 1, "kind": "poll", "poll_ms": 1796038429469, "since_ms": 1796037829456}
+{"events": 1, "kind": "poll", "poll_ms": 1796039029490, "since_ms": 1796038429469}
+{"events": 1, "kind": "poll", "poll_ms": 1796039629506, "since_ms": 1796039029490}
+{"events": 1, "kind": "poll", "poll_ms": 1796040229520, "since_ms": 1796039629506}
+{"events": 2, "kind": "poll", "poll_ms": 1796040829533, "since_ms": 1796040229520}
+{"backlog": false, "detect_latency_s": 509.468, "event_id": "us6000ud73", "fetch_s": 2.8052592277526855, "inclusion": "included", "index_ms": 1796040320065, "key": "us6000ud73", "kind": "detection", "mag": 5, "matched_update_ms": 1796040314696, "net": "us", "pipeline": "prospective", "poll_ms": 1796040829533, "skipped": "not a scheduled version (ADR 0004)", "slot": null, "superseded": false, "tier": "primary", "update_ms": 1796040314696}
+{"events": 2, "kind": "poll", "poll_ms": 1796041429546, "since_ms": 1796040829533}
