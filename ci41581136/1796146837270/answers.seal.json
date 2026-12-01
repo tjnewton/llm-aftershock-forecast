@@ -1,0 +1,18 @@
+{
+ "items": {
+  "ci41581136@live-matched": {
+   "first_window_ms": 1796148000000,
+   "on_time": true
+  },
+  "ci41581136@live-strict": {
+   "first_window_ms": 1796151600000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "items.jsonl": "8e4b71fac5c1efb4837267d6db35bbfef0f4ce247cad97d960f2d8af900397cb"
+ },
+ "record_sha256": "b814ca5fbde57dceb936fcf81f56467bcdbf509813063321a47df0decbc6c912",
+ "sealed_ms": 1796146989208
+}
