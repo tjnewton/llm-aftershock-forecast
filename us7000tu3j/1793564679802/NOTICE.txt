@@ -1,0 +1,4 @@
+Research forecasts from the llm-aftershock-forecast study (docs/preregistration-v2.md on
+post-submission), released after every forecast window of this issue closed. They are not
+official forecasts and must not be used as such; official aftershock forecasts come from
+the USGS.
