@@ -1,0 +1,18 @@
+{
+ "items": {
+  "aka2026xuzgkh@live-matched": {
+   "first_window_ms": 1796181000000,
+   "on_time": false
+  },
+  "aka2026xuzgkh@live-strict": {
+   "first_window_ms": 1796184000000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "items.jsonl": "bed8fbc04a11120be48ce69f9f1d8d3e50b3f98c1f5506ccf7e7fbb7ec212d6b"
+ },
+ "record_sha256": "c1715fa2e50d096229c44effe2e3fb6ecba6c3c9b82868cfc4d42068e867b9d9",
+ "sealed_ms": 1796181793821
+}
