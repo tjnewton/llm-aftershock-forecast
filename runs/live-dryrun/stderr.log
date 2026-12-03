@@ -28,4 +28,4 @@ Traceback (most recent call last):
     first = [v["first_window_ms"] for i, v in seal["items"].items()
                                               ~~~~^^^^^^^^^
 KeyError: 'items'
-^C^C
+^C^C^C
