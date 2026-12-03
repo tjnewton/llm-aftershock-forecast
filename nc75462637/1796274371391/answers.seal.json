@@ -1,0 +1,18 @@
+{
+ "items": {
+  "nc75462637@live-matched": {
+   "first_window_ms": 1796274000000,
+   "on_time": false
+  },
+  "nc75462637@live-strict": {
+   "first_window_ms": 1796277600000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "items.jsonl": "a16829cec6db26d71e0294bfb5db8bcfe4b710b4cc255be63385018c2b83bad2"
+ },
+ "record_sha256": "9e6300d3d2cb88893a6e2edfda563513f2634a4c5c88700a232048845a4d1909",
+ "sealed_ms": 1796274793012
+}
