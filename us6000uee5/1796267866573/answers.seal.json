@@ -1,0 +1,18 @@
+{
+ "items": {
+  "us6000uee5@live-matched": {
+   "first_window_ms": 1796270400000,
+   "on_time": true
+  },
+  "us6000uee5@live-strict": {
+   "first_window_ms": 1796270400000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "items.jsonl": "2196a360e3de0bf63a3d245548f2037bd295a322718ce716c68dda783bf12009"
+ },
+ "record_sha256": "3e8dec65cae0b5717922a76ff3fb79cf7a4ae52b626f3e99af1666e1fc5dcff4",
+ "sealed_ms": 1796268192678
+}
