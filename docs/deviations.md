@@ -122,4 +122,18 @@ Each entry: UTC time, change, reason, expected effect on the registered analyses
 Each change after the tag `prereg-v2`, with its UTC time, reason and expected effect (prereg
 v2 section 12). A change made after outcomes are unsealed is exploratory.
 
-None yet.
+- 2026-12-03T17:13Z. The live reserves are doubled before the live start (L): Claude from $20
+  to $40 and OpenAI from $25 to $50 a month (decision 18 and section 8's cost plan; the paid
+  detector reads them from `LAF_CLAUDE_LIVE_RESERVE_USD` and `LAF_OPENAI_LIVE_RESERVE_USD`).
+  Reason: from 2026-11-01 to 2026-12-03 the dry run issued 62 to 70 versions a month (41 to 56
+  on primary sequences, 14 to 21 on secondary ones) against the plan's 42. At the plan's cost
+  per issue ($0.21 Claude, $0.41 OpenAI) and the worst-case rule of `prospective.plan_calls`,
+  gpt-6.1-sol would have missed the month's last primary issues, Opus 5.5's strict item would
+  have missed in busy months, and the secondary half-reserves would have run out around the
+  middle of every month. Decided by Tyler before L and before any outcome was unsealed. No
+  code, prompt, item, baseline or analysis changes; the budget priority and the secondary
+  half-reserve rule (decision 31) stay. Effect: few or no "missed: budget" items at the
+  measured rates (S2, S5 and the secondary sequences gain cells); test B's definition is
+  unchanged. Test A's batches keep room under the caps: OpenAI $150 less $50 leaves $100 a
+  month in December and January (about $167 estimated, $209 with the 25% margin) and $50 in
+  February, before gpt-5.1's 2027-03-01 deadline.
