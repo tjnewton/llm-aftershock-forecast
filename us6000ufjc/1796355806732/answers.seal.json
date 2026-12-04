@@ -1,0 +1,18 @@
+{
+ "items": {
+  "us6000ufjc@live-matched": {
+   "first_window_ms": 1796355600000,
+   "on_time": false
+  },
+  "us6000ufjc@live-strict": {
+   "first_window_ms": 1796360400000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "bfa2afc34f084876de6aa413b52b0c713e60849dd8bdc7f68bfbbb5f1bd2fe7d",
+  "items.jsonl": "e555f1f0a6518d79785d5dfad94a419cf80138ed0411a83670697db7d964f8d4"
+ },
+ "record_sha256": "76641270e4dd9547f2ef5513c5b0305a04b36c4e47dbc14e2712b33093c29ccd",
+ "sealed_ms": 1796356392091
+}
