@@ -137,3 +137,22 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   unchanged. Test A's batches keep room under the caps: OpenAI $150 less $50 leaves $100 a
   month in December and January (about $167 estimated, $209 with the 25% margin) and $50 in
   February, before gpt-5.1's 2027-03-01 deadline.
+  Correction (2026-12-04T12:30Z): the last sentence used section 8's planned $167. The
+  runners' estimates, which decision 20 uses and which already add 25%, are $269.29 for test
+  A's seven gpt-5.1 batches (`laf openai run --dry-run`, 2026-12-04), or $274.30 with the
+  forward-excluded gpt-5.1 batch and gpt-6.1-sol's descriptive batch. At a $50 reserve the
+  OpenAI batch room before 2027-03-01 is $250 under decision 20's caps. Test A fits only if
+  actual costs stay near the development rerun's 70% of the estimates. Tyler decides the
+  remedy; it is logged as its own entry.
+- 2026-12-04T12:33Z. The OpenAI cap for February 2027 is $150 instead of $100 (decision 20;
+  section 8's caps; read from `LAF_OPENAI_MONTHLY_CAP_USD`). Reason: with the live reserve at
+  $50 (the entry above), decision 20's caps leave $250 of OpenAI batch room before gpt-5.1's
+  2027-03-01 deadline: $100 in December, $100 in January and $50 in February. The runners'
+  estimates for the OpenAI batches are $274.30, test A's $269.29 of it. At $150 in February
+  the room is $300. Decided by Tyler before any OpenAI batch was sent and before any outcome
+  was unsealed. The same day he set the December cap to decision 20's $150 (it had been set
+  equal to the reserve), which is not a deviation. No code, prompt, item, baseline or
+  analysis changes; the caps from March 2027 ($50) stay. Effect: by the runners' estimates
+  all of test A's batches (v3A, the sensitivity set, v3B and the unbuffered extras) can be
+  sent before 2027-03-01. The spend is only what the batches actually cost; each batch is
+  still approved with its estimate.
