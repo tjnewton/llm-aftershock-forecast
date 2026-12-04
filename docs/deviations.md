@@ -137,3 +137,10 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   unchanged. Test A's batches keep room under the caps: OpenAI $150 less $50 leaves $100 a
   month in December and January (about $167 estimated, $209 with the 25% margin) and $50 in
   February, before gpt-5.1's 2027-03-01 deadline.
+  Correction (2026-12-04T12:30Z): the last sentence used section 8's planned $167. The
+  runners' estimates, which decision 20 uses and which already add 25%, are $269.29 for test
+  A's seven gpt-5.1 batches (`laf openai run --dry-run`, 2026-12-04), or $274.30 with the
+  forward-excluded gpt-5.1 batch and gpt-6.1-sol's descriptive batch. At a $50 reserve the
+  OpenAI batch room before 2027-03-01 is $250 under decision 20's caps. Test A fits only if
+  actual costs stay near the development rerun's 70% of the estimates. Tyler decides the
+  remedy; it is logged as its own entry.
