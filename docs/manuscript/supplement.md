@@ -61,3 +61,29 @@ supported.
 | 11 Nov | Informative sequences: selected by the generic RJ probability (at least 0.10), not by the official mean count (at least 0.5). | Counts that use no outcome: the earlier rule kept 5 of 89 sequences; the new one keeps 49. | None on (A). |
 | 11 Nov | B, S1 and S2 are reported without a verdict. | Simulated sizes of 0.14 to 0.17 at 23 and 33 sequences. | None. |
 | 12 Nov | After a review of this paper's draft the primary test stays. Added: the report on the reference's own effect, the bound at 0.025, the depth and region strata, the cluster-block bootstrap and the release contrast. | The development results above, and counts on mainshock metadata. | None. |
+
+## S3 Changes after the freeze
+
+Every change after the tag `prereg-v2`, with its time (UTC), reason and expected effect, as the
+repository's deviations log records it. Each was decided before any confirmatory outcome was
+unsealed. None changes code, a prompt, an item, a baseline or an analysis.
+
+1. **3 December 2026, 17:13, before *L*.** The monthly reserves of the live models were doubled:
+   from 20 to 40 USD for the Anthropic model and from 25 to 50 USD for the OpenAI model. The
+   detector's dry run had issued 62 to 70 versions a month against the 42 that the plan
+   assumed. At the planned reserves, by the worst-case cost rule of Section 2.9, `gpt-6.1-sol`
+   would have missed the last primary issues of a month, `claude-opus-5-5`'s strict item would
+   have missed in busy months, and the half-reserve of the secondary sequences would have run
+   out around the middle of every month. The budget order and the half-reserve rule stayed. The
+   expected effect is fewer answers missed for budget, so more cells for test B, S2 and the
+   secondary sequences; no test is redefined.
+2. **4 December 2026, 12:33.** The OpenAI cap for February 2027 was raised from 100 to 150 USD.
+   With the larger live reserve, the registered caps left 250 USD for the retrospective OpenAI
+   batches before the primary model's 1 March 2027 deadline, against 274 USD of estimates
+   (pilot output tokens plus 25%). The raise makes room for all of the primary model's
+   registered batches before that deadline. It changes only when batches can be sent: the
+   batches, their items and their analyses are unchanged.
+
+The log also corrects a figure in the first entry: its comparison with the planned cost of the
+primary model's batches had used the plan's 167 USD instead of the runners' estimates. That
+correction led to the second change.
