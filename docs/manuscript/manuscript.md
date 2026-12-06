@@ -16,8 +16,9 @@ outcome. Development numbers appear only where the pre-registration itself cites
 the design (margin, power, size).
 
 Every statement in the methods comes from docs/preregistration-v2.md (cited as "prereg" with its
-section) or the ADR it names. If the pre-registration changes before the freeze, this text
-follows it. Quantities known only later are marked [TBD: ...].
+section) or the ADR it names. The pre-registration was frozen on 3 December 2026 (tag
+`prereg-v2`); changes since then are deviations, listed in Supplement Section S3. Quantities
+known only later are marked [TBD: ...].
 
 references.bib is the working reference list: every entry's metadata was fetched from doi.org
 or the arXiv API, then corrected by hand where the record was incomplete. Entries not cited
@@ -171,7 +172,11 @@ exposure, not input exposure, makes a sequence development data: a sequence whos
 appeared in a prompt but whose outcomes I had not seen stayed confirmatory.
 
 The protocol for the confirmatory stage was frozen as a pre-registration at the commit tagged
-`prereg-v2` [TBD: commit hash, date and the public record of its SHA-256]. The frozen material
+`prereg-v2` (commit `ba1eced2`, tagged at 15:55 UTC on 3 December 2026). The same day I
+registered three things on the Open Science Framework [@Newton_2026]: the protocol, the
+manifest that lists the SHA-256 of the 33 frozen files with one hash over them, and three
+OpenTimestamps proofs of that manifest. The registration became public when it was approved
+the next day and keeps its registration date. The frozen material
 is the protocol, the prompt templates, the package versions, the analysis code, the candidate
 sequences with their forecast items, the data manifest, and the baseline forecasts, which were
 computed before any outcome was unsealed. Before the freeze, no confirmatory forecast was
@@ -189,7 +194,7 @@ of confirmatory sequences are written as nulls until two conditions hold: the fr
 exists, and a second tag records the end of the prospective arm and 90 days have passed since
 then (Section 2.9). No confirmatory score or test was computed before that date, so no interim
 result could shape the analysis. Changes after the freeze are listed with their time, reason
-and expected effect in [TBD: Supplemental Section / deviations log].
+and expected effect in Supplement Section S3 and in the repository's deviations log.
 
 ### 2.2 Sequences
 
@@ -267,8 +272,21 @@ list is not evidence of quiet, and the model is not told.
 
 ### 2.5 Language models, prompt and answers
 
-[TBD: Table 1. Models: identifier, documented cutoff under the vendor's own term for it,
-first clean date, settings, role. Content: prereg section 3.]
+**Table 1.** The models. *Cutoff*: the date each vendor documents, under its own term for it
+("training data cutoff" for Anthropic, "knowledge cutoff" for OpenAI). *Clean from*: the
+earliest mainshock date of a sequence that is clean for the model. Every request had an
+output limit of 32,000 tokens.
+
+| Model | Vendor | Cutoff | Clean from | Reasoning setting | Role |
+|---|---|---|---|---|---|
+| `gpt-5.1-2025-11-13` | OpenAI | 30 Sep 2024 | 1 Jan 2025 | effort `medium` | primary test (A) |
+| `claude-opus-5-5` | Anthropic | Jun 2026 | 1 Oct 2026 | adaptive thinking (the default), effort `high` | test B, retrospective and prospective |
+| `claude-opus-4-6` | Anthropic | Aug 2025 | 1 Dec 2025 | adaptive thinking, effort `medium` | S1 |
+| `gpt-6.1-sol` | OpenAI | 30 Apr 2026 | 1 Aug 2026 | effort `high` | S2 (prospective); descriptive on the retrospective sequences |
+| `claude-sonnet-4-6` | Anthropic | Jan 2026 | 1 May 2026 | adaptive thinking, effort `low` | descriptive |
+
+`gpt-6.1-sol` has no dated snapshot; the model identifier returned with each of its answers
+was logged.
 
 Five models from two vendors were run (Table 1). A sequence is *clean* for a model when its
 mainshock occurred at least three months after the end of the month of the cutoff that the
@@ -344,8 +362,12 @@ Four statistical forecasts were computed for every cell from the same catalog th
    events.
 4. *ETAS refit.* A reimplementation of the Bayesian ETAS model in the USGS operational code
    [@van_der_Elst_2022], refitted at each issue on the as-of catalog and forecast with 10,000
-   simulated catalogs. [TBD: one sentence on its validation against the published products,
-   from ADR 0010 section 4.] [TBD: cite the methods source of the operational ETAS model;
+   simulated catalogs. On identical inputs the reimplementation reaches the same posterior
+   mode as the USGS code in 5 of 5 test issues, with forecast quantiles within that code's own
+   run-to-run noise. I also ran it on the catalog as it stood at each official issue. Its
+   forecasts then agree with the published products within simulation noise for three of five
+   development sequences. The other two were issued with an analyst's non-default settings,
+   and with those settings they agree as well. [TBD: cite the methods source of the operational ETAS model;
    the paper cited here evaluates the public forecast.]
 
 All four were computed and their hashes frozen before any outcome was unsealed. The RJ refit
@@ -518,8 +540,8 @@ means.
 
 ### 2.9 Prospective arm
 
-The prospective arm started at a time *L* [TBD], when the detector was started after the
-freeze; it committed that time to a public branch of the repository before its first poll and
+The prospective arm started at a time *L*, 17:58:32 UTC on 3 December 2026, when the detector
+was started after the freeze; it committed that time to a public branch of the repository before its first poll and
 admitted only sequences with a mainshock at or after *L*. The detector polled ComCat every
 10 minutes for new OAF versions of new M≥5 events (and of the secondary M4.0–4.9 events),
 applied the aftershock exclusion and the issue schedule of Section 2.3 in real time, and for
@@ -556,7 +578,8 @@ GitHub's own record may lapse. After that the claim rests on a file that I archi
 from outside only by the OpenTimestamps proof, to within hours. No third-party time stamp
 with finer resolution was taken.
 
-The live models spent only a fixed monthly reserve per vendor. A group of three answers ran
+The live models spent only a fixed monthly reserve per vendor (doubled before *L*; Supplement
+Section S3). A group of three answers ran
 only if its worst-case cost fit what was left of that vendor's reserve, in a registered
 order: `claude-opus-5-5` on the matched item, then on the strict item, then `gpt-6.1-sol`.
 Answers not made for that reason are listed as missed for budget. Secondary sequences
@@ -571,7 +594,8 @@ scores were computed once, on that snapshot.
 
 Two constraints on the calendar came from the models. `gpt-5.1` is withdrawn by its vendor on
 1 April 2027, and the protocol required all forecasts of the primary test to be generated by
-1 March 2027 [TBD: dates of the batches]. If a live model had been withdrawn or changed, its accrual would
+1 March 2027. `gpt-5.1`'s answers to the primary prompt on the primary set were generated on 4 December
+2026 [TBD: the dates of the remaining batches]. If a live model had been withdrawn or changed, its accrual would
 have stopped at the first answer reporting a different model [TBD: whether this occurred].
 
 ### 2.10 Sensitivity and descriptive analyses
