@@ -1,0 +1,16 @@
+{
+ "base_url": "https://api.openai.com/v1",
+ "batch_id": "batch_6b168990c7c88190911534facc8e3042",
+ "created_at": "2026-12-07T10:25:20+00:00",
+ "estimate_usd": 1.1,
+ "git_dirty": false,
+ "git_sha": "d6ba7db33a745331aaa75d9f7fceca93f7e7074e",
+ "input_file_id": "file-3F2hr58cvxUY1sVtrDJqRH",
+ "items_file": "items_m3.jsonl",
+ "items_sha256": "c1bc76bdf5e9a5c3a370f320e6b24870816668fb040f8047dbd7ea00ebe5ab22",
+ "n_requests": 18,
+ "prompt_hashes_sha256": "f036f320078499611b512e1400ff2fadc76736c204afa461b609660d5e1ccce8",
+ "provider": "openai",
+ "snapshot": "20261101T2202Z",
+ "spent_month_before_usd": 60.07
+}
