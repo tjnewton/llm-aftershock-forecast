@@ -156,3 +156,12 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   all of test A's batches (v3A, the sensitivity set, v3B and the unbuffered extras) can be
   sent before 2027-03-01. The spend is only what the batches actually cost; each batch is
   still approved with its estimate.
+- 2026-12-07T10:25Z. The two OpenAI batches that are not test A, gpt-5.1 on the
+  forward-excluded candidates (18 requests, $1.10 estimated) and gpt-6.1-sol's descriptive
+  batch (90, $3.91), were sent before test A's remaining parts (the sensitivity set, v3B, the
+  unbuffered extras), against section 8's "test A's batches first". Reason: December's
+  remaining OpenAI room ($39.93) cannot hold test A's next part ($41.20), and from March 2027
+  the $50 cap equals the live reserve, so these two have no room after February. Decided by
+  Tyler (2026-12-06), with January for the sensitivity set and February for v3B and the
+  extras. No code, prompt, item or analysis changes; the answers are unscored until both
+  gates open. Effect: none on any result; test A keeps its registered order and its room.
