@@ -439,7 +439,7 @@ their neighbors' neighbors); if its verdict differs, I report the primary result
 depending on the independence of neighboring sequences.
 
 **Primary hypothesis (A).** `gpt-5.1` is non-inferior to the official forecast on its clean
-M≥5 sequences ([TBD: N; 89 expected at the freeze]): the upper bound of mean $dS$ is below
+M≥5 sequences (89): the upper bound of mean $dS$ is below
 $\delta = 0.02$ nats per cell, in a one-sided non-inferiority test [@Piaggio_2012] at 0.05.
 That level matches the 90% interval of equivalence testing and is looser than the one-sided
 0.025 usual for non-inferiority; the power available is the reason. The bound at 0.025 is
@@ -732,8 +732,7 @@ These hold whatever the results are.
   not to the large sequences for which an aftershock forecast matters most. Results by depth
   and by region are registered as estimates without a verdict (Section 2.10). Results need
   not carry over to other regions, other catalogs or mainshocks without an operational
-  forecast. [TBD: these counts use no outcome; recompute them if the design changes before
-  the freeze.]
+  forecast. These counts use no outcome.
 - **Contamination.** In the retrospective arm, cleanliness rests on the cutoffs that the
   vendors document (for the primary model a "knowledge cutoff") and a three-month buffer,
   and a model's effective cutoff can differ from the documented one [@Cheng_2024]. No recall
@@ -761,9 +760,9 @@ These hold whatever the results are.
   nor what a user would get with a different question.
 - **Counts in a circle.** The targets are numbers of events in the official circle. The study
   does not test spatial forecasts or magnitudes beyond the thresholds. Almost all circles in
-  the primary set have a radius of 10 km, which is also the median [TBD: the share of
-  circles at exactly 10 km and the largest radius, from the frozen forecast tables], the
-  order of the location uncertainty of events located teleseismically, and M5.0 is a
+  the primary set have a radius of 10 km (448 of its 472 issue times; the largest is
+  100 km), the order of the location uncertainty of events located teleseismically, and
+  M5.0 is a
   threshold across mixed magnitude types, so whether an
   aftershock counts can turn on a small difference in location or magnitude. Every forecaster
   is scored on the same outcome, so this adds noise, which the radius analyses bound.
