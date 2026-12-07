@@ -361,14 +361,16 @@ Four statistical forecasts were computed for every cell from the same catalog th
    completeness model of @Page_2016, with the generic forecast as the fallback below 10
    events.
 4. *ETAS refit.* A reimplementation of the Bayesian ETAS model in the USGS operational code
-   [@van_der_Elst_2022], refitted at each issue on the as-of catalog and forecast with 10,000
+   [@Barall_2025; its public forecasts are evaluated in @van_der_Elst_2022]. I found no
+   paper that describes this model's fitting in full, so the reimplementation follows the
+   code; the formulas, each with the source file and line it comes from, are in the
+   repository. It is refitted at each issue on the as-of catalog and forecast with 10,000
    simulated catalogs. On identical inputs the reimplementation reaches the same posterior
    mode as the USGS code in 5 of 5 test issues, with forecast quantiles within that code's own
    run-to-run noise. I also ran it on the catalog as it stood at each official issue. Its
    forecasts then agree with the published products within simulation noise for three of five
    development sequences. The other two were issued with an analyst's non-default settings,
-   and with those settings they agree as well. [TBD: cite the methods source of the operational ETAS model;
-   the paper cited here evaluates the public forecast.]
+   and with those settings they agree as well.
 
 All four were computed and their hashes frozen before any outcome was unsealed. The RJ refit
 is seldom a forecast of its own. It falls back to generic RJ where the as-of catalog holds
@@ -477,8 +479,9 @@ the model from a generic default. I expect that clause to apply: on development 
 generic RJ forecast's mean $dS$ is −0.009 (90% interval −0.155 to +0.014), and it is
 supported in 99% of simulated studies of 89 sequences if that is its true difference and in
 70% if the true difference is 0. Earlier drafts called this check assay sensitivity, which
-it is not: in the trial literature that term means a trial's ability to tell an effective
-treatment from an ineffective one [TBD: cite ICH E10]. Two *negative controls*
+it is not: in the trial literature that term means a trial's ability to distinguish an
+effective treatment from a less effective or ineffective one [@ICH_2000, section 1.5]. Two
+*negative controls*
 are tested exactly as a model would be and are predicted not to be supported, which an
 inconclusive result also fulfills: the rule of thumb, and a constant probability of
 0.041 in every cell (the share of scored development cells with an M≥5 earthquake). If
