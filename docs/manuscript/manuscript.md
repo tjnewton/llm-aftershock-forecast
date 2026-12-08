@@ -631,8 +631,13 @@ forecaster: the number test of the Collaboratory for the Study of Earthquake Pre
 [@Czado_2009], and the information gain per earthquake [@Rhoades_2011]. Registered as
 descriptive, without a test: `claude-sonnet-4-6`, the retrospective `gpt-6.1-sol`, the M≥4
 and M≥3 targets, behavioral probes of the models and the effect of hindsight in the catalog
-on the forecasts [TBD: one sentence on each of the last two, from the D1 results and ADR
-0016].
+on the forecasts. The probes change one input of a development item at a time (the
+mainshock magnitude, the time since it, the number of earthquakes in the catalog and their
+pattern in time) and compare how far the forecasts of `claude-opus-4-6`,
+`claude-sonnet-4-6` and `claude-opus-5-5` move with how far the RJ model's does; they use
+no outcome. For hindsight, the ETAS and RJ refits and the rule of thumb are run again on
+today's catalog: the change in each forecast is reported on every sequence, the change in
+its score on development data only.
 
 ### 2.11 Use of AI tools
 
