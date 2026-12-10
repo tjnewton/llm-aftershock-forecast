@@ -1,0 +1,17 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-10-29T20:14:32.733Z,53.5747,-162.9551,17.865,5,mww,143,161,1.168,1.03,us,us7000tu3j,2026-12-03T20:24:42.358Z,"145 km SSE of False Pass, Alaska",earthquake,6.01,4.281,0.073,18,reviewed,us,us
+2026-11-03T18:27:31.190Z,32.43083,-115.17967,15.59,4.89,mw,57,55,0.06219,0.37,ci,ci41572064,2026-12-08T18:37:39.129Z,"9 km N of Delta, B.C., MX",earthquake,0.35,0.67,,10,reviewed,ci,ci
+2026-11-05T04:56:02.670Z,40.407333333333,-125.58533333333,10,4.96,mw,134,246,0.9487,0.37,nc,nc75462637,2026-12-10T05:06:09.225Z,"111 km W of Petrolia, CA",earthquake,1.29,31.61,,39,reviewed,nc,nc
+2026-11-08T19:20:31.592Z,44.0194,-128.5536,10,4.4,mb,95,195,2.311,0.75,us,us7000twyw,2026-12-06T19:30:36.069Z,"off the coast of Oregon",earthquake,7.13,1.796,0.058,88,reviewed,us,us
+2026-11-10T07:42:51.093Z,45.2898,-116.9915,10,4,mwr,46,47,0.251,0.69,us,us7000tx9t,2026-12-08T07:53:00.497Z,"19 km ESE of Joseph, Oregon",earthquake,1.53,1.998,0.035,78,reviewed,us,us
+2026-11-12T08:17:28.248Z,44.448,-129.63,10,4.5,mb,52,197,3.021,0.51,us,us7000txrk,2026-12-10T08:27:40.841Z,"off the coast of Oregon",earthquake,7.08,1.956,0.055,96,reviewed,us,us
+2026-11-18T02:22:56.742Z,12.1099,143.9295,10,5.8,mww,132,38,1.733,0.95,us,us7000tywi,2026-12-10T02:33:09.433Z,"151 km SSW of Merizo Village, Guam",earthquake,8.2,1.704,0.103,9,reviewed,us,us
+2026-11-18T21:28:47.364Z,51.4069,172.8455,10,5.2,mww,108,92,1.534,0.59,us,us6000ubw3,2026-12-10T00:41:55.040Z,"161 km S of Attu Station, Alaska",earthquake,8.63,1.811,0.075,17,reviewed,us,us
+2026-11-20T06:49:16.340Z,36.607166666667,-121.20833333333,6.44,4.98,mw,91,55,0.03992,0.13,nc,nc75468702,2026-12-09T06:59:31.012Z,"10 km NW of Pinnacles, CA",earthquake,0.13,0.32,,47,reviewed,nc,nc
+2026-11-24T11:55:13.018Z,13.5637,144.4957,107.571,5,mb,37,82,2.081,0.65,us,us6000ud73,2026-12-10T12:05:18.665Z,"24 km WNW of Piti Village, Guam",earthquake,7.03,9.656,0.097,34,reviewed,us,us
+2026-11-25T07:40:44.054Z,36.9498,-104.8395,5,4.1,mwr,19,78,0.178,0.76,us,us6000ude6,2026-12-09T07:50:48.755Z,"20 km S of Weston, Colorado",earthquake,1.41,1.931,0.052,36,reviewed,us,us
+2026-11-28T17:30:29.730Z,33.85717,-118.45983,12.82,5.01,mw,155,111,0.08924,0.22,ci,ci41581136,2026-12-10T17:40:48.048Z,"5 km SW of Manhattan Beach, CA",earthquake,0.2,0.39,,10,reviewed,ci,ci
+2026-11-30T03:07:41.480Z,51.7693,177.1494,10,7.4,mww,82,37,0.901,1.42,us,us6000uee5,2026-12-10T03:17:46.312Z,"295 km ESE of Attu Station, Alaska",earthquake,7.63,1.841,0.048,42,reviewed,us,us
+2026-12-02T02:57:25.806Z,59.243,-152.47,69.7,5.2,ml,92,80,0.5,0.6,ak,aka2026xuzgkh,2026-12-10T03:07:28.759Z,"33 km WSW of Nanwalek, Alaska",earthquake,3.2,2.4207,0.2,66,reviewed,ak,ak
+2026-12-02T06:28:36.720Z,51.0404,179.8062,10,5.1,mb,82,127,0.464,0.61,us,us6000uf01,2026-12-10T06:38:46.826Z,"264 km WSW of Adak, Alaska",earthquake,3.46,1.84,0.027,442,reviewed,us,us
+2026-12-03T10:59:48.966Z,51.1625,179.7645,17.966,5.7,mww,79,84,0.363,1,us,us6000ufaf,2026-12-10T11:10:00.910Z,"262 km WSW of Adak, Alaska",earthquake,4.38,4.479,0.044,50,reviewed,us,us

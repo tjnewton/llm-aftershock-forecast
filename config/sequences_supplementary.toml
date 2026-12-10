@@ -1,0 +1,99 @@
+# Supplementary candidates (prereg v2 section 5), written by `laf candidates`: OAF
+# events with origin in [2026-10-29, 2026-12-04) that qualify, are not development and are not
+# aftershocks (backward half of ADR 0006). Never scored before the second gate.
+
+[[sequence]]
+id = "us7000tu3j"
+name = "145 km SSE of False Pass, Alaska 2026-10-29"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "ci41572064"
+name = "9 km N of Delta, B.C., MX 2026-11-03"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "nc75462637"
+name = "111 km W of Petrolia, CA 2026-11-05"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us7000twyw"
+name = "off the coast of Oregon 2026-11-08"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us7000tx9t"
+name = "19 km ESE of Joseph, Oregon 2026-11-10"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us7000txrk"
+name = "off the coast of Oregon 2026-11-12"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us7000tywi"
+name = "151 km SSW of Merizo Village, Guam 2026-11-18"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000ubw3"
+name = "161 km S of Attu Station, Alaska 2026-11-18"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "nc75468702"
+name = "10 km NW of Pinnacles, CA 2026-11-20"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000ud73"
+name = "24 km WNW of Piti Village, Guam 2026-11-24"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000ude6"
+name = "20 km S of Weston, Colorado 2026-11-25"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "ci41581136"
+name = "5 km SW of Manhattan Beach, CA 2026-11-28"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000uee5"
+name = "295 km ESE of Attu Station, Alaska 2026-11-30"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "aka2026xuzgkh"
+name = "33 km WSW of Nanwalek, Alaska 2026-12-02"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000uf01"
+name = "264 km WSW of Adak, Alaska 2026-12-02"
+role = "test-post"
+catalog_min_mag = 3.0
+
+[[sequence]]
+id = "us6000ufaf"
+name = "262 km WSW of Adak, Alaska 2026-12-03"
+role = "test-post"
+catalog_min_mag = 3.0
