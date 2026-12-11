@@ -1,0 +1,11 @@
+{
+ "event_id": "us6000ubw3",
+ "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=2026-10-19T21%3A28%3A47&endtime=2026-12-10T23%3A55%3A00&latitude=51.4069&longitude=172.8455&maxradiuskm=26.6&minmagnitude=3.0&eventtype=earthquake&format=csv&orderby=time-asc",
+ "expected_rows": 1,
+ "catalog_start_ms": 1792445327364,
+ "catalog_end_ms": 1796946900000,
+ "center_lat": 51.4069,
+ "center_lon": 172.8455,
+ "radius_km": 26.601936834799425,
+ "min_mag": 3.0
+}

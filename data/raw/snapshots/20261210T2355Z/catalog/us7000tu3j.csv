@@ -1,0 +1,16 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-10-29T20:14:32.733Z,53.5747,-162.9551,17.865,5,mww,143,161,1.168,1.03,us,us7000tu3j,2026-12-10T20:24:45.664Z,"145 km SSE of False Pass, Alaska",earthquake,6.01,4.281,0.073,18,reviewed,us,us
+2026-10-29T20:27:43.243Z,53.6126,-163.0036,18.91,3.1,ml,22,228,1.122,0.85,us,us7000twpy,2026-11-29T20:27:44.166Z,"140 km S of False Pass, Alaska",earthquake,7.8,13.301,0.097,14,reviewed,us,us
+2026-11-05T23:04:56.465Z,53.5463,-162.8519,9.201,4.6,mb,71,161,1.219,0.84,us,us7000twd4,2026-12-06T23:05:02.224Z,"150 km SSE of False Pass, Alaska",earthquake,5.81,5.111,0.051,118,reviewed,us,us
+2026-11-05T23:12:18.836Z,53.6518,-162.9277,10,3,ml,21,227,1.104,0.36,us,us7000tx9e,2026-12-06T23:12:20.226Z,"137 km SSE of False Pass, Alaska",earthquake,3.51,1.985,0.091,16,reviewed,us,us
+2026-11-05T23:29:25.283Z,53.6215,-162.8696,10,3.6,ml,39,169,1.146,0.81,us,us7000twdf,2026-12-06T23:29:27.478Z,"141 km SSE of False Pass, Alaska",earthquake,5.74,1.984,0.097,14,reviewed,us,us
+2026-11-06T00:53:45.502Z,53.6608,-162.9711,10,3.1,ml,28,220,1.085,0.6,us,us7000txby,2026-12-07T00:53:48.603Z,"135 km SSE of False Pass, Alaska",earthquake,4.25,1.994,0.097,14,reviewed,us,us
+2026-11-06T01:18:38.596Z,53.6319,-162.895,10,3.3,ml,38,211,1.13,0.77,us,us7000txdy,2026-12-07T01:18:41.289Z,"140 km SSE of False Pass, Alaska",earthquake,4.94,2.004,0.091,16,reviewed,us,us
+2026-11-06T02:35:24.210Z,53.619,-162.8965,16.769,4.7,mww,121,159,1.142,0.6,us,us7000tweq,2026-12-07T02:35:28.797Z,"141 km SSE of False Pass, Alaska",earthquake,5.52,4.49,0.073,18,reviewed,us,us
+2026-11-06T02:39:57.673Z,53.6434,-162.8232,24.137,3,ml,21,228,1.139,0.46,us,us7000txe5,2026-12-07T02:39:59.701Z,"140 km SSE of False Pass, Alaska",earthquake,7.07,10.472,0.101,13,reviewed,us,us
+2026-11-06T04:49:37.372Z,53.679,-162.9637,6.707,3.1,ml,25,220,1.07,0.53,us,us7000txel,2026-12-07T04:49:39.786Z,"134 km SSE of False Pass, Alaska",earthquake,3.52,9.029,0.091,16,reviewed,us,us
+2026-11-06T10:52:36.622Z,53.617,-162.9891,14.936,4.2,mb,42,163,1.267,0.64,us,us7000ty1s,2026-12-07T10:52:39.567Z,"140 km S of False Pass, Alaska",earthquake,5.18,1.701,0.118,20,reviewed,us,us
+2026-11-06T10:56:05.438Z,53.5972,-162.8483,12.122,3.2,ml,40,218,1.174,0.57,us,us7000txhh,2026-12-07T10:56:07.255Z,"144 km SSE of False Pass, Alaska",earthquake,3.6,11.861,0.097,14,reviewed,us,us
+2026-11-17T20:17:45.262Z,53.7727,-162.9615,10,3,ml,23,203,0.986,0.61,us,us6000uc5d,2026-11-24T16:49:48.040Z,"123 km SSE of False Pass, Alaska",earthquake,3.16,1.945,0.105,12,reviewed,us,us
+2026-11-17T20:45:32.018Z,53.62,-162.9698,10,3.4,ml,22,253,1.123,0.45,us,us7000tyy9,2026-12-07T18:30:36.040Z,"140 km SSE of False Pass, Alaska",earthquake,3.45,1.998,0.081,20,reviewed,us,us
+2026-11-25T13:16:05.049Z,53.5933,-163.0166,10,4.3,mb,82,90,1.137,0.79,us,us6000udf9,2026-12-09T20:48:06.040Z,"142 km S of False Pass, Alaska",earthquake,5.71,1.294,0.079,45,reviewed,us,us

@@ -1,0 +1,4 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-20T06:12:10.220Z,36.607666666667,-121.21116666667,6.09,3.23,ml,83,41,0.04145,0.13,nc,nc75468687,2026-12-02T00:46:28.330Z,"10 km NW of Pinnacles, CA",earthquake,0.14,0.36,0.146,53,reviewed,nc,nc
+2026-11-20T06:49:16.340Z,36.607166666667,-121.20833333333,6.44,4.98,mw,91,55,0.03992,0.13,nc,nc75468702,2026-12-09T06:59:31.012Z,"10 km NW of Pinnacles, CA",earthquake,0.13,0.32,,47,reviewed,nc,nc
+2026-11-20T07:14:25.370Z,36.582166666667,-121.185,5.68,3.21,ml,85,53,0.01045,0.12,nc,nc75468787,2026-12-03T08:10:43.040Z,"7 km NNW of Pinnacles, CA",earthquake,0.12,0.28,0.176,75,reviewed,nc,nc

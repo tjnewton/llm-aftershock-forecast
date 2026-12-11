@@ -1,0 +1,393 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-04T19:42:03.169Z,51.6674,178.0968,70.237,3.1,ml,22,184,0.38,0.48,us,us6000uc4t,2026-12-05T19:42:05.709Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,7.19,6.162,0.077,22,reviewed,us,us
+2026-11-06T20:49:13.650Z,52.0995,178.3095,10,3,ml,11,307,0.18,0.44,us,us7000twut,2026-12-07T20:49:17.515Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.82,1.959,0.128,8,reviewed,us,us
+2026-11-09T13:12:04.601Z,52.0309,178.3639,10.238,3.1,ml,17,306,0.11,0.68,us,us7000txfs,2026-12-10T13:12:07.520Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.84,4.604,0.085,18,reviewed,us,us
+2026-11-12T13:39:58.697Z,51.3943,178.7996,35,4.4,mb,70,164,0.314,1.3,us,us7000txst,2026-12-07T14:52:32.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.92,1.925,0.059,84,reviewed,us,us
+2026-11-26T02:32:05.646Z,51.5804,176.7852,37.219,4.3,mb,45,186,1.171,1.06,us,us6000udk5,2026-11-26T08:42:37.702Z,"283 km ESE of Attu Station, Alaska",earthquake,12.37,11.077,0.079,45,reviewed,us,us
+2026-11-28T18:23:46.350Z,51.6854,178.7091,93.974,3.3,ml,18,205,0.262,0.31,us,us6000ueqq,2026-12-01T16:40:04.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.25,5.426,0.085,18,reviewed,us,us
+2026-11-29T01:42:38.586Z,51.4623,177.7713,35,3.4,ml,17,307,0.669,0.46,us,us6000ueap,2026-12-03T23:29:57.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.45,2.027,0.081,20,reviewed,us,us
+2026-11-30T03:07:41.480Z,51.7693,177.1494,10,7.4,mww,82,37,0.901,1.42,us,us6000uee5,2026-12-10T03:17:46.312Z,"295 km ESE of Attu Station, Alaska",earthquake,7.63,1.841,0.048,42,reviewed,us,us
+2026-11-30T03:12:50.907Z,51.9239,177.1265,10,6,mb,63,70,0.857,1.06,us,us6000uee7,2026-12-01T03:19:34.794Z,"287 km ESE of Attu Station, Alaska",earthquake,6.41,1.865,0.065,88,reviewed,us,us
+2026-11-30T03:16:45.916Z,51.9113,177.4242,11.671,4.7,mb,28,179,0.673,0.46,us,us6000uelm,2026-12-01T23:32:13.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.3,6.11,0.208,7,reviewed,us,us
+2026-11-30T03:18:11.468Z,51.5397,176.7658,19.348,5.4,mb,59,70,1.594,0.64,us,us6000ueea,2026-12-01T03:26:39.492Z,"284 km ESE of Attu Station, Alaska",earthquake,11.45,4.839,0.071,68,reviewed,us,us
+2026-11-30T03:24:42.679Z,51.7895,176.9232,10,4.6,mb,43,114,0.996,0.79,us,us6000ueej,2026-11-30T04:32:39.040Z,"280 km ESE of Attu Station, Alaska",earthquake,5.35,1.891,0.137,16,reviewed,us,us
+2026-11-30T03:28:27.923Z,51.6562,176.9375,10,4,mb,34,202,1.019,0.51,us,us6000ueek,2026-11-30T04:44:20.040Z,"288 km ESE of Attu Station, Alaska",earthquake,2.69,1.926,0.26,4,reviewed,us,us
+2026-11-30T03:32:02.823Z,51.9832,176.9983,8.961,4.2,ml,10,181,0.935,1.06,us,us6000ueln,2026-12-01T23:37:22.040Z,"276 km ESE of Attu Station, Alaska",earthquake,4.41,7.033,0.115,10,reviewed,us,us
+2026-11-30T03:35:07.213Z,51.7667,177.0082,10,5.6,mb,36,119,0.987,1.16,us,us6000ueee,2026-12-01T03:42:26.247Z,"287 km ESE of Attu Station, Alaska",earthquake,9.02,1.942,0.068,77,reviewed,us,us
+2026-11-30T03:39:43.586Z,51.6755,176.7581,12.405,4.3,mb,43,184,1.121,0.63,us,us6000uelp,2026-12-01T23:49:46.040Z,"276 km ESE of Attu Station, Alaska",earthquake,7.66,6.744,0.129,17,reviewed,us,us
+2026-11-30T03:41:00.977Z,51.8323,177.11,10,4.3,mb,18,189,0.913,0.63,us,us6000uelq,2026-12-02T01:06:19.040Z,"290 km ESE of Attu Station, Alaska",earthquake,5.44,1.618,0.177,9,reviewed,us,us
+2026-11-30T03:47:17.933Z,52.1443,177.3519,10.818,4.8,mb,59,97,0.736,0.84,us,us6000ueem,2026-11-30T05:01:27.040Z,"293 km ESE of Attu Station, Alaska",earthquake,6.97,4.498,0.068,67,reviewed,us,us
+2026-11-30T03:51:22.230Z,51.6673,177.1727,8.629,4.1,mb,19,199,0.877,0.32,us,us6000uees,2026-11-30T05:53:44.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,2.89,7.932,0.302,3,reviewed,us,us
+2026-11-30T03:54:31.742Z,51.6564,177.0385,24.449,4.1,mb,44,201,0.959,0.78,us,us6000ueew,2026-11-30T06:00:15.040Z,"294 km ESE of Attu Station, Alaska",earthquake,6.93,7.308,0.14,14,reviewed,us,us
+2026-11-30T03:54:52.943Z,51.7293,177.0887,10,4.4,mb,28,166,2.093,1.01,us,us6000uefi,2026-11-30T06:04:11.040Z,"293 km ESE of Attu Station, Alaska",earthquake,10.91,1.967,0.114,22,reviewed,us,us
+2026-11-30T04:04:26.437Z,51.7086,177.4322,10,4,ml,12,192,0.711,0.54,us,us6000uelr,2026-12-02T01:14:10.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.32,1.685,0.115,10,reviewed,us,us
+2026-11-30T04:09:40.041Z,51.8545,177.0326,8.931,4.2,mb,29,189,0.92,0.98,us,us6000uels,2026-12-02T01:18:50.040Z,"284 km ESE of Attu Station, Alaska",earthquake,5.35,7.913,0.142,14,reviewed,us,us
+2026-11-30T04:18:50.230Z,51.8917,177.1284,8.318,3.7,mb,33,185,0.857,0.65,us,us6000uelv,2026-12-02T02:11:40.040Z,"288 km ESE of Attu Station, Alaska",earthquake,6.43,6.25,0.146,12,reviewed,us,us
+2026-11-30T04:19:54.898Z,51.8917,177.0184,10.506,4.3,mb,45,187,0.925,1.1,us,us6000uely,2026-12-02T02:18:57.040Z,"281 km ESE of Attu Station, Alaska",earthquake,7.39,5.844,0.104,26,reviewed,us,us
+2026-11-30T04:25:20.324Z,51.7962,177.0005,10,3.8,mb,29,193,0.948,0.95,us,us6000uef0,2026-11-30T06:20:46.040Z,"285 km ESE of Attu Station, Alaska",earthquake,5.84,1.971,0.161,10,reviewed,us,us
+2026-11-30T04:28:24.929Z,51.5989,176.819,16.064,4.2,mb,38,207,1.107,1.26,us,us6000uef4,2026-11-30T06:27:16.040Z,"284 km ESE of Attu Station, Alaska",earthquake,4.2,8.906,0.118,20,reviewed,us,us
+2026-11-30T04:29:20.926Z,51.5253,176.5733,10,4.3,mb,32,200,1.314,0.67,us,us6000uefq,2026-11-30T21:13:11.212Z,"274 km ESE of Attu Station, Alaska",earthquake,10.6,1.982,0.105,26,reviewed,us,us
+2026-11-30T04:32:33.438Z,51.9744,177.1106,5.698,4.2,mb,47,106,0.866,0.84,us,us6000uef5,2026-11-30T06:42:22.040Z,"284 km ESE of Attu Station, Alaska",earthquake,6.89,4.316,0.092,33,reviewed,us,us
+2026-11-30T04:36:02.768Z,51.9398,177.2183,15.145,4.7,mb,61,106,0.837,1.01,us,us6000ueey,2026-11-30T05:29:27.677Z,"292 km ESE of Attu Station, Alaska",earthquake,9.56,4.635,0.073,57,reviewed,us,us
+2026-11-30T04:38:52.452Z,51.7787,176.8309,10.113,4,mb,39,196,1.055,0.45,us,us6000uef6,2026-12-02T02:25:57.040Z,"275 km ESE of Attu Station, Alaska",earthquake,6.61,6.609,0.108,23,reviewed,us,us
+2026-11-30T04:53:57.583Z,51.6134,176.9553,10.374,3.8,mb,39,205,1.022,0.8,us,us6000uef7,2026-12-02T02:33:38.040Z,"291 km ESE of Attu Station, Alaska",earthquake,5.12,6.685,0.131,15,reviewed,us,us
+2026-11-30T04:55:15.285Z,51.5943,176.6219,10,4.8,mb,57,122,1.263,1.04,us,us6000uef2,2026-11-30T05:44:25.964Z,"272 km ESE of Attu Station, Alaska",earthquake,11.29,1.893,0.057,95,reviewed,us,us
+2026-11-30T04:57:46.686Z,51.7236,177.0207,10.49,4.1,mb,47,197,0.951,0.5,us,us6000uelz,2026-12-02T02:39:05.040Z,"289 km ESE of Attu Station, Alaska",earthquake,4.02,6.046,0.105,25,reviewed,us,us
+2026-11-30T05:04:36.701Z,51.5867,177.2345,10,4.2,mb,61,203,0.871,0.62,us,us6000uef9,2026-11-30T14:27:36.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.39,1.922,0.088,36,reviewed,us,us
+2026-11-30T05:09:27.791Z,51.582,176.997,1.1,4,ml,12,207,1,0.4,ak,aka2026xrlpou,2026-11-30T21:19:19.585Z,"295 km ESE of Attu Station, Alaska",earthquake,12.5,3.6902,0.2,10,reviewed,ak,ak
+2026-11-30T05:10:27.827Z,51.622,176.958,4.6,3.9,ml,9,205,1,0.7,ak,aka2026xrlqlj,2026-11-30T21:21:30.870Z,"291 km ESE of Attu Station, Alaska",earthquake,15.7,4.0146,0.1,6,reviewed,ak,ak
+2026-11-30T05:12:52.702Z,51.561,176.7453,10,4.1,mb,59,211,1.163,0.63,us,us6000uefa,2026-12-04T15:34:43.040Z,"282 km ESE of Attu Station, Alaska",earthquake,6.52,2.002,0.096,30,reviewed,us,us
+2026-11-30T05:15:13.155Z,51.667,177.503,6.3,3.9,ml,12,195,0.7,0.7,ak,aka2026xrlurc,2026-11-30T21:40:21.605Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,9.9,3.5292,0.2,9,reviewed,ak,ak
+2026-11-30T05:15:48.086Z,51.854,176.946,6,4.1,ml,8,191,1,0.5,ak,aka2026xrlvbs,2026-11-30T21:35:58.457Z,"278 km ESE of Attu Station, Alaska",earthquake,21.4,4.5777,0.2,8,reviewed,ak,ak
+2026-11-30T05:18:25.936Z,51.7009,177.2714,10,5,mb,74,115,0.808,0.85,us,us6000uef8,2026-12-01T05:26:44.354Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.86,1.856,0.045,157,reviewed,us,us
+2026-11-30T05:21:59.417Z,51.6339,176.7996,10,5.3,mb,101,83,1.108,0.86,us,us6000uefc,2026-11-30T07:32:01.640Z,"281 km ESE of Attu Station, Alaska",earthquake,7.6,1.87,0.037,243,reviewed,us,us
+2026-11-30T05:30:58.278Z,51.99,177.141,18.9,3.7,ml,13,179,0.8,0.2,ak,aka2026xrmifr,2026-11-30T21:42:35.335Z,"285 km ESE of Attu Station, Alaska",earthquake,22.4,6.6473,0.1,8,reviewed,ak,ak
+2026-11-30T05:47:08.264Z,51.7329,177.2222,10,4.3,mb,73,189,0.827,0.51,us,us6000ueg3,2026-12-01T05:41:40.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.61,1.912,0.071,56,reviewed,us,us
+2026-11-30T05:52:36.680Z,52.0045,177.2172,10,4.1,mb,51,177,0.8,0.53,us,us6000uefz,2026-12-01T05:50:28.040Z,"289 km ESE of Attu Station, Alaska",earthquake,8.44,1.894,0.097,29,reviewed,us,us
+2026-11-30T05:54:14.721Z,51.828,176.901,1.2,3.9,ml,12,193,1,0.5,ak,aka2026xrnckj,2026-11-30T21:44:42.889Z,"277 km ESE of Attu Station, Alaska",earthquake,17.7,3.3073,0.1,9,reviewed,ak,ak
+2026-11-30T05:55:50.822Z,51.8626,177.3185,16.874,3.7,ml,11,184,0.743,1.23,us,us6000ueg0,2026-12-01T05:53:13.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.08,3.674,0.128,8,reviewed,us,us
+2026-11-30T05:59:58.291Z,51.761,176.624,6.3,4,ml,14,201,1.2,0.4,ak,aka2026xrnhwh,2026-11-30T21:46:45.324Z,"263 km ESE of Attu Station, Alaska",earthquake,17.4,3.3955,0.1,11,reviewed,ak,ak
+2026-11-30T06:04:56.616Z,51.7236,177.0298,10,4.2,mb,72,191,0.945,0.58,us,us6000uefy,2026-12-01T06:01:20.040Z,"290 km ESE of Attu Station, Alaska",earthquake,6.12,1.937,0.08,44,reviewed,us,us
+2026-11-30T06:07:52.962Z,51.884,177.01,1.2,4,ml,12,188,0.9,0.5,ak,aka2026xrnofu,2026-11-30T21:53:34.572Z,"281 km ESE of Attu Station, Alaska",earthquake,17.8,3.1759,0.1,8,reviewed,ak,ak
+2026-11-30T06:10:03.717Z,51.791,177.3379,10,4.1,mb,40,188,0.744,0.47,us,us6000ueg1,2026-12-01T06:09:52.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.12,1.931,0.145,15,reviewed,us,us
+2026-11-30T06:14:39.971Z,51.666,177.109,12,4,ml,13,200,0.9,0.5,ak,aka2026xrnucs,2026-11-30T21:55:59.991Z,"298 km ESE of Attu Station, Alaska",earthquake,15.3,4.4235,0.2,10,reviewed,ak,ak
+2026-11-30T06:16:42.827Z,52.155,177.006,3.6,4.2,ml,10,171,1,0.7,ak,aka2026xrnvww,2026-11-30T21:59:28.470Z,"270 km ESE of Attu Station, Alaska",earthquake,29.6,4.0024,0.2,8,reviewed,ak,ak
+2026-11-30T06:21:43.969Z,51.793,176.98,10,4.3,mb,95,188,0.961,0.46,us,us6000uefx,2026-11-30T09:36:16.040Z,"283 km ESE of Attu Station, Alaska",earthquake,4.26,1.936,0.061,75,reviewed,us,us
+2026-11-30T06:25:01.146Z,52.202,177.2298,10,4.9,mb,64,82,0.824,0.77,us,us6000uefv,2026-12-03T22:58:35.804Z,"283 km ESE of Attu Station, Alaska",earthquake,6.5,1.836,0.043,173,reviewed,us,us
+2026-11-30T06:37:29.103Z,51.796,176.925,8.8,4.4,ml,11,212,1,0.5,ak,aka2026xronyt,2026-11-30T22:02:44.913Z,"280 km ESE of Attu Station, Alaska",earthquake,25.6,3.144,0.2,8,reviewed,ak,ak
+2026-11-30T06:41:43.844Z,51.8525,177.393,10,3.6,ml,15,183,0.699,0.57,us,us6000ueg4,2026-12-01T06:37:07.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.64,1.978,0.105,12,reviewed,us,us
+2026-11-30T06:44:38.851Z,51.96,176.589,2.5,4.2,ml,12,190,1.2,0.4,ak,aka2026xroudd,2026-11-30T22:08:43.418Z,"251 km ESE of Attu Station, Alaska",earthquake,27.7,3.8801,0.1,9,reviewed,ak,ak
+2026-11-30T06:52:54.844Z,52.178,177.278,10,5.4,mb,84,75,0.828,0.82,us,us6000ueg6,2026-12-03T22:58:58.453Z,"287 km ESE of Attu Station, Alaska",earthquake,6.62,1.85,0.03,381,reviewed,us,us
+2026-11-30T06:55:31.702Z,51.8854,177.4803,10,4.1,ml,16,180,0.641,0.35,us,us6000uegx,2026-12-04T15:50:52.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,2.49,1.954,0.088,17,reviewed,us,us
+2026-11-30T07:01:18.037Z,52.0126,178.4506,9.955,3.3,ml,13,282,0.057,0.32,us,us6000uf6x,2026-12-07T14:30:55.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.44,5.34,0.091,16,reviewed,us,us
+2026-11-30T07:04:42.543Z,51.6758,177.0918,10,4.9,mb,83,108,0.922,0.67,us,us6000ueg9,2026-11-30T07:27:41.350Z,"296 km ESE of Attu Station, Alaska",earthquake,7.21,1.851,0.054,107,reviewed,us,us
+2026-11-30T07:07:25.195Z,51.932,176.9697,10,4.5,mb,91,163,0.954,0.44,us,us6000uegb,2026-11-30T22:14:17.858Z,"276 km ESE of Attu Station, Alaska",earthquake,7.23,1.92,0.069,61,reviewed,us,us
+2026-11-30T07:08:26.257Z,51.9,176.901,10.5,4.3,ml,11,189,1,0.1,ak,aka2026xrposx,2026-11-30T22:17:52.131Z,"274 km ESE of Attu Station, Alaska",earthquake,19.5,3.7885,0.2,6,reviewed,ak,ak
+2026-11-30T07:14:43.743Z,51.8101,177.3047,10,4.2,mb,37,187,0.76,0.51,us,us6000uegi,2026-12-01T07:13:46.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.12,1.924,0.159,11,reviewed,us,us
+2026-11-30T07:31:08.950Z,51.813,177.034,5.6,3.7,ml,11,192,0.9,0.8,ak,aka2026xrqikx,2026-11-30T22:21:31.663Z,"286 km ESE of Attu Station, Alaska",earthquake,17.8,3.5034,0.1,8,reviewed,ak,ak
+2026-11-30T07:36:15.531Z,51.87,177.131,4.9,3.9,ml,11,334,0.9,0.6,ak,aka2026xrqmwc,2026-11-30T22:23:52.958Z,"289 km ESE of Attu Station, Alaska",earthquake,20.5,2.9072,0.2,8,reviewed,ak,ak
+2026-11-30T07:38:31.413Z,51.928,177.066,5,3.8,ml,11,184,0.9,0.6,ak,aka2026xrqove,2026-11-30T22:26:36.256Z,"283 km ESE of Attu Station, Alaska",earthquake,18.4,0,0.1,6,reviewed,ak,ak
+2026-11-30T07:40:24.590Z,51.9264,176.8678,10,4.3,mb,72,187,1.017,0.8,us,us6000uegr,2026-12-01T07:33:10.040Z,"270 km ESE of Attu Station, Alaska",earthquake,7.32,1.916,0.077,48,reviewed,us,us
+2026-11-30T07:45:42.833Z,51.9558,176.9512,10,4.6,mb,90,98,0.965,0.67,us,us6000uegn,2026-11-30T08:04:18.040Z,"274 km ESE of Attu Station, Alaska",earthquake,7.72,1.854,0.055,101,reviewed,us,us
+2026-11-30T07:50:26.790Z,51.884,177.304,6.5,3.6,ml,13,183,0.8,0.5,ak,aka2026xrqzdy,2026-11-30T22:28:54.052Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,16.5,3.2948,0.1,8,reviewed,ak,ak
+2026-11-30T07:54:24.572Z,51.615,176.999,1.9,4,ml,9,205,1,0.5,ak,aka2026xrrcph,2026-11-30T22:31:32.723Z,"294 km ESE of Attu Station, Alaska",earthquake,13.6,3.6886,0.2,6,reviewed,ak,ak
+2026-11-30T08:13:00.057Z,51.674,176.865,11.2,3.7,ml,8,203,1.1,0.6,ak,aka2026xrrssk,2026-11-30T22:36:25.078Z,"283 km ESE of Attu Station, Alaska",earthquake,15.2,6.7752,0.1,6,reviewed,ak,ak
+2026-11-30T08:14:16.115Z,51.829,177.204,8.6,3.7,ml,11,188,0.8,0.4,ak,aka2026xrrtuz,2026-11-30T22:34:16.855Z,"296 km ESE of Attu Station, Alaska",earthquake,16.5,3.0456,0.1,6,reviewed,ak,ak
+2026-11-30T08:23:14.146Z,51.9278,177.2531,10,4.2,mb,38,181,0.778,0.49,us,us6000ueh8,2026-12-01T08:19:47.040Z,"295 km ESE of Attu Station, Alaska",earthquake,5.65,1.943,0.118,20,reviewed,us,us
+2026-11-30T08:32:12.338Z,51.913,176.883,7.3,3.5,ml,8,188,1,0.9,ak,aka2026xrsjjj,2026-11-30T22:39:03.237Z,"272 km ESE of Attu Station, Alaska",earthquake,28.4,4.9464,0.1,7,reviewed,ak,ak
+2026-11-30T08:39:19.009Z,51.868,177.267,6.1,3.6,ml,12,185,0.8,0.4,ak,aka2026xrspnr,2026-11-30T22:45:23.624Z,"298 km ESE of Attu Station, Alaska",earthquake,15.8,3.1144,0.1,8,reviewed,ak,ak
+2026-11-30T09:04:44.106Z,51.5889,176.8328,10,3.9,mb,18,290,1.102,0.83,us,us6000uenb,2026-12-07T09:01:11.040Z,"285 km ESE of Attu Station, Alaska",earthquake,7.62,1.986,0.258,4,reviewed,us,us
+2026-11-30T09:16:17.284Z,51.907,177.3503,9.029,3.5,ml,10,180,0.719,0.37,us,us6000uend,2026-12-07T09:05:44.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.54,6.72,0.128,8,reviewed,us,us
+2026-11-30T09:26:10.516Z,51.6752,176.8953,10,3.8,mb,34,202,1.039,0.88,us,us6000uene,2026-12-07T09:10:39.040Z,"284 km ESE of Attu Station, Alaska",earthquake,4.02,1.952,0.131,15,reviewed,us,us
+2026-11-30T09:36:09.732Z,51.7613,177.0448,10,3.9,mb,30,194,0.928,0.87,us,us6000uenf,2026-12-07T09:18:01.040Z,"289 km ESE of Attu Station, Alaska",earthquake,5.65,1.974,0.143,13,reviewed,us,us
+2026-11-30T09:41:05.846Z,51.6786,176.7341,11.31,4.1,mb,43,194,1.135,0.6,us,us6000uenh,2026-12-08T06:54:01.040Z,"274 km ESE of Attu Station, Alaska",earthquake,11.56,10.373,0.117,20,reviewed,us,us
+2026-11-30T09:57:13.834Z,51.7958,176.9453,10,3.7,mb,19,194,0.982,0.81,us,us6000uenj,2026-12-08T07:05:26.040Z,"281 km ESE of Attu Station, Alaska",earthquake,5.96,1.973,0.252,4,reviewed,us,us
+2026-11-30T10:14:02.782Z,51.7632,177.3102,10,3.5,ml,12,190,0.767,0.42,us,us6000uenp,2026-12-08T10:45:19.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.14,1.965,0.128,8,reviewed,us,us
+2026-11-30T10:21:07.680Z,51.7673,177.1181,10,3.9,mb,19,193,0.882,0.7,us,us6000ueki,2026-12-07T07:11:18.040Z,"293 km ESE of Attu Station, Alaska",earthquake,5.77,1.975,0.257,4,reviewed,us,us
+2026-11-30T10:28:28.761Z,51.9753,176.9471,10,3.6,ml,15,183,0.967,0.5,us,us6000uenq,2026-12-08T10:51:45.040Z,"273 km ESE of Attu Station, Alaska",earthquake,6.04,1.974,0.105,12,reviewed,us,us
+2026-11-30T10:34:31.053Z,51.7361,176.9473,10,4.2,mb,48,197,0.992,0.71,us,us6000uekp,2026-12-07T08:38:24.040Z,"284 km ESE of Attu Station, Alaska",earthquake,7.15,1.933,0.095,31,reviewed,us,us
+2026-11-30T10:36:28.819Z,51.9049,177.2798,12.222,3.5,ml,13,182,0.763,0.38,us,us6000uenu,2026-12-08T10:54:34.040Z,"297 km ESE of Attu Station, Alaska",earthquake,5.84,6.741,0.105,12,reviewed,us,us
+2026-11-30T10:47:55.345Z,51.8437,176.2848,10,4.6,mb,58,105,1.383,0.99,us,us6000uehp,2026-12-01T11:15:46.040Z,"238 km ESE of Attu Station, Alaska",earthquake,14.53,1.935,0.065,71,reviewed,us,us
+2026-11-30T10:51:42.563Z,51.8552,176.871,10,4.2,mb,58,112,1.02,0.78,us,us6000uekr,2026-12-07T08:49:19.040Z,"274 km ESE of Attu Station, Alaska",earthquake,4.68,1.785,0.094,31,reviewed,us,us
+2026-11-30T11:25:59.282Z,51.7082,177.0635,9.116,3.7,ml,13,198,0.929,0.36,us,us6000uenv,2026-12-08T10:57:44.040Z,"293 km ESE of Attu Station, Alaska",earthquake,5.89,9.283,0.105,12,reviewed,us,us
+2026-11-30T11:30:44.952Z,51.8175,177.063,10,3.2,ml,10,191,0.906,0.44,us,us6000uenx,2026-12-08T11:00:33.040Z,"287 km ESE of Attu Station, Alaska",earthquake,4.77,1.745,0.128,8,reviewed,us,us
+2026-11-30T11:33:14.015Z,51.866,177.3666,10.803,3.2,ml,10,183,0.713,0.62,us,us6000uenz,2026-12-08T11:06:36.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.52,6.622,0.115,10,reviewed,us,us
+2026-11-30T11:34:21.357Z,51.8775,177.316,13.843,3.2,ml,10,183,0.743,0.62,us,us6000ugyq,2026-12-08T11:06:16.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.47,6.658,0.115,10,reviewed,us,us
+2026-11-30T11:37:50.709Z,51.9499,177.3783,13.473,3.3,ml,9,177,0.7,0.33,us,us6000uep3,2026-12-08T11:23:50.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.36,6.328,0.128,8,reviewed,us,us
+2026-11-30T11:40:07.785Z,51.8653,177.3167,11.059,3.1,ml,9,184,0.744,0.52,us,us6000uep6,2026-12-08T11:26:13.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.47,6.687,0.128,8,reviewed,us,us
+2026-11-30T12:22:39.197Z,52.0346,177.5002,13.731,3.2,ml,11,170,0.628,0.49,us,us6000uepb,2026-12-08T11:31:02.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.42,6.279,0.115,10,reviewed,us,us
+2026-11-30T12:24:31.913Z,51.8816,177.4644,11.361,3.6,ml,14,180,0.651,0.48,us,us6000uepd,2026-12-08T11:34:28.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.27,6.644,0.097,14,reviewed,us,us
+2026-11-30T12:41:44.256Z,51.7792,177.1001,9.174,3.4,ml,11,193,0.89,0.59,us,us6000uepf,2026-12-08T11:36:43.040Z,"292 km ESE of Attu Station, Alaska",earthquake,2.99,8.689,0.105,12,reviewed,us,us
+2026-11-30T12:53:16.359Z,51.7523,176.5827,10,5.2,mb,85,82,1.211,1.39,us,us6000uehy,2026-12-03T22:52:30.929Z,"261 km ESE of Attu Station, Alaska",earthquake,8.13,1.784,0.032,402,reviewed,us,us
+2026-11-30T12:59:59.992Z,52.1092,177.0976,10,5,mb,120,92,0.884,0.52,us,us6000uei0,2026-12-10T20:31:38.040Z,"278 km ESE of Attu Station, Alaska",earthquake,6.02,1.773,0.041,193,reviewed,us,us
+2026-11-30T13:10:50.978Z,51.887,176.7216,10,3.5,ml,13,192,1.109,0.35,us,us6000ueph,2026-12-10T21:23:58.040Z,"263 km ESE of Attu Station, Alaska",earthquake,6.59,1.946,0.115,10,reviewed,us,us
+2026-11-30T13:11:53.010Z,51.7832,176.7411,10,4.5,mb,87,114,1.109,0.95,us,us6000uei5,2026-12-10T22:13:16.040Z,"269 km ESE of Attu Station, Alaska",earthquake,7.96,1.779,0.054,100,reviewed,us,us
+2026-11-30T13:24:55.314Z,51.8201,177.0364,10,3.3,ml,10,191,0.922,0.45,us,us6000uepi,2026-12-10T22:16:15.040Z,"286 km ESE of Attu Station, Alaska",earthquake,4.31,1.979,0.128,8,reviewed,us,us
+2026-11-30T13:26:57.752Z,51.6629,177.1044,10,3.4,ml,12,200,0.918,0.21,us,us6000uepj,2026-12-10T22:20:35.040Z,"298 km ESE of Attu Station, Alaska",earthquake,3.76,1.842,0.128,8,reviewed,us,us
+2026-11-30T13:32:17.833Z,51.7913,177.3148,9.208,3.2,ml,9,188,0.757,0.82,us,us6000uerl,2026-12-10T22:30:07.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.22,8.832,0.128,8,reviewed,us,us
+2026-11-30T13:36:58.693Z,51.873,177.2,8.6,3.4,ml,8,186,0.8,0.2,ak,aka2026xscnqa,2026-12-01T06:29:36.191Z,"294 km ESE of Attu Station, Alaska",earthquake,18.7,3.766,0.1,6,reviewed,ak,ak
+2026-11-30T14:03:30.933Z,51.828,177.3,6.1,3.7,ml,13,187,0.8,0.5,ak,aka2026xsdkqg,2026-11-30T19:20:27.865Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.7,3.2172,0.1,9,reviewed,ak,ak
+2026-11-30T14:04:20.567Z,51.772,177.252,10.5,4.1,ml,17,191,0.8,0.6,ak,aka2026xsdlix,2026-11-30T19:16:00.738Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14,2.5958,0.2,12,reviewed,ak,ak
+2026-11-30T14:07:17.894Z,51.815,177.039,5.3,3.5,ml,8,192,0.9,0.5,ak,aka2026xsdnxo,2026-12-01T06:36:51.866Z,"286 km ESE of Attu Station, Alaska",earthquake,18.5,3.9117,0.1,7,reviewed,ak,ak
+2026-11-30T14:17:05.966Z,51.842,177.409,7.4,3.6,ml,12,184,0.7,0.8,ak,aka2026xsdwhy,2026-11-30T19:22:37.619Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,13.9,3.4355,0.1,8,reviewed,ak,ak
+2026-11-30T14:21:08.369Z,51.66,176.846,6.9,4.1,ml,17,204,1.1,0.5,ak,aka2026xsdzxo,2026-12-01T06:41:19.446Z,"282 km ESE of Attu Station, Alaska",earthquake,13.8,2.9115,0.1,12,reviewed,ak,ak
+2026-11-30T14:22:14.805Z,51.85,177.124,2.5,3.7,ml,10,188,0.9,0.4,ak,aka2026xseawn,2026-12-01T06:49:12.969Z,"290 km ESE of Attu Station, Alaska",earthquake,16.8,3.3161,0.1,3,reviewed,ak,ak
+2026-11-30T14:43:35.888Z,51.572,176.783,3.5,3.7,ml,10,210,1.1,0.6,ak,aka2026xsetjw,2026-12-01T06:53:27.551Z,"283 km ESE of Attu Station, Alaska",earthquake,16.3,4.1203,0.1,7,reviewed,ak,ak
+2026-11-30T14:52:15.687Z,51.895,177.272,4.3,3.4,ml,11,183,0.8,0.5,ak,aka2026xsfbbh,2026-12-01T06:54:45.722Z,"297 km ESE of Attu Station, Alaska",earthquake,15.6,3.3872,0.1,7,reviewed,ak,ak
+2026-11-30T14:54:14.763Z,51.907,177.275,9.3,3.5,ml,8,182,0.8,0.5,ak,aka2026xsfcpx,2026-12-01T06:56:30.651Z,"297 km ESE of Attu Station, Alaska",earthquake,20.7,4.7257,0.1,6,reviewed,ak,ak
+2026-11-30T14:55:48.987Z,51.694,176.952,18.4,3.6,ml,10,201,1,0.4,ak,aka2026xsfdzi,2026-12-01T07:00:31.685Z,"287 km ESE of Attu Station, Alaska",earthquake,15.2,8.466,0.1,8,reviewed,ak,ak
+2026-11-30T14:58:53.757Z,51.826,177.328,8,3.5,ml,10,187,0.7,0.5,ak,aka2026xsfgqt,2026-12-01T07:02:06.700Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,15.7,3.4873,0.2,6,reviewed,ak,ak
+2026-11-30T15:07:00.507Z,51.7183,176.7621,10,3.5,ml,12,201,1.109,0.87,us,us6000uevx,2026-12-05T18:38:19.040Z,"274 km ESE of Attu Station, Alaska",earthquake,3.86,1.78,0.105,12,reviewed,us,us
+2026-11-30T15:22:30.171Z,51.8626,176.9896,10,4,ml,12,189,0.946,0.85,us,us6000uel0,2026-12-05T18:01:26.040Z,"281 km ESE of Attu Station, Alaska",earthquake,4.67,1.982,0.091,16,reviewed,us,us
+2026-11-30T15:26:48.027Z,51.7702,177.004,10,4.1,mb,22,194,0.951,0.73,us,us6000uel1,2026-12-05T18:30:09.040Z,"286 km ESE of Attu Station, Alaska",earthquake,3.33,1.966,0.213,6,reviewed,us,us
+2026-11-30T15:28:09.300Z,51.782,177.45,10,3.3,ml,9,187,0.678,0.63,us,us6000uevz,2026-12-05T18:31:34.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.32,1.669,0.128,8,reviewed,us,us
+2026-11-30T15:30:43.915Z,51.5997,176.8794,10,4.5,mb,85,121,1.109,1.1,us,us6000ueix,2026-11-30T19:39:29.749Z,"287 km ESE of Attu Station, Alaska",earthquake,7.82,1.875,0.053,105,reviewed,us,us
+2026-11-30T15:34:32.537Z,51.8374,177.4462,10,3.6,ml,13,183,0.668,0.4,us,us6000uel3,2026-12-05T18:45:16.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.14,1.976,0.097,14,reviewed,us,us
+2026-11-30T15:45:03.869Z,51.7196,176.9761,10,3.7,ml,17,198,0.979,0.57,us,us6000uel4,2026-12-05T18:56:00.040Z,"287 km ESE of Attu Station, Alaska",earthquake,4.99,1.976,0.097,14,reviewed,us,us
+2026-11-30T15:46:03.249Z,51.7713,177.1757,10,3.7,ml,11,192,0.846,0.39,us,us6000uel5,2026-12-05T18:58:07.040Z,"297 km ESE of Attu Station, Alaska",earthquake,3.05,1.975,0.128,8,reviewed,us,us
+2026-11-30T15:57:15.985Z,51.6018,177.013,10,4.5,mb,44,133,0.993,0.91,us,us6000uel7,2026-12-05T19:10:13.040Z,"295 km ESE of Attu Station, Alaska",earthquake,4.4,1.886,0.101,29,reviewed,us,us
+2026-11-30T15:59:07.685Z,51.9544,176.9337,10,3.5,ml,9,184,0.975,0.75,us,us6000uew2,2026-12-05T19:20:08.040Z,"273 km ESE of Attu Station, Alaska",earthquake,6.43,1.981,0.128,8,reviewed,us,us
+2026-11-30T16:17:41.972Z,51.872,177.28,10,3.5,ml,13,184,0.766,0.42,us,us6000uew3,2026-12-05T19:29:32.040Z,"299 km ESE of Attu Station, Alaska",earthquake,3.53,1.974,0.105,12,reviewed,us,us
+2026-11-30T16:21:55.827Z,51.8829,176.9983,10,3,ml,10,188,0.939,0.8,us,us6000uewc,2026-12-05T19:32:58.040Z,"280 km ESE of Attu Station, Alaska",earthquake,4.73,1.964,0.148,6,reviewed,us,us
+2026-11-30T16:27:52.908Z,51.8975,176.8946,10,3.7,ml,16,188,1.002,0.85,us,us6000uel8,2026-12-05T19:36:28.040Z,"273 km ESE of Attu Station, Alaska",earthquake,4.63,1.979,0.091,16,reviewed,us,us
+2026-11-30T16:29:47.463Z,51.7147,177.0634,10,3.5,ml,13,197,0.928,0.74,us,us6000uewg,2026-12-05T19:39:48.040Z,"293 km ESE of Attu Station, Alaska",earthquake,3.93,1.845,0.105,12,reviewed,us,us
+2026-11-30T16:51:50.614Z,51.8652,176.8642,10,3.6,ml,17,191,1.023,1.05,us,us6000uel9,2026-12-05T19:41:48.040Z,"273 km ESE of Attu Station, Alaska",earthquake,5.15,1.972,0.105,12,reviewed,us,us
+2026-11-30T17:17:50.408Z,51.8371,177.2384,14.449,3.1,ml,9,187,0.796,1.15,us,us6000uewh,2026-12-01T20:54:50.040Z,"298 km ESE of Attu Station, Alaska",earthquake,5.55,3.928,0.128,8,reviewed,us,us
+2026-11-30T17:42:24.895Z,51.769,177.273,5.9,3.5,ml,14,191,0.8,0.4,ak,aka2026xskslb,2026-12-01T20:59:09.328Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,13.8,3.2961,0.1,9,reviewed,ak,ak
+2026-11-30T17:46:44.495Z,51.923,177.123,7.1,3.5,ml,11,184,0.9,0.3,ak,aka2026xskwep,2026-12-01T20:59:52.453Z,"287 km ESE of Attu Station, Alaska",earthquake,21.5,4.2549,0.1,8,reviewed,ak,ak
+2026-11-30T17:58:47.840Z,52.122,176.932,12.2,3.6,ml,10,190,1,0.3,ak,aka2026xslgqj,2026-12-01T21:04:20.347Z,"266 km ESE of Attu Station, Alaska",earthquake,111.9,8.0284,0.1,7,reviewed,ak,ak
+2026-11-30T18:33:50.929Z,51.8401,176.8766,10,4.3,mb,41,167,1.018,1.1,us,us6000uela,2026-12-01T20:50:36.040Z,"275 km ESE of Attu Station, Alaska",earthquake,6.59,1.931,0.098,29,reviewed,us,us
+2026-11-30T19:12:29.496Z,51.8553,176.8857,10,4.3,mb,56,187,1.011,1.01,us,us6000uelb,2026-12-01T20:44:00.040Z,"275 km ESE of Attu Station, Alaska",earthquake,4.78,1.956,0.073,52,reviewed,us,us
+2026-11-30T19:14:50.087Z,51.7618,177.0538,10,4,mb,29,194,0.922,1.28,us,us6000uelc,2026-12-01T20:47:50.040Z,"290 km ESE of Attu Station, Alaska",earthquake,4.95,1.965,0.139,14,reviewed,us,us
+2026-11-30T19:17:38.723Z,51.6823,176.7162,10,4.7,mb,50,194,1.183,1.17,us,us6000ueky,2026-12-03T22:45:25.374Z,"273 km ESE of Attu Station, Alaska",earthquake,9.02,1.942,0.052,110,reviewed,us,us
+2026-11-30T19:39:20.454Z,51.7413,176.9626,10,4.1,mb,48,197,0.982,0.55,us,us6000ueld,2026-12-01T20:36:07.040Z,"285 km ESE of Attu Station, Alaska",earthquake,6.08,1.906,0.097,29,reviewed,us,us
+2026-11-30T19:40:52.483Z,51.82,177.356,6.9,3.5,ml,13,186,0.7,0.5,ak,aka2026xsordo,2026-12-01T21:09:31.188Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.7,3.5448,0.1,8,reviewed,ak,ak
+2026-11-30T19:42:08.969Z,51.707,177.045,8.9,4.1,ml,17,198,0.9,0.4,ak,aka2026xsosfy,2026-12-01T20:32:54.040Z,"292 km ESE of Attu Station, Alaska",earthquake,14.4,3.0647,0.1,12,reviewed,ak,ak
+2026-11-30T20:08:19.429Z,51.6422,177.0685,10,4.2,mb,46,202,0.946,0.71,us,us6000uelf,2026-12-01T20:29:47.040Z,"297 km ESE of Attu Station, Alaska",earthquake,9.49,1.963,0.09,34,reviewed,us,us
+2026-11-30T20:12:57.579Z,51.891,177.326,15.3,3.3,ml,8,183,0.7,0.3,ak,aka2026xspsyw,2026-12-01T21:14:34.538Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,20.5,4.4068,0.1,6,reviewed,ak,ak
+2026-11-30T20:24:18.219Z,51.668,176.6398,10,5.2,mww,128,110,1.194,0.76,us,us6000ueli,2026-12-03T22:40:12.229Z,"269 km ESE of Attu Station, Alaska",earthquake,6.56,1.852,0.086,13,reviewed,us,us
+2026-11-30T20:28:44.511Z,51.5473,176.6638,10,4.3,mb,32,213,1.216,0.8,us,us6000uelk,2026-12-01T21:22:07.962Z,"278 km ESE of Attu Station, Alaska",earthquake,6.03,1.977,0.129,17,reviewed,us,us
+2026-11-30T20:33:16.132Z,51.419,177.15,13.5,3.6,ml,7,215,1,0.6,ak,aka2026xsqkos,2026-12-01T21:24:18.078Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,12.6,8.8553,0.2,6,reviewed,ak,ak
+2026-11-30T20:35:21.527Z,51.805,176.834,1.6,3.4,ml,8,195,1,0.7,ak,aka2026xsqmjv,2026-12-01T21:28:28.730Z,"274 km ESE of Attu Station, Alaska",earthquake,20.5,4.8134,0.1,7,reviewed,ak,ak
+2026-11-30T20:45:51.430Z,51.506,176.533,3.1,3.8,ml,13,217,1.3,0.8,ak,aka2026xsqvmm,2026-12-01T21:34:51.805Z,"273 km SE of Attu Station, Alaska",earthquake,13.9,4.0037,0.1,10,reviewed,ak,ak
+2026-11-30T20:54:33.002Z,51.964,177.283,7.6,3.3,ml,9,178,0.8,0.5,ak,aka2026xsrdal,2026-12-01T21:35:27.550Z,"295 km ESE of Attu Station, Alaska",earthquake,26.7,6.7996,0.1,7,reviewed,ak,ak
+2026-11-30T21:28:01.230Z,51.9078,177.5371,10,3.5,ml,16,328,0.604,0.51,us,us6000uex2,2026-12-06T23:57:13.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,6.24,1.978,0.115,10,reviewed,us,us
+2026-11-30T21:46:29.370Z,51.8354,177.2363,10.601,3.5,ml,17,187,0.797,0.32,us,us6000uenr,2026-12-01T03:30:38.040Z,"298 km ESE of Attu Station, Alaska",earthquake,5.71,6.736,0.115,10,reviewed,us,us
+2026-11-30T21:58:07.420Z,51.9128,177.1128,10,3.1,ml,7,184,0.866,0.51,us,us6000uex3,2026-12-07T00:03:30.040Z,"286 km ESE of Attu Station, Alaska",earthquake,6.27,1.981,0.148,6,reviewed,us,us
+2026-11-30T22:09:07.994Z,51.6358,176.774,10,3.5,ml,9,220,1.123,1.2,us,us6000uex4,2026-12-07T00:05:28.040Z,"279 km ESE of Attu Station, Alaska",earthquake,5.68,2.02,0.148,6,reviewed,us,us
+2026-11-30T23:39:53.205Z,51.5495,176.4732,10,4.5,mb,60,177,1.328,0.66,us,us6000uep7,2026-12-08T00:27:09.040Z,"267 km SE of Attu Station, Alaska",earthquake,6.29,1.921,0.071,57,reviewed,us,us
+2026-11-30T23:49:39.045Z,51.661,176.6058,10,4.2,mb,33,220,1.217,0.84,us,us6000uex5,2026-12-08T00:30:17.040Z,"268 km ESE of Attu Station, Alaska",earthquake,7.53,1.984,0.146,13,reviewed,us,us
+2026-11-30T23:52:37.935Z,51.9999,177.1356,10,3.5,ml,11,178,0.851,0.78,us,us6000uex6,2026-12-07T00:21:56.040Z,"284 km ESE of Attu Station, Alaska",earthquake,5.58,1.978,0.115,10,reviewed,us,us
+2026-11-30T23:53:41.676Z,51.9605,177.326,10,3.7,ml,14,177,0.733,0.71,us,us6000uexa,2026-12-07T00:27:43.040Z,"298 km ESE of Attu Station, Alaska",earthquake,3.12,1.969,0.105,12,reviewed,us,us
+2026-11-30T23:55:41.178Z,51.7295,176.8847,35,4.2,mb,70,170,1.032,0.75,us,us6000uepe,2026-12-08T00:33:31.040Z,"281 km ESE of Attu Station, Alaska",earthquake,5.14,1.895,0.095,31,reviewed,us,us
+2026-12-01T00:25:28.059Z,52.3803,177.3915,10,3.3,ml,13,174,0.803,0.69,us,us6000uf7t,2026-12-07T00:30:06.040Z,"289 km ESE of Attu Station, Alaska",earthquake,4.21,1.999,0.115,10,reviewed,us,us
+2026-12-01T00:42:38.715Z,51.6477,176.9329,10,4.2,mb,26,203,1.024,0.67,us,us6000uf7u,2026-12-07T00:34:57.040Z,"288 km ESE of Attu Station, Alaska",earthquake,3.33,1.956,0.176,9,reviewed,us,us
+2026-12-01T01:12:39.689Z,51.7295,177.1423,5.861,3.8,mb,27,195,0.876,0.67,us,us6000uere,2026-12-02T02:58:53.040Z,"297 km ESE of Attu Station, Alaska",earthquake,2.75,7.818,0.207,6,reviewed,us,us
+2026-12-01T01:35:17.053Z,51.762,176.922,3.2,4.3,ml,9,197,1,0.5,ak,aka2026xtamlf,2026-12-02T23:53:14.109Z,"281 km ESE of Attu Station, Alaska",earthquake,20.6,4.1011,0.2,6,reviewed,ak,ak
+2026-12-01T01:43:55.598Z,51.759,176.988,14.4,4,ml,12,196,1,0.2,ak,aka2026xtatyb,2026-12-02T23:55:42.800Z,"286 km ESE of Attu Station, Alaska",earthquake,20.4,10.7836,0.2,8,reviewed,ak,ak
+2026-12-01T02:08:53.894Z,51.719,177.055,10.9,4,ml,7,197,0.9,0.3,ak,aka2026xtbpoz,2026-12-02T23:59:33.136Z,"292 km ESE of Attu Station, Alaska",earthquake,21.9,10.0267,0.2,7,reviewed,ak,ak
+2026-12-01T02:38:08.970Z,51.981,177.323,13.6,3.5,ml,10,177,0.7,0.4,ak,aka2026xtcoyl,2026-12-03T00:02:45.709Z,"297 km ESE of Attu Station, Alaska",earthquake,29.6,5.7474,0.2,8,reviewed,ak,ak
+2026-12-01T03:01:26.326Z,51.8539,177.2718,10.176,3.8,mb,31,157,0.808,0.3,us,us6000uerf,2026-12-02T03:04:46.040Z,"299 km ESE of Attu Station, Alaska",earthquake,4.91,3.945,0.153,11,reviewed,us,us
+2026-12-01T03:02:45.167Z,51.8815,177.3373,9.939,3.9,mb,36,182,0.765,0.52,us,us6000uerk,2026-12-02T03:11:53.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.93,3.324,0.124,17,reviewed,us,us
+2026-12-01T04:54:46.358Z,51.709,176.737,5.5,4,ml,12,203,1.1,0.6,ak,aka2026xthdpn,2026-12-02T20:08:22.945Z,"273 km ESE of Attu Station, Alaska",earthquake,19.3,4.939,0.2,9,reviewed,ak,ak
+2026-12-01T05:32:17.485Z,51.5668,176.6603,10,4.3,mb,26,211,1.211,1.18,us,us6000uerh,2026-12-02T09:23:37.040Z,"276 km ESE of Attu Station, Alaska",earthquake,6.08,1.959,0.138,15,reviewed,us,us
+2026-12-01T05:46:06.214Z,51.765,176.61,2.3,4,ml,11,201,1.2,0.2,ak,aka2026xtivxp,2026-12-03T00:17:27.630Z,"262 km ESE of Attu Station, Alaska",earthquake,25.6,7.1793,0.1,8,reviewed,ak,ak
+2026-12-01T05:54:57.083Z,51.5279,176.5989,10,3.9,mb,40,214,1.261,0.52,us,us6000uf67,2026-12-08T11:44:17.040Z,"275 km ESE of Attu Station, Alaska",earthquake,7.81,2.002,0.125,17,reviewed,us,us
+2026-12-01T08:13:44.618Z,51.961,177.399,16.2,3.5,ml,9,333,0.7,0.1,ak,aka2026xtntxy,2026-12-03T00:17:04.643Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,30.4,9.2973,0.2,6,reviewed,ak,ak
+2026-12-01T08:26:41.773Z,52.163,177.493,7.9,3.6,ml,10,171,0.7,0.3,ak,aka2026xtofdy,2026-12-03T00:40:14.395Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,43.7,5.7149,0.1,7,reviewed,ak,ak
+2026-12-01T09:05:39.115Z,52.002,177.097,4,3.7,ml,8,179,0.9,0.1,ak,aka2026xtpmyd,2026-12-03T00:44:25.685Z,"282 km ESE of Attu Station, Alaska",earthquake,42.4,8.0059,0.1,6,reviewed,ak,ak
+2026-12-01T11:48:51.259Z,51.6568,176.8041,10,4.3,mb,77,119,1.099,0.57,us,us6000uev4,2026-12-02T09:16:03.040Z,"280 km ESE of Attu Station, Alaska",earthquake,7.13,1.918,0.073,53,reviewed,us,us
+2026-12-01T12:17:17.918Z,51.66,176.94,9.5,3.7,ml,10,203,1,0.3,ak,aka2026xtvxcn,2026-12-03T17:42:24.691Z,"288 km ESE of Attu Station, Alaska",earthquake,17.7,4.6764,0.2,6,reviewed,ak,ak
+2026-12-01T12:40:08.941Z,51.5585,176.9453,10,4.2,mb,63,122,1.048,0.55,us,us6000ueus,2026-12-02T09:29:16.040Z,"294 km ESE of Attu Station, Alaska",earthquake,8.07,1.897,0.086,39,reviewed,us,us
+2026-12-01T13:19:29.897Z,52.004,176.769,5,4.1,ml,16,184,1.1,0.6,ak,aka2026xtxzat,2026-12-03T17:46:38.831Z,"261 km ESE of Attu Station, Alaska",earthquake,22.3,0,0.2,13,reviewed,ak,ak
+2026-12-01T14:44:28.170Z,51.588,176.554,5,3.9,ml,9,212,1.3,0.8,ak,aka2026xuaush,2026-12-03T17:50:57.860Z,"269 km ESE of Attu Station, Alaska",earthquake,14.2,0,0.1,6,reviewed,ak,ak
+2026-12-01T14:53:02.010Z,52.133,177.063,5.8,3.7,ml,9,172,0.9,0.4,ak,aka2026xubcdj,2026-12-03T17:55:07.677Z,"275 km ESE of Attu Station, Alaska",earthquake,38.8,5.915,0.1,6,reviewed,ak,ak
+2026-12-01T15:50:07.257Z,51.677,176.841,5.6,3.9,ml,11,203,1.1,0.7,ak,aka2026xuczqi,2026-12-03T17:57:07.722Z,"281 km ESE of Attu Station, Alaska",earthquake,19,4.8763,0.2,8,reviewed,ak,ak
+2026-12-01T15:54:21.672Z,51.6496,176.8106,10,3.8,mb,26,205,1.097,0.81,us,us6000ueuh,2026-12-03T16:11:34.040Z,"281 km ESE of Attu Station, Alaska",earthquake,6.31,1.991,0.153,11,reviewed,us,us
+2026-12-01T15:59:41.743Z,51.9876,177.437,9.219,4.8,mb,69,138,0.664,0.62,us,us6000ueu4,2026-12-03T22:36:55.146Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,8.09,4.465,0.058,91,reviewed,us,us
+2026-12-01T17:47:06.204Z,51.699,176.946,17.2,4,ml,12,200,1,0.6,ak,aka2026xugxgb,2026-12-02T22:29:31.818Z,"286 km ESE of Attu Station, Alaska",earthquake,18.2,11.111,0.1,9,reviewed,ak,ak
+2026-12-01T18:11:04.267Z,51.675,176.778,23.7,3.9,ml,14,204,1.1,0.7,ak,aka2026xuhrvv,2026-12-03T18:00:59.326Z,"277 km ESE of Attu Station, Alaska",earthquake,21.1,10.2164,0.2,11,reviewed,ak,ak
+2026-12-01T22:25:16.962Z,51.6922,176.9071,10,3.7,ml,20,201,1.027,0.71,us,us6000uexk,2026-12-02T01:28:15.040Z,"284 km ESE of Attu Station, Alaska",earthquake,2.25,1.968,0.091,16,reviewed,us,us
+2026-12-01T22:50:03.332Z,51.6811,176.8589,10,3.9,ml,21,202,1.059,0.64,us,us6000uey1,2026-12-02T01:29:16.040Z,"282 km ESE of Attu Station, Alaska",earthquake,5.73,1.981,0.081,20,reviewed,us,us
+2026-12-01T23:19:29.231Z,51.7163,176.7822,10,4.2,mb,45,171,1.097,0.97,us,us6000uey2,2026-12-09T01:56:30.040Z,"275 km ESE of Attu Station, Alaska",earthquake,5.72,1.78,0.132,16,reviewed,us,us
+2026-12-02T00:26:00.484Z,51.8737,177.1827,10,3.8,ml,23,185,0.825,0.56,us,us6000uey3,2026-12-02T04:24:44.040Z,"292 km ESE of Attu Station, Alaska",earthquake,6.1,1.983,0.091,16,reviewed,us,us
+2026-12-02T00:34:03.524Z,51.7841,177.1408,10,3.2,ml,11,192,0.865,0.47,us,us6000ugq9,2026-12-09T04:02:02.040Z,"294 km ESE of Attu Station, Alaska",earthquake,4.69,1.979,0.105,12,reviewed,us,us
+2026-12-02T02:09:30.727Z,52.031,177.381,14.9,3.1,ml,6,335,0.7,0.8,ak,aka2026xuxqrp,2026-12-07T16:42:43.755Z,"299 km ESE of Attu Station, Alaska",earthquake,26.8,4.1248,0.1,4,reviewed,ak,ak
+2026-12-02T02:13:25.169Z,51.7207,176.6302,7.507,4.3,mb,34,203,1.188,1.01,us,us6000ueyt,2026-12-03T00:53:27.040Z,"266 km ESE of Attu Station, Alaska",earthquake,5.09,7.276,0.122,19,reviewed,us,us
+2026-12-02T02:15:02.039Z,51.857,177.453,7.5,3.4,ml,9,182,0.7,0.3,ak,aka2026xuxvlz,2026-12-02T03:35:04.247Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,18.3,5.4351,0.2,7,reviewed,ak,ak
+2026-12-02T02:15:29.307Z,51.4991,176.7419,35,4.5,mb,35,211,1.226,0.96,us,us6000ueye,2026-12-02T03:30:47.040Z,"285 km ESE of Attu Station, Alaska",earthquake,10.76,1.963,0.086,39,reviewed,us,us
+2026-12-02T02:32:48.486Z,51.8762,177.2109,10.429,3.2,ml,10,185,0.808,0.61,us,us6000ufg2,2026-12-03T22:45:55.040Z,"294 km ESE of Attu Station, Alaska",earthquake,4.45,6.745,0.148,6,reviewed,us,us
+2026-12-02T02:47:46.446Z,51.7882,177.3038,2.408,3.1,ml,10,189,0.765,0.5,us,us6000uez1,2026-12-03T00:55:04.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,1.66,12.44,0.128,8,reviewed,us,us
+2026-12-02T02:54:45.319Z,51.8543,177.2677,12.566,3.3,ml,13,185,0.775,0.38,us,us6000uez2,2026-12-03T00:47:04.040Z,"299 km ESE of Attu Station, Alaska",earthquake,3.59,6.729,0.115,10,reviewed,us,us
+2026-12-02T03:01:03.556Z,51.37,177.239,8.8,3.2,ml,7,217,1,0.7,ak,aka2026xuzjjr,2026-12-07T16:46:11.656Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,15.7,8.454,0.1,6,reviewed,ak,ak
+2026-12-02T03:45:10.681Z,51.764,177.154,1.6,3.2,ml,7,193,0.9,0.6,ak,aka2026xvavqg,2026-12-07T16:49:04.165Z,"296 km ESE of Attu Station, Alaska",earthquake,14.4,5.5589,0.1,6,reviewed,ak,ak
+2026-12-02T04:06:03.086Z,51.87,177.308,1.4,3.1,ml,7,184,0.7,0.5,ak,aka2026xvbnsv,2026-12-07T16:53:56.881Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.6,9.4474,0.1,5,reviewed,ak,ak
+2026-12-02T04:06:51.844Z,51.7437,177.2362,7.287,3.2,ml,9,193,0.816,0.15,us,us6000uezq,2026-12-03T00:36:27.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,2.9,8.788,0.148,6,reviewed,us,us
+2026-12-02T04:13:57.026Z,51.592,176.458,5,3.6,ml,8,213,1.3,1,ak,aka2026xvbuox,2026-12-07T16:58:01.824Z,"263 km ESE of Attu Station, Alaska",earthquake,17,0,0.2,6,reviewed,ak,ak
+2026-12-02T04:28:29.444Z,51.812,177.358,6.1,3.3,ml,12,187,0.7,0.3,ak,aka2026xvchem,2026-12-04T00:31:35.960Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.6,3.5642,0.1,7,reviewed,ak,ak
+2026-12-02T04:32:20.718Z,51.918,177.378,8.3,3.4,ml,11,180,0.7,0.2,ak,aka2026xvcknj,2026-12-04T00:38:35.324Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,17.2,3.4724,0.2,7,reviewed,ak,ak
+2026-12-02T04:35:20.183Z,51.778,176.982,6.2,3.5,ml,9,195,1,0.5,ak,aka2026xvcnda,2026-12-07T16:58:15.775Z,"284 km ESE of Attu Station, Alaska",earthquake,18.2,3.5221,0.1,6,reviewed,ak,ak
+2026-12-02T04:46:22.136Z,51.737,177.192,1.7,3.1,ml,7,194,0.8,0.6,ak,aka2026xvcwrs,2026-12-07T17:00:51.697Z,"299 km ESE of Attu Station, Alaska",earthquake,14.3,9.8395,0.1,4,reviewed,ak,ak
+2026-12-02T04:47:15.109Z,51.908,177.251,6,3.1,ml,8,183,0.8,0.5,ak,aka2026xvcxlq,2026-12-07T16:59:46.354Z,"295 km ESE of Attu Station, Alaska",earthquake,18.1,3.8941,0.1,7,reviewed,ak,ak
+2026-12-02T04:56:05.821Z,51.683,177.048,6.8,3.3,ml,8,200,0.9,0.4,ak,aka2026xvdfhz,2026-12-04T00:45:59.223Z,"293 km ESE of Attu Station, Alaska",earthquake,26.7,8.2647,0.1,6,reviewed,ak,ak
+2026-12-02T05:15:22.047Z,51.806,177.219,4,3.5,ml,14,190,0.8,0.3,ak,aka2026xvdvvh,2026-12-04T01:09:38.070Z,"298 km ESE of Attu Station, Alaska",earthquake,16.8,3.976,0.2,11,reviewed,ak,ak
+2026-12-02T05:23:05.559Z,51.907,177.245,10.8,3.1,ml,7,333,0.8,0.6,ak,aka2026xvecnp,2026-12-07T17:08:29.189Z,"295 km ESE of Attu Station, Alaska",earthquake,22.5,3.6383,0.1,7,reviewed,ak,ak
+2026-12-02T05:23:59.093Z,51.758,176.886,2.4,3.2,ml,8,197,1,0.9,ak,aka2026xvedhs,2026-12-07T17:08:57.586Z,"279 km ESE of Attu Station, Alaska",earthquake,18,4.1586,0.1,5,reviewed,ak,ak
+2026-12-02T05:57:00.206Z,51.895,177.197,5.3,3.2,ml,8,334,0.8,0.5,ak,aka2026xvffyc,2026-12-07T17:11:54.433Z,"292 km ESE of Attu Station, Alaska",earthquake,21.3,3.9321,0.1,7,reviewed,ak,ak
+2026-12-02T06:00:32.514Z,51.706,176.645,7.7,3.5,ml,11,204,1.2,0.5,ak,aka2026xvfizw,2026-12-07T17:13:37.828Z,"267 km ESE of Attu Station, Alaska",earthquake,18.6,4.7502,0.1,6,reviewed,ak,ak
+2026-12-02T06:03:45.382Z,51.947,177.355,5.5,3.1,ml,9,333,0.7,0.7,ak,aka2026xvfltd,2026-12-02T16:08:56.031Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,19.9,5.0163,0.1,7,reviewed,ak,ak
+2026-12-02T06:10:19.640Z,51.808,177.175,10.5,3.5,ml,11,190,0.8,0.4,ak,aka2026xvfrml,2026-12-07T17:15:41.938Z,"295 km ESE of Attu Station, Alaska",earthquake,16.7,2.9872,0.1,7,reviewed,ak,ak
+2026-12-02T06:33:09.057Z,51.7645,176.8903,10,3.2,ml,12,196,1.021,0.62,us,us6000ugr0,2026-12-09T07:08:19.040Z,"279 km ESE of Attu Station, Alaska",earthquake,4.65,1.922,0.115,10,reviewed,us,us
+2026-12-02T06:42:58.416Z,51.6897,176.9801,10,3.4,ml,9,200,0.984,0.43,us,us6000uf3z,2026-12-09T07:41:20.040Z,"289 km ESE of Attu Station, Alaska",earthquake,5.47,1.982,0.148,6,reviewed,us,us
+2026-12-02T06:54:52.491Z,51.6951,176.7767,10,3.4,ml,15,202,1.105,0.94,us,us6000uf3t,2026-12-09T08:18:48.040Z,"276 km ESE of Attu Station, Alaska",earthquake,5.07,1.988,0.091,16,reviewed,us,us
+2026-12-02T07:10:16.367Z,51.948,177.18,10,3.1,ml,12,181,0.823,0.67,us,us6000ugr1,2026-12-09T08:38:17.040Z,"289 km ESE of Attu Station, Alaska",earthquake,4.39,1.628,0.115,10,reviewed,us,us
+2026-12-02T07:47:46.183Z,51.684,176.996,8,3.6,ml,16,200,1,0.6,ak,aka2026xvixzb,2026-12-02T16:23:58.656Z,"290 km ESE of Attu Station, Alaska",earthquake,14.6,3.0679,0.1,12,reviewed,ak,ak
+2026-12-02T07:53:34.488Z,51.657,176.584,5.1,3.8,ml,22,208,1.2,0.7,ak,aka2026xvjdcl,2026-12-02T16:26:18.378Z,"267 km ESE of Attu Station, Alaska",earthquake,14.3,4.3084,0.2,17,reviewed,ak,ak
+2026-12-02T07:59:01.606Z,51.905,177.143,13.8,3.1,ml,8,184,0.8,0.4,ak,aka2026xvjhsy,2026-12-07T17:26:59.533Z,"289 km ESE of Attu Station, Alaska",earthquake,20.9,3.7399,0.1,5,reviewed,ak,ak
+2026-12-02T08:02:19.096Z,51.885,177.169,12.1,3.1,ml,8,185,0.8,0.3,ak,aka2026xvjksw,2026-12-07T17:27:54.378Z,"291 km ESE of Attu Station, Alaska",earthquake,20.2,3.7506,0.2,4,reviewed,ak,ak
+2026-12-02T08:04:47.910Z,51.6531,176.871,10,4.2,mb,37,204,1.06,0.77,us,us6000uf42,2026-12-03T08:40:21.040Z,"284 km ESE of Attu Station, Alaska",earthquake,7.88,1.996,0.107,24,reviewed,us,us
+2026-12-02T08:18:48.931Z,51.654,176.895,9.2,3.6,ml,14,204,1,0.5,ak,aka2026xvjyzw,2026-12-02T16:38:19.270Z,"285 km ESE of Attu Station, Alaska",earthquake,14.8,3.3355,0.2,10,reviewed,ak,ak
+2026-12-02T08:38:07.489Z,51.853,177.365,8.4,3.2,ml,12,184,0.7,0.7,ak,aka2026xvkpqi,2026-12-07T18:48:06.592Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,17,4.3323,0.2,7,reviewed,ak,ak
+2026-12-02T08:41:42.684Z,51.72,177.06,14.8,3.3,ml,11,197,0.9,0.4,ak,aka2026xvkstf,2026-12-07T18:52:03.121Z,"292 km ESE of Attu Station, Alaska",earthquake,16,3.8665,0.1,7,reviewed,ak,ak
+2026-12-02T08:44:43.442Z,51.715,177.267,7.4,3.2,ml,10,195,0.8,0.5,ak,aka2026xvkviw,2026-12-07T18:59:04.391Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.2,3.6092,0.1,7,reviewed,ak,ak
+2026-12-02T09:04:55.350Z,51.718,177.135,9.1,3.6,ml,17,196,0.9,0.7,ak,aka2026xvlmwk,2026-12-02T16:47:55.116Z,"297 km ESE of Attu Station, Alaska",earthquake,14,2.91,0.2,12,reviewed,ak,ak
+2026-12-02T09:13:03.401Z,51.559,176.941,4,3.4,ml,13,209,1.1,0.6,ak,aka2026xvlrvp,2026-12-02T16:49:44.752Z,"293 km ESE of Attu Station, Alaska",earthquake,17.7,4.3149,0.3,11,reviewed,ak,ak
+2026-12-02T09:44:41.292Z,51.74,177.203,7.1,3.4,ml,14,194,0.8,0.3,ak,aka2026xvmvmr,2026-12-04T05:24:08.298Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.6,3.5684,0.1,11,reviewed,ak,ak
+2026-12-02T09:54:46.124Z,51.603,177.066,15.9,3.2,ml,8,205,1,0.5,ak,aka2026xvnece,2026-12-07T19:02:40.548Z,"299 km ESE of Attu Station, Alaska",earthquake,13.7,8.2679,0.1,7,reviewed,ak,ak
+2026-12-02T10:21:59.800Z,51.789,176.932,14.9,3.2,ml,9,195,1,0.8,ak,aka2026xvobrz,2026-12-07T19:06:25.977Z,"281 km ESE of Attu Station, Alaska",earthquake,21.6,6.4903,0.1,6,reviewed,ak,ak
+2026-12-02T10:33:00.281Z,51.659,176.741,10,4,ml,31,205,1.1,0.9,ak,aka2026xvoley,2026-12-02T17:09:15.221Z,"276 km ESE of Attu Station, Alaska",earthquake,12.2,3.2663,0.1,23,reviewed,ak,ak
+2026-12-02T10:35:42.794Z,51.869,177.158,1,3,ml,9,187,0.8,0.4,ak,aka2026xvonpf,2026-12-07T19:08:16.678Z,"291 km ESE of Attu Station, Alaska",earthquake,16.8,6.6465,0.1,6,reviewed,ak,ak
+2026-12-02T10:38:27.382Z,52.158,176.862,7.6,3.2,ml,8,173,1,0.6,ak,aka2026xvopzb,2026-12-07T19:11:36.571Z,"261 km ESE of Attu Station, Alaska",earthquake,29.6,3.5023,0.1,4,reviewed,ak,ak
+2026-12-02T10:41:52.127Z,51.909,177.17,12.9,3.1,ml,11,184,0.8,0.2,ak,aka2026xvosxz,2026-12-07T19:13:45.633Z,"290 km ESE of Attu Station, Alaska",earthquake,19.6,3.0219,0.2,7,reviewed,ak,ak
+2026-12-02T10:50:54.706Z,51.575,176.928,8.2,3.2,ml,8,208,1.1,0.3,ak,aka2026xvpatv,2026-12-07T19:16:27.279Z,"292 km ESE of Attu Station, Alaska",earthquake,20,8.8648,0.1,6,reviewed,ak,ak
+2026-12-02T11:06:12.950Z,51.721,176.608,10.6,3.1,ml,8,204,1.2,0.6,ak,aka2026xvpoav,2026-12-07T19:21:19.055Z,"264 km ESE of Attu Station, Alaska",earthquake,17.5,10.285,0.1,7,reviewed,ak,ak
+2026-12-02T11:28:01.360Z,52.034,177.189,10.5,3.2,ml,8,176,0.8,0.5,ak,aka2026xvqgyl,2026-12-07T19:27:25.015Z,"286 km ESE of Attu Station, Alaska",earthquake,36.1,6.8506,0.1,7,reviewed,ak,ak
+2026-12-02T11:29:00.046Z,51.835,177.298,9.3,3.1,ml,10,186,0.8,0.4,ak,aka2026xvqhum,2026-12-07T19:29:32.836Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,17.2,3.7351,0.1,7,reviewed,ak,ak
+2026-12-02T11:40:01.564Z,51.827,177.235,5.9,3,ml,10,188,0.8,0.6,ak,aka2026xvqrjb,2026-12-07T19:31:17.817Z,"298 km ESE of Attu Station, Alaska",earthquake,15.9,3.3109,0.1,6,reviewed,ak,ak
+2026-12-02T12:22:30.795Z,51.791,177.083,2.3,3,ml,8,193,0.9,0.3,ak,aka2026xvscew,2026-12-07T19:42:58.099Z,"290 km ESE of Attu Station, Alaska",earthquake,15.5,4.1835,0.1,6,reviewed,ak,ak
+2026-12-02T13:01:55.960Z,51.468,177.185,0.9,3.1,ml,11,325,1,0.4,ak,aka2026xvtkjn,2026-12-07T19:45:16.205Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,12.7,3.3076,0.2,7,reviewed,ak,ak
+2026-12-02T13:05:47.210Z,51.802,177.11,1.3,3.1,ml,10,191,0.9,0.2,ak,aka2026xvtnxh,2026-12-04T19:29:29.668Z,"291 km ESE of Attu Station, Alaska",earthquake,15.2,3.5653,0.2,8,reviewed,ak,ak
+2026-12-02T13:07:15.291Z,51.856,176.959,2.8,3,ml,8,190,1,0.3,ak,aka2026xvtozm,2026-12-07T19:47:30.086Z,"279 km ESE of Attu Station, Alaska",earthquake,21.6,4.7607,0.1,6,reviewed,ak,ak
+2026-12-02T13:22:39.885Z,51.85,177.192,5,3,ml,7,187,0.8,0.7,ak,aka2026xvucix,2026-12-07T19:49:56.582Z,"294 km ESE of Attu Station, Alaska",earthquake,15.8,0,0.1,4,reviewed,ak,ak
+2026-12-02T13:27:38.986Z,51.664,176.663,16.2,3.2,ml,10,206,1.2,0.7,ak,aka2026xvugrh,2026-12-07T19:52:11.246Z,"271 km ESE of Attu Station, Alaska",earthquake,16,7.9573,0.1,6,reviewed,ak,ak
+2026-12-02T13:55:48.471Z,51.745,177.383,9.8,3.1,ml,15,191,0.7,0.3,ak,aka2026xvvfaj,2026-12-04T19:53:30.350Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,13.7,3.3925,0.2,11,reviewed,ak,ak
+2026-12-02T13:57:45.527Z,51.694,177.062,1.4,3,ml,8,199,0.9,0.5,ak,aka2026xvvgub,2026-12-07T19:56:51.361Z,"293 km ESE of Attu Station, Alaska",earthquake,15.3,4.1606,0.1,6,reviewed,ak,ak
+2026-12-02T13:58:38.916Z,51.926,176.878,3.6,3.1,ml,8,187,1,0.5,ak,aka2026xvvhoc,2026-12-07T19:58:42.154Z,"271 km ESE of Attu Station, Alaska",earthquake,29.7,6.9645,0.1,6,reviewed,ak,ak
+2026-12-02T14:05:44.362Z,51.714,176.645,6.1,3.5,ml,13,204,1.2,0.3,ak,aka2026xvvnry,2026-12-07T20:14:51.664Z,"267 km ESE of Attu Station, Alaska",earthquake,22.1,6.4564,0.1,9,reviewed,ak,ak
+2026-12-02T14:13:28.097Z,51.8,177.001,0.3,3.9,ml,26,193,0.9,0.5,ak,aka2026xvvunu,2026-12-02T18:53:28.281Z,"284 km ESE of Attu Station, Alaska",earthquake,14,2.6551,0.1,20,reviewed,ak,ak
+2026-12-02T14:22:34.946Z,51.538,176.65,2.3,3.3,ml,11,214,1.2,0.5,ak,aka2026xvwckg,2026-12-04T20:09:31.644Z,"277 km ESE of Attu Station, Alaska",earthquake,14.6,3.3796,0.1,8,reviewed,ak,ak
+2026-12-02T14:35:28.722Z,51.609,176.491,16.7,3.6,ml,10,212,1.3,0.4,ak,aka2026xvwnpq,2026-12-04T20:35:05.530Z,"264 km ESE of Attu Station, Alaska",earthquake,23.2,11.4211,0.1,6,reviewed,ak,ak
+2026-12-02T14:43:35.276Z,51.882,176.73,0.8,3.7,ml,25,192,1.1,0.7,ak,aka2026xvwupm,2026-12-02T18:56:40.885Z,"264 km ESE of Attu Station, Alaska",earthquake,18.6,2.8837,0.2,19,reviewed,ak,ak
+2026-12-02T14:52:43.941Z,51.852,177.308,5.6,3,ml,9,330,0.8,0.3,ak,aka2026xvxclh,2026-12-04T20:41:41.515Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,18,3.6225,0.1,7,reviewed,ak,ak
+2026-12-02T15:07:09.959Z,51.532,176.929,1.2,3.1,ml,9,211,1.1,0.3,ak,aka2026xvxoys,2026-12-07T20:19:19.445Z,"294 km ESE of Attu Station, Alaska",earthquake,13.8,3.8218,0.1,6,reviewed,ak,ak
+2026-12-02T15:20:16.405Z,51.891,177.133,1.8,3,ml,12,185,0.9,0.3,ak,aka2026xvyaif,2026-12-07T20:23:27.187Z,"289 km ESE of Attu Station, Alaska",earthquake,16.6,4.5045,0.1,7,reviewed,ak,ak
+2026-12-02T15:36:35.572Z,51.731,176.961,9.1,3.5,ml,16,198,1,0.4,ak,aka2026xvyolw,2026-12-04T21:12:41.327Z,"285 km ESE of Attu Station, Alaska",earthquake,15.2,3.0049,0.1,13,reviewed,ak,ak
+2026-12-02T15:37:17.856Z,51.742,177.048,2.7,3.3,ml,9,196,0.9,0.3,ak,aka2026xvypca,2026-12-04T21:12:22.758Z,"290 km ESE of Attu Station, Alaska",earthquake,15.9,3.6405,0.1,5,reviewed,ak,ak
+2026-12-02T15:38:56.048Z,51.749,176.706,18,3.2,ml,12,201,1.1,0.6,ak,aka2026xvyqtf,2026-12-04T21:10:09.444Z,"269 km ESE of Attu Station, Alaska",earthquake,22.1,10.8106,0.1,8,reviewed,ak,ak
+2026-12-02T15:56:03.591Z,51.887,177.072,6.3,3.4,ml,17,187,0.9,0.5,ak,aka2026xvzfjm,2026-12-02T19:01:04.584Z,"285 km ESE of Attu Station, Alaska",earthquake,17.8,2.5098,0.2,13,reviewed,ak,ak
+2026-12-02T16:00:40.736Z,51.905,176.898,5,3.5,ml,21,188,1,0.6,ak,aka2026xvzjiv,2026-12-02T19:04:17.535Z,"273 km ESE of Attu Station, Alaska",earthquake,18.2,0,0.3,15,reviewed,ak,ak
+2026-12-02T16:12:54.537Z,51.671,176.5,11.4,4,ml,29,208,1.3,0.9,ak,aka2026xvztzo,2026-12-02T19:10:51.103Z,"261 km ESE of Attu Station, Alaska",earthquake,15,7.3092,0.1,23,reviewed,ak,ak
+2026-12-02T16:36:15.681Z,51.685,177,6.6,3.5,ml,17,200,1,0.5,ak,aka2026xwaoef,2026-12-02T19:12:28.751Z,"290 km ESE of Attu Station, Alaska",earthquake,14.2,2.9945,0.2,12,reviewed,ak,ak
+2026-12-02T17:03:35.699Z,51.904,177.353,3.4,3.4,ml,18,181,0.7,0.5,ak,aka2026xwblxm,2026-12-02T19:15:37.291Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.5,3.3475,0.3,12,reviewed,ak,ak
+2026-12-02T17:29:09.928Z,51.626,176.721,0.4,4.4,ml,48,208,1.2,1.1,ak,aka2026xwcibj,2026-12-03T22:27:06.408Z,"277 km ESE of Attu Station, Alaska",earthquake,11.2,2.4628,0.1,32,reviewed,ak,ak
+2026-12-02T18:07:37.020Z,51.755,176.942,0.8,3.6,ml,26,197,1,0.9,ak,aka2026xwdpmd,2026-12-02T19:25:19.926Z,"283 km ESE of Attu Station, Alaska",earthquake,13.7,2.6065,0.2,19,reviewed,ak,ak
+2026-12-02T18:27:04.883Z,51.793,177.009,1.2,3.5,ml,16,194,0.9,0.8,ak,aka2026xwegig,2026-12-02T19:26:42.763Z,"285 km ESE of Attu Station, Alaska",earthquake,14.8,2.6998,0.2,13,reviewed,ak,ak
+2026-12-02T18:29:43.185Z,51.655,176.798,11.8,3.2,ml,11,205,1.1,0.5,ak,aka2026xweipa,2026-12-07T20:30:12.016Z,"279 km ESE of Attu Station, Alaska",earthquake,14.9,6.0973,0.1,7,reviewed,ak,ak
+2026-12-02T18:30:24.791Z,51.609,177.088,5.4,3.2,ml,11,204,0.9,0.4,ak,aka2026xwejeq,2026-12-07T20:31:51.532Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.5,3.1865,0.1,8,reviewed,ak,ak
+2026-12-02T18:31:32.219Z,51.599,176.875,7.9,3.3,ml,12,207,1.1,0.4,ak,aka2026xwekdz,2026-12-07T20:34:06.393Z,"287 km ESE of Attu Station, Alaska",earthquake,14.7,3.2906,0.1,7,reviewed,ak,ak
+2026-12-02T19:39:58.820Z,51.693,177.05,3.5,3.6,ml,12,199,0.9,0.5,ak,aka2026xwgrmy,2026-12-07T20:41:22.347Z,"293 km ESE of Attu Station, Alaska",earthquake,14.2,3.1908,0.1,9,reviewed,ak,ak
+2026-12-02T19:47:40.474Z,51.826,176.885,8,3.2,ml,8,193,1,0.4,ak,aka2026xwgyek,2026-12-07T20:41:41.467Z,"276 km ESE of Attu Station, Alaska",earthquake,24,4.0259,0.1,6,reviewed,ak,ak
+2026-12-02T19:57:32.771Z,51.862,177.206,2.5,3.5,ml,16,332,0.8,0.8,ak,aka2026xwhgtd,2026-12-02T22:37:36.769Z,"294 km ESE of Attu Station, Alaska",earthquake,16.5,2.7323,0.1,12,reviewed,ak,ak
+2026-12-02T20:01:26.692Z,51.728,176.966,12.6,3.8,ml,30,198,1,0.7,ak,aka2026xwhkpn,2026-12-02T22:47:07.548Z,"286 km ESE of Attu Station, Alaska",earthquake,13,3.1347,0.1,23,reviewed,ak,ak
+2026-12-02T20:02:35.636Z,51.888,176.925,5,3.6,ml,16,189,1,0.9,ak,aka2026xwhlct,2026-12-02T22:51:05.672Z,"276 km ESE of Attu Station, Alaska",earthquake,17.7,0,0.1,13,reviewed,ak,ak
+2026-12-02T21:02:59.457Z,51.7715,176.9451,10,3.2,ml,16,195,0.986,0.65,us,us6000uf79,2026-12-02T23:44:36.040Z,"282 km ESE of Attu Station, Alaska",earthquake,5.02,1.98,0.115,10,reviewed,us,us
+2026-12-02T21:16:50.334Z,51.9403,176.8982,10,3.1,ml,11,186,0.998,0.74,us,us6000uguz,2026-12-10T05:20:48.040Z,"272 km ESE of Attu Station, Alaska",earthquake,5.42,1.981,0.115,10,reviewed,us,us
+2026-12-03T00:15:57.282Z,51.7027,176.7021,8.426,3.5,ml,15,203,1.149,0.63,us,us6000ufec,2026-12-03T22:40:27.040Z,"271 km ESE of Attu Station, Alaska",earthquake,6.19,9.553,0.105,12,reviewed,us,us
+2026-12-03T00:29:30.034Z,51.935,177.456,10,3,ml,9,177,0.7,0.4,ak,aka2026xwqinu,2026-12-04T00:49:09.762Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,25.4,6.687,0.2,6,reviewed,ak,ak
+2026-12-03T00:39:06.116Z,51.711,176.969,5,3.2,ml,7,215,1,0.5,ak,aka2026xwqqwf,2026-12-04T00:47:21.797Z,"287 km ESE of Attu Station, Alaska",earthquake,24.5,5.0254,0.1,7,reviewed,ak,ak
+2026-12-03T01:31:19.213Z,51.6439,177.0912,10,3.1,ml,10,201,0.932,0.46,us,us6000ufi5,2026-12-09T01:43:31.040Z,"298 km ESE of Attu Station, Alaska",earthquake,4.27,1.845,0.115,10,reviewed,us,us
+2026-12-03T01:39:49.588Z,51.899,177.1577,8.823,3.3,ml,12,184,0.839,0.24,us,us6000ufef,2026-12-09T01:46:01.040Z,"290 km ESE of Attu Station, Alaska",earthquake,4.54,6.796,0.105,12,reviewed,us,us
+2026-12-03T05:03:41.838Z,51.569,176.7948,10,3.4,ml,13,210,1.132,1.27,us,us6000ufi7,2026-12-10T08:19:17.040Z,"284 km ESE of Attu Station, Alaska",earthquake,5.97,1.996,0.097,14,reviewed,us,us
+2026-12-03T05:54:33.295Z,51.917,176.868,4.7,3.6,ml,14,188,1,0.4,ak,aka2026xxbejr,2026-12-04T01:05:04.871Z,"271 km ESE of Attu Station, Alaska",earthquake,22.9,3.751,0.1,11,reviewed,ak,ak
+2026-12-03T06:34:28.745Z,51.7213,177.0538,9.655,3,ml,10,197,0.932,0.28,us,us6000ufi9,2026-12-10T08:58:09.040Z,"292 km ESE of Attu Station, Alaska",earthquake,6.56,12.168,0.128,8,reviewed,us,us
+2026-12-03T07:38:57.951Z,51.579,177.051,18,3.5,ml,15,206,1,1.2,ak,aka2026xxeqxw,2026-12-03T17:33:28.515Z,"299 km ESE of Attu Station, Alaska",earthquake,11.4,5.8355,0.2,11,reviewed,ak,ak
+2026-12-03T08:02:25.301Z,51.607,176.759,2.7,3.3,ml,8,227,1.1,1.6,ak,aka2026xxflgg,2026-12-04T01:11:44.436Z,"280 km ESE of Attu Station, Alaska",earthquake,21.3,4.9539,0.1,7,reviewed,ak,ak
+2026-12-03T09:49:12.066Z,51.669,176.956,5.9,3.7,ml,22,202,1,0.6,ak,aka2026xxjaaa,2026-12-03T17:35:54.923Z,"288 km ESE of Attu Station, Alaska",earthquake,13,2.6146,0.1,18,reviewed,ak,ak
+2026-12-03T11:58:58.914Z,51.654,176.98,6.2,3.2,ml,8,203,1,0.9,ak,aka2026xxnije,2026-12-04T01:18:45.336Z,"291 km ESE of Attu Station, Alaska",earthquake,21.9,5.3718,0.1,6,reviewed,ak,ak
+2026-12-03T12:07:50.772Z,52.103,177.349,19.5,3.1,ml,9,169,0.7,0.3,ak,aka2026xxnqaz,2026-12-04T01:22:05.297Z,"294 km ESE of Attu Station, Alaska",earthquake,34.4,9.0978,0.1,7,reviewed,ak,ak
+2026-12-03T13:18:40.066Z,51.7208,177.0523,10,3.6,ml,13,197,0.933,0.62,us,us6000ufdu,2026-12-04T16:24:23.040Z,"292 km ESE of Attu Station, Alaska",earthquake,2.15,1.977,0.091,16,reviewed,us,us
+2026-12-03T13:41:33.745Z,51.7877,177.4145,10,3.2,ml,14,187,0.698,0.58,us,us6000ufig,2026-12-04T17:18:43.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.32,1.977,0.091,16,reviewed,us,us
+2026-12-03T13:49:09.928Z,52.173,177.1425,10,3.2,ml,14,167,0.868,0.38,us,us6000ufij,2026-12-04T17:20:34.040Z,"278 km ESE of Attu Station, Alaska",earthquake,5.46,2.002,0.097,14,reviewed,us,us
+2026-12-03T14:39:41.180Z,51.7504,177.5924,10,3.3,ml,14,187,0.603,0.31,us,us6000uffe,2026-12-04T17:14:45.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.51,1.978,0.097,14,reviewed,us,us
+2026-12-03T15:13:37.453Z,51.6773,177.1753,10,3.4,ml,16,198,0.872,0.58,us,us6000ufdz,2026-12-04T17:03:59.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,2.44,1.98,0.085,18,reviewed,us,us
+2026-12-03T15:51:34.006Z,51.6437,176.7893,10,3.3,ml,14,205,1.111,0.9,us,us6000ufe3,2026-12-04T17:10:26.040Z,"280 km ESE of Attu Station, Alaska",earthquake,6.72,2.001,0.091,16,reviewed,us,us
+2026-12-03T18:10:11.295Z,51.741,176.601,8.1,3.9,ml,26,203,1.2,0.7,ak,aka2026xxzsey,2026-12-03T23:13:20.744Z,"263 km ESE of Attu Station, Alaska",earthquake,14.3,4.4205,0.1,19,reviewed,ak,ak
+2026-12-03T19:12:44.224Z,52.007,177.471,22.6,3.5,ml,20,172,0.6,1.7,ak,aka2026xybukp,2026-12-03T23:18:03.906Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,18.4,3.2899,0.3,15,reviewed,ak,ak
+2026-12-03T19:34:05.031Z,51.849,177.099,1.2,3.7,ml,18,189,0.9,0.6,ak,aka2026xycnop,2026-12-03T23:23:04.222Z,"288 km ESE of Attu Station, Alaska",earthquake,15.7,3.2258,0.2,13,reviewed,ak,ak
+2026-12-03T21:37:55.568Z,51.6909,176.7539,10,4.9,mb,40,118,1.158,0.79,us,us6000ufg9,2026-12-03T23:41:17.804Z,"275 km ESE of Attu Station, Alaska",earthquake,6.36,1.64,0.092,37,reviewed,us,us
+2026-12-03T22:27:33.926Z,51.4623,177.0708,10,3.3,ml,15,213,1.019,0.49,us,us6000ufik,2026-12-04T02:08:51.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,2.54,1.98,0.091,16,reviewed,us,us
+2026-12-03T23:07:27.086Z,51.6419,176.5759,10,4,mb,33,208,1.24,0.83,us,us6000ufh8,2026-12-04T00:31:07.040Z,"267 km ESE of Attu Station, Alaska",earthquake,5.41,1.994,0.15,12,reviewed,us,us
+2026-12-04T00:03:51.363Z,51.768,176.45,10,4.3,mb,42,118,1.29,0.97,us,us6000ufiq,2026-12-04T02:30:36.040Z,"252 km ESE of Attu Station, Alaska",earthquake,6.35,1.895,0.129,17,reviewed,us,us
+2026-12-04T00:36:14.071Z,51.9017,177.5306,10,3.4,ml,16,178,0.608,0.68,us,us6000ufit,2026-12-04T02:36:46.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,3.66,1.913,0.097,14,reviewed,us,us
+2026-12-04T02:24:11.297Z,51.9462,176.9865,10,3.1,ml,11,184,0.943,1.01,us,us6000uh1f,2026-12-09T02:49:42.040Z,"277 km ESE of Attu Station, Alaska",earthquake,5.12,1.771,0.128,8,reviewed,us,us
+2026-12-04T03:45:36.947Z,51.5821,177.0717,5.288,3,ml,9,328,0.966,0.57,us,us6000uh1s,2026-12-09T04:11:35.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,4.31,10.666,0.148,6,reviewed,us,us
+2026-12-04T04:03:24.356Z,51.8768,177.1923,10.083,3.1,ml,11,185,0.819,0.3,us,us6000ufnf,2026-12-09T04:24:38.040Z,"293 km ESE of Attu Station, Alaska",earthquake,3.73,6.601,0.148,6,reviewed,us,us
+2026-12-04T04:45:31.529Z,51.7876,176.9447,4.096,4.2,mb,57,189,0.984,0.71,us,us6000ufjm,2026-12-09T04:58:38.040Z,"282 km ESE of Attu Station, Alaska",earthquake,7.21,5.955,0.085,39,reviewed,us,us
+2026-12-04T04:46:27.741Z,51.7253,176.8699,4.335,3.7,ml,13,199,1.042,0.62,us,us6000uh1w,2026-12-09T05:02:03.040Z,"280 km ESE of Attu Station, Alaska",earthquake,4.4,9.03,0.105,12,reviewed,us,us
+2026-12-04T05:21:09.974Z,52.003,177.179,8.8,3.2,ml,6,336,0.8,0.4,ak,aka2026xywbzt,2026-12-08T20:50:28.478Z,"287 km ESE of Attu Station, Alaska",earthquake,57.4,8.8742,0.1,6,reviewed,ak,ak
+2026-12-04T05:35:38.406Z,52.023,177.484,8.9,3.1,ml,9,171,0.6,0.6,ak,aka2026xywooa,2026-12-08T20:54:52.950Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,29.9,6.143,0.1,7,reviewed,ak,ak
+2026-12-04T07:04:58.176Z,51.513,176.94,4.2,3.3,ml,8,212,1.1,0.6,ak,aka2026xyznzv,2026-12-08T21:02:04.975Z,"296 km ESE of Attu Station, Alaska",earthquake,20.4,5.6836,0.1,7,reviewed,ak,ak
+2026-12-04T07:26:39.606Z,51.654,177.196,9.3,3.4,ml,10,327,0.9,0.3,ak,aka2026xzaguu,2026-12-04T21:44:18.110Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,26.1,7.9577,0.1,7,reviewed,ak,ak
+2026-12-04T08:59:32.479Z,51.945,177.076,5.8,3.5,ml,7,183,0.9,0.2,ak,aka2026xzdjis,2026-12-08T21:04:47.219Z,"283 km ESE of Attu Station, Alaska",earthquake,36.2,5.0843,0.2,7,reviewed,ak,ak
+2026-12-04T10:20:57.658Z,51.939,177.017,8.3,3.6,ml,10,184,0.9,0.4,ak,aka2026xzgbyh,2026-12-04T20:55:49.388Z,"279 km ESE of Attu Station, Alaska",earthquake,21.9,3.4438,0.2,8,reviewed,ak,ak
+2026-12-04T10:38:05.986Z,51.755,176.856,11.2,3.7,ml,18,198,1,0.6,ak,aka2026xzgqwx,2026-12-05T00:44:18.873Z,"278 km ESE of Attu Station, Alaska",earthquake,15.5,6.6751,0.1,13,reviewed,ak,ak
+2026-12-04T11:02:41.764Z,51.733,177.374,10.3,3.2,ml,9,325,0.7,0.2,ak,aka2026xzhmdb,2026-12-08T21:09:24.465Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,19,4.2412,0.1,6,reviewed,ak,ak
+2026-12-04T11:14:54.289Z,52.1376,177.3253,10,4.1,mb,31,166,0.751,1.19,us,us6000ufra,2026-12-07T09:42:04.040Z,"291 km ESE of Attu Station, Alaska",earthquake,8.37,1.966,0.145,13,reviewed,us,us
+2026-12-04T11:22:50.635Z,51.6853,177.0889,10,4.1,mb,27,199,0.92,0.74,us,us6000ufrc,2026-12-07T12:54:43.040Z,"296 km ESE of Attu Station, Alaska",earthquake,5.64,1.964,0.185,8,reviewed,us,us
+2026-12-04T12:28:17.649Z,51.479,176.97,1.9,3.3,ml,8,329,1.1,0.3,ak,aka2026xzkiit,2026-12-08T21:15:00.734Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,62.2,8.546,0.1,4,reviewed,ak,ak
+2026-12-04T13:13:26.511Z,51.5718,176.5526,10,3.6,ml,13,213,1.273,0.72,us,us6000ufrh,2026-12-05T19:48:31.040Z,"270 km ESE of Attu Station, Alaska",earthquake,3.01,2,0.097,14,reviewed,us,us
+2026-12-04T13:38:12.582Z,51.8984,176.1945,35,3.7,ml,12,199,1.435,0.52,us,us6000ufyd,2026-12-05T19:51:00.040Z,"230 km ESE of Attu Station, Alaska",earthquake,6.59,2.016,0.105,12,reviewed,us,us
+2026-12-04T15:42:57.829Z,51.938,177.457,8.9,3,ml,9,332,0.7,0.4,ak,aka2026xzqvdh,2026-12-08T21:27:50.708Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,26.8,6.8624,0.1,6,reviewed,ak,ak
+2026-12-04T15:51:28.238Z,51.843,177.263,7.8,3.2,ml,8,331,0.8,0.3,ak,aka2026xzrcnb,2026-12-08T21:29:45.300Z,"299 km ESE of Attu Station, Alaska",earthquake,26.8,7.653,0.1,7,reviewed,ak,ak
+2026-12-04T17:33:44.756Z,52.002,177.239,5,3.1,ml,8,177,0.8,0.4,ak,aka2026xzunes,2026-12-08T21:43:55.304Z,"291 km ESE of Attu Station, Alaska",earthquake,21.8,0,0.1,6,reviewed,ak,ak
+2026-12-04T18:49:05.458Z,52.057,176.668,3.7,3.4,ml,11,199,1.1,0.3,ak,aka2026xzxang,2026-12-08T21:48:29.667Z,"252 km ESE of Attu Station, Alaska",earthquake,86.3,3.5165,0.1,7,reviewed,ak,ak
+2026-12-05T01:38:24.345Z,51.725,176.882,7.2,4.2,ml,28,200,1,0.7,ak,aka2026yakrpn,2026-12-05T05:34:29.310Z,"281 km ESE of Attu Station, Alaska",earthquake,14.3,2.9343,0.1,20,reviewed,ak,ak
+2026-12-05T08:06:14.448Z,51.6602,176.7048,10,4.2,mb,37,205,1.157,0.67,us,us6000ufy1,2026-12-06T06:39:25.040Z,"274 km ESE of Attu Station, Alaska",earthquake,7.53,1.963,0.115,21,reviewed,us,us
+2026-12-05T12:59:53.452Z,51.741,176.661,1.7,3.8,ml,24,202,1.2,0.7,ak,aka2026ybhkqe,2026-12-05T17:13:48.678Z,"267 km ESE of Attu Station, Alaska",earthquake,14.9,2.8741,0.2,19,reviewed,ak,ak
+2026-12-05T14:37:55.188Z,51.6954,176.8655,10,4.1,mb,42,166,1.084,0.7,us,us6000ufya,2026-12-05T18:01:32.040Z,"281 km ESE of Attu Station, Alaska",earthquake,5.92,1.953,0.166,10,reviewed,us,us
+2026-12-05T18:23:39.325Z,51.3258,178.6308,35,3.5,ml,18,215,0.423,0.28,us,us6000ug1k,2026-12-06T20:27:01.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.18,2.01,0.091,16,reviewed,us,us
+2026-12-06T05:33:15.142Z,51.6635,176.9008,10,4.1,mb,32,202,1.071,0.51,us,us6000ug1u,2026-12-10T22:44:20.398Z,"285 km ESE of Attu Station, Alaska",earthquake,6.51,1.971,0.127,17,reviewed,us,us
+2026-12-06T10:08:40.840Z,51.639,176.926,5,3.8,ml,9,204,1.1,0.4,ak,aka2026ycxsnt,2026-12-10T20:31:51.465Z,"288 km ESE of Attu Station, Alaska",earthquake,15.3,0,0.1,6,reviewed,ak,ak
+2026-12-06T13:24:50.716Z,51.6462,176.5695,10,4.7,mb,77,120,1.28,0.73,us,us6000ug3u,2026-12-10T22:39:09.077Z,"266 km ESE of Attu Station, Alaska",earthquake,8.31,1.895,0.048,132,reviewed,us,us
+2026-12-06T16:02:27.605Z,51.5576,176.7428,10,4.3,mb,29,123,1.204,0.71,us,us6000ug5w,2026-12-10T22:38:41.267Z,"282 km ESE of Attu Station, Alaska",earthquake,6.57,1.91,0.187,8,reviewed,us,us
+2026-12-06T19:14:48.090Z,51.5509,176.8936,10,3.4,ml,16,209,1.081,0.5,us,us6000ug5z,2026-12-06T22:53:30.040Z,"291 km ESE of Attu Station, Alaska",earthquake,5.56,1.983,0.085,18,reviewed,us,us
+2026-12-07T06:21:59.160Z,51.7677,176.8667,10,4.2,mb,79,197,1.069,0.49,us,us6000ugq0,2026-12-10T22:35:48.189Z,"278 km ESE of Attu Station, Alaska",earthquake,6.17,1.943,0.087,37,reviewed,us,us
+2026-12-07T07:11:29.846Z,51.6804,176.5658,10,4.3,mb,70,194,1.27,0.59,us,us6000ugq1,2026-12-10T22:35:58.390Z,"264 km ESE of Attu Station, Alaska",earthquake,6.74,1.953,0.097,30,reviewed,us,us
+2026-12-07T07:57:21.802Z,51.6114,176.6126,10,4.1,mb,59,159,1.258,0.69,us,us6000ugq2,2026-12-08T07:53:14.040Z,"271 km ESE of Attu Station, Alaska",earthquake,8.36,1.966,0.096,31,reviewed,us,us
+2026-12-07T11:13:52.775Z,50.6324,177.4284,10,3.3,ml,19,317,1.398,0.56,us,us6000ugq5,2026-12-08T05:58:59.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.28,2.027,0.091,16,reviewed,us,us
+2026-12-07T11:41:53.027Z,51.6898,176.9941,10,3.3,ml,13,200,1.008,0.8,us,us6000ugq8,2026-12-08T05:54:44.040Z,"290 km ESE of Attu Station, Alaska",earthquake,6.64,1.985,0.097,14,reviewed,us,us
+2026-12-07T18:38:56.660Z,51.592,176.944,10,4,mb,42,206,1.066,0.83,us,us6000ugwx,2026-12-10T23:16:44.040Z,"292 km ESE of Attu Station, Alaska",earthquake,5.47,1.966,0.1,27,reviewed,us,us
+2026-12-07T23:31:25.972Z,51.824,177.15,10,4.3,mb,54,189,0.887,0.98,us,us6000ugx2,2026-12-08T04:46:24.040Z,"293 km ESE of Attu Station, Alaska",earthquake,6.33,1.95,0.111,23,reviewed,us,us
+2026-12-08T00:47:49.151Z,51.999,176.996,1.5,3.3,ml,7,181,1,0.8,ak,aka2026yfxbgq,2026-12-09T19:32:14.546Z,"275 km ESE of Attu Station, Alaska",earthquake,38.9,8.6537,0.1,5,reviewed,ak,ak
+2026-12-08T01:04:04.954Z,51.5186,176.6892,10,4.3,mb,44,214,1.241,1.12,us,us6000ugx4,2026-12-08T01:37:01.040Z,"281 km ESE of Attu Station, Alaska",earthquake,6.11,1.963,0.092,33,reviewed,us,us
+2026-12-08T01:44:05.741Z,51.6369,176.7619,10,4.1,mb,51,206,1.161,0.95,us,us6000ugxp,2026-12-08T05:43:15.040Z,"278 km ESE of Attu Station, Alaska",earthquake,8.14,2.012,0.086,37,reviewed,us,us
+2026-12-08T01:49:26.370Z,51.59,176.796,15.9,3.5,ml,9,209,1.2,0.9,ak,aka2026yfzcrt,2026-12-09T19:34:06.710Z,"283 km ESE of Attu Station, Alaska",earthquake,16.7,8.472,0.1,7,reviewed,ak,ak
+2026-12-08T04:18:52.598Z,51.862,177.33,5,3,ml,6,334,0.8,0.7,ak,aka2026ygecgp,2026-12-09T19:37:59.183Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,18.4,0,0.1,4,reviewed,ak,ak
+2026-12-08T06:39:24.897Z,51.915,177.319,10.9,3,ml,10,333,0.7,0.3,ak,aka2026ygiucw,2026-12-09T19:42:29.050Z,"299 km ESE of Attu Station, Alaska",earthquake,20,3.3274,0.1,7,reviewed,ak,ak
+2026-12-08T07:10:01.297Z,51.616,176.74,2.4,3.3,ml,8,208,1.1,0.2,ak,aka2026ygjuwe,2026-12-09T00:46:01.707Z,"278 km ESE of Attu Station, Alaska",earthquake,29.5,9.3695,0.1,5,reviewed,ak,ak
+2026-12-08T07:28:30.101Z,51.948,177.445,11.6,3.1,ml,10,332,0.7,0.2,ak,aka2026ygkkrh,2026-12-09T00:49:21.896Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,26.2,6.185,0.1,7,reviewed,ak,ak
+2026-12-08T08:21:31.796Z,51.92,177.194,4.2,3.2,ml,9,335,0.9,0.5,ak,aka2026ygmetr,2026-12-09T01:03:51.843Z,"291 km ESE of Attu Station, Alaska",earthquake,32.8,9.0579,0.2,7,reviewed,ak,ak
+2026-12-08T08:29:11.820Z,51.678,176.802,5.3,3.2,ml,10,203,1.1,0.8,ak,aka2026ygmlht,2026-12-09T20:12:27.039Z,"278 km ESE of Attu Station, Alaska",earthquake,18.8,3.3446,0.1,7,reviewed,ak,ak
+2026-12-08T08:51:15.198Z,51.672,176.874,7.1,3.6,ml,16,203,1.1,0.2,ak,aka2026ygnenk,2026-12-09T01:08:35.140Z,"283 km ESE of Attu Station, Alaska",earthquake,25.1,8.2222,0.2,12,reviewed,ak,ak
+2026-12-08T12:54:07.725Z,51.6898,177.2244,7.461,3.1,ml,11,327,0.839,0.66,us,us6000uhbw,2026-12-10T07:30:14.040Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,7.37,10.6,0.115,10,reviewed,us,us
+2026-12-08T12:57:07.334Z,51.6894,176.6227,10,3.3,ml,15,205,1.2,0.85,us,us6000uh4n,2026-12-09T10:18:50.040Z,"267 km ESE of Attu Station, Alaska",earthquake,5.61,1.998,0.105,12,reviewed,us,us
+2026-12-08T15:29:58.502Z,51.387,177.17,2.5,3.2,ml,6,327,1,0.5,ak,aka2026yhamdp,2026-12-09T20:28:22.108Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,14.5,4.4816,0.1,4,reviewed,ak,ak
+2026-12-08T15:32:45.605Z,52.033,177.427,20.2,3.2,ml,8,333,0.7,0.3,ak,aka2026yhaooj,2026-12-09T20:30:29.131Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,31.1,8.675,0.1,6,reviewed,ak,ak
+2026-12-08T16:36:37.665Z,51.638,177.106,7.8,3.1,ml,9,202,0.9,0.5,ak,aka2026yhcrye,2026-12-09T20:32:59.530Z,"299 km ESE of Attu Station, Alaska",earthquake,15.2,3.5978,0.1,6,reviewed,ak,ak
+2026-12-08T17:06:00.784Z,51.7094,176.912,12.965,3.7,ml,16,200,1.02,0.98,us,us6000uh1n,2026-12-09T02:21:10.717Z,"283 km ESE of Attu Station, Alaska",earthquake,5.67,8.551,0.091,16,reviewed,us,us
+2026-12-08T17:16:00.168Z,51.95,177.32,4.9,3.1,ml,9,334,0.7,0.7,ak,aka2026yheabv,2026-12-09T20:35:37.109Z,"298 km ESE of Attu Station, Alaska",earthquake,18.7,4.0675,0.1,6,reviewed,ak,ak
+2026-12-08T18:46:01.781Z,51.776,177.242,13.2,3.3,ml,9,191,0.8,0.5,ak,aka2026yhhadj,2026-12-09T20:38:00.133Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,16.6,3.3697,0.1,6,reviewed,ak,ak
+2026-12-08T19:28:20.771Z,51.826,177.25,9.6,3.4,ml,17,188,0.8,0.4,ak,aka2026yhiktn,2026-12-09T17:10:30.796Z,"299 km ESE of Attu Station, Alaska",earthquake,19.4,3.9257,0.2,12,reviewed,ak,ak
+2026-12-08T20:43:28.738Z,51.881,177.234,4,3.5,ml,12,185,0.8,0.5,ak,aka2026yhkycn,2026-12-09T17:28:20.136Z,"295 km ESE of Attu Station, Alaska",earthquake,19.3,5.618,0.1,9,reviewed,ak,ak
+2026-12-08T22:13:50.564Z,51.4854,176.4513,10,5.1,mww,124,67,1.392,0.56,us,us6000uh2w,2026-12-10T22:23:40.044Z,"269 km SE of Attu Station, Alaska",earthquake,7.1,1.77,0.056,31,reviewed,us,us
+2026-12-08T22:41:39.557Z,51.8441,177.3283,10,3.6,ml,26,185,0.775,0.64,us,us6000uh5k,2026-12-09T17:45:27.378Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,5.49,1.984,0.091,16,reviewed,us,us
+2026-12-09T01:47:41.927Z,51.675,176.578,3.8,3.4,ml,14,207,1.2,0.8,ak,aka2026yhvbxm,2026-12-10T19:41:14.824Z,"265 km ESE of Attu Station, Alaska",earthquake,16.3,4.3588,0.2,12,reviewed,ak,ak
+2026-12-09T04:41:35.627Z,51.5609,176.975,10,4,mb,30,208,1.03,0.76,us,us6000uh9b,2026-12-09T22:59:56.040Z,"295 km ESE of Attu Station, Alaska",earthquake,5.21,1.963,0.183,8,reviewed,us,us
+2026-12-09T04:56:00.341Z,51.486,176.943,0.9,3.3,ml,11,330,1.1,0.1,ak,aka2026yibizv,2026-12-10T23:21:41.382Z,"298 km ESE of Attu Station, Alaska",earthquake,17.4,3.4166,0.1,8,reviewed,ak,ak
+2026-12-09T05:06:38.334Z,51.697,176.657,8.1,3.4,ml,15,204,1.2,0.8,ak,aka2026yibsgc,2026-12-10T23:25:23.656Z,"269 km ESE of Attu Station, Alaska",earthquake,14.6,4.9035,0.2,13,reviewed,ak,ak
+2026-12-09T05:47:10.790Z,51.875,176.946,5,3.7,ml,20,189,1,1.2,ak,aka2026yidbjm,2026-12-09T16:32:31.261Z,"277 km ESE of Attu Station, Alaska",earthquake,16.6,0,0.1,14,reviewed,ak,ak
+2026-12-09T07:14:28.328Z,51.6844,176.9888,10,3.8,ml,19,200,0.98,0.71,us,us6000uh9d,2026-12-10T10:21:54.040Z,"289 km ESE of Attu Station, Alaska",earthquake,4.66,1.972,0.085,18,reviewed,us,us
+2026-12-09T09:14:36.989Z,51.829,176.933,1.9,3.2,ml,12,192,1,0.7,ak,aka2026yijzns,2026-12-10T21:06:52.946Z,"279 km ESE of Attu Station, Alaska",earthquake,17.6,3.5004,0.2,8,reviewed,ak,ak
+2026-12-09T09:49:37.698Z,51.747,177.092,12.6,3,ml,11,195,0.9,0.5,ak,aka2026yildqe,2026-12-10T21:12:34.070Z,"293 km ESE of Attu Station, Alaska",earthquake,16.4,3.3771,0.1,9,reviewed,ak,ak
+2026-12-09T10:26:22.332Z,51.7868,177.0381,10,3,ml,16,193,0.961,0.72,us,us6000uh9j,2026-12-10T08:15:27.040Z,"287 km ESE of Attu Station, Alaska",earthquake,5.06,1.732,0.097,14,reviewed,us,us
+2026-12-09T12:38:37.386Z,51.618,176.855,1.2,3.1,ml,13,206,1.1,0.3,ak,aka2026yiqudl,2026-12-10T20:46:53.576Z,"285 km ESE of Attu Station, Alaska",earthquake,13.8,3.0126,0.1,9,reviewed,ak,ak
+2026-12-09T15:33:04.006Z,51.813,176.847,8.6,3.1,ml,10,195,1,0.5,ak,aka2026yiwplt,2026-12-10T22:15:55.489Z,"274 km ESE of Attu Station, Alaska",earthquake,18.6,3.2033,0.1,7,reviewed,ak,ak
+2026-12-09T16:16:56.475Z,51.65,177.109,7,3.1,ml,9,329,0.9,0.5,ak,aka2026yiyblq,2026-12-10T22:20:00.840Z,"299 km ESE of Attu Station, Alaska",earthquake,19.8,3.59,0.1,6,reviewed,ak,ak
+2026-12-09T17:22:55.413Z,51.651,177.286,6.8,3.3,ml,14,199,0.8,0.5,ak,aka2026yjagru,2026-12-10T22:50:51.574Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,12.1,3.0625,0.2,10,reviewed,ak,ak
+2026-12-09T17:39:40.999Z,51.799,176.609,5,3.6,ml,8,338,1.2,0.7,ak,aka2026yjavls,2026-12-10T22:56:10.032Z,"260 km ESE of Attu Station, Alaska",earthquake,52.9,0,0.1,6,reviewed,ak,ak
+2026-12-09T17:42:02.538Z,51.445,177.045,4.3,3.4,ml,13,328,1.1,0.4,ak,aka2026yjaxfp,2026-12-10T22:56:36.790Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,17.9,3.7465,0.1,11,reviewed,ak,ak
+2026-12-09T17:54:06.749Z,51.485,176.935,2,3.4,ml,12,330,1.1,0.3,ak,aka2026yjbhqu,2026-12-10T22:57:57.281Z,"297 km ESE of Attu Station, Alaska",earthquake,15.9,0,0.1,10,reviewed,ak,ak
+2026-12-09T17:56:56.409Z,51.4695,177.0245,16.998,4.6,mb,109,87,1.078,0.72,us,us6000uhb2,2026-12-10T22:20:14.487Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,10.74,4.482,0.061,80,reviewed,us,us
+2026-12-09T18:03:02.636Z,51.366,177.289,5,3.2,ml,12,323,1,0.8,ak,aka2026yjbpop,2026-12-10T23:01:25.705Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,12.2,0,0.1,8,reviewed,ak,ak
+2026-12-09T20:40:24.490Z,51.482,177.078,10.1,3.4,ml,7,329,1,0.6,ak,aka2026yjgvvw,2026-12-09T21:14:40.235Z,"Rat Islands, Aleutian Islands, Alaska",earthquake,54.5,8.8455,0.2,7,reviewed,ak,ak
+2026-12-10T07:39:42.678Z,51.5729,176.5344,10,4.9,mb,57,169,1.322,0.74,us,us6000uhf7,2026-12-10T22:16:09.788Z,"269 km ESE of Attu Station, Alaska",earthquake,9.78,1.927,0.039,207,reviewed,us,us

@@ -1,0 +1,2 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-10T07:42:51.093Z,45.2898,-116.9915,10,4,mwr,46,47,0.251,0.69,us,us7000tx9t,2026-12-08T07:53:00.497Z,"19 km ESE of Joseph, Oregon",earthquake,1.53,1.998,0.035,78,reviewed,us,us
