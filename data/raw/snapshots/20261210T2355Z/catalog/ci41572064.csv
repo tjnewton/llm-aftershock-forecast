@@ -1,0 +1,6 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-02T07:50:10.990Z,32.432333333333,-115.16283333333,15.59,3.16,ml,39,53,0.04816,0.38,ci,ci41571032,2026-12-04T15:46:04.856Z,"9 km NNE of Delta, B.C., MX",earthquake,0.43,0.74,0.16843076080015,209,reviewed,ci,ci
+2026-11-03T03:02:48.648Z,32.4486,-115.1556,23.311,3.1,ml,58,41,0.039,1.04,us,us7000tv2m,2026-11-26T23:27:54.040Z,"3 km NW of Ejido Saltillo, Mexico",earthquake,2.06,6.444,0.04,84,reviewed,us,us
+2026-11-03T03:02:49.290Z,32.404333333333,-115.16483333333,20.3,3.28,ml,41,59,0.0643,0.32,ci,ci41571744,2026-12-04T15:43:03.907Z,"6 km NNE of Delta, B.C., MX",earthquake,0.4,0.86,0.20977641092061,47,reviewed,ci,ci
+2026-11-03T18:17:13.910Z,32.420833333333,-115.16466666667,16.46,3.47,ml,43,61,0.05436,0.35,ci,ci41572056,2026-12-04T15:42:05.291Z,"8 km NNE of Delta, B.C., MX",earthquake,0.35,0.81,0.15943044618802,145,reviewed,ci,ci
+2026-11-03T18:27:31.190Z,32.43083,-115.17967,15.59,4.89,mw,57,55,0.06219,0.37,ci,ci41572064,2026-12-08T18:37:39.129Z,"9 km N of Delta, B.C., MX",earthquake,0.35,0.67,,10,reviewed,ci,ci

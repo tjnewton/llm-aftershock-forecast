@@ -1,0 +1,2 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-18T21:28:47.364Z,51.4069,172.8455,10,5.2,mww,108,92,1.534,0.59,us,us6000ubw3,2026-12-10T21:38:53.784Z,"161 km S of Attu Station, Alaska",earthquake,8.63,1.811,0.075,17,reviewed,us,us

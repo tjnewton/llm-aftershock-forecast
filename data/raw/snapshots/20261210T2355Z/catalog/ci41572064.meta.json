@@ -1,0 +1,11 @@
+{
+ "event_id": "ci41572064",
+ "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=2026-10-04T18%3A27%3A31&endtime=2026-12-10T23%3A55%3A00&latitude=32.4308&longitude=-115.1797&maxradiuskm=16.9&minmagnitude=3.0&eventtype=earthquake&format=csv&orderby=time-asc",
+ "expected_rows": 5,
+ "catalog_start_ms": 1791138451190,
+ "catalog_end_ms": 1796946900000,
+ "center_lat": 32.43083,
+ "center_lon": -115.17967,
+ "radius_km": 16.88728038332307,
+ "min_mag": 3.0
+}

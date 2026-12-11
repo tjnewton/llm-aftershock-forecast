@@ -1,0 +1,13 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-12-02T06:28:36.720Z,51.0404,179.8062,10,5.1,mb,82,127,0.464,0.61,us,us6000uf01,2026-12-10T06:38:46.826Z,"264 km WSW of Adak, Alaska",earthquake,3.46,1.84,0.027,442,reviewed,us,us
+2026-12-02T06:43:58.132Z,51.002,179.8287,10,4.5,mb,52,225,0.502,0.77,us,us6000uf04,2026-12-03T22:30:01.014Z,"264 km WSW of Adak, Alaska",earthquake,5.83,1.9,0.053,104,reviewed,us,us
+2026-12-02T08:35:34.396Z,51.077,179.803,14.8,3,ml,13,251,0.4,0.4,ak,aka2026xvknkv,2026-12-07T17:30:33.884Z,"262 km WSW of Adak, Alaska",earthquake,9.5,3.4108,0.4,4,reviewed,ak,ak
+2026-12-02T08:46:07.748Z,51.022,179.822,4.5,3.2,ml,24,251,0.5,0.3,ak,aka2026xvkwpb,2026-12-04T02:28:03.678Z,"263 km WSW of Adak, Alaska",earthquake,7.3,3.9884,0.1,19,reviewed,ak,ak
+2026-12-03T10:59:48.966Z,51.1625,179.7645,17.966,5.7,mww,79,84,0.363,1,us,us6000ufaf,2026-12-10T11:10:00.910Z,"262 km WSW of Adak, Alaska",earthquake,4.38,4.479,0.044,50,reviewed,us,us
+2026-12-03T11:17:40.247Z,51.113,179.724,16,3.7,ml,31,244,0.4,0.8,ak,aka2026xxlynq,2026-12-03T17:38:25.664Z,"266 km WSW of Adak, Alaska",earthquake,5.4,3.3109,0.2,25,reviewed,ak,ak
+2026-12-03T11:46:48.339Z,51.06,179.771,2.4,4.1,ml,44,227,0.4,0.8,ak,aka2026xxmxuv,2026-12-03T17:40:25.062Z,"265 km WSW of Adak, Alaska",earthquake,5,2.3256,0.1,32,reviewed,ak,ak
+2026-12-03T12:25:36.200Z,51.055,179.795,10.8,3,ml,12,254,0.4,0.4,ak,aka2026xxofpy,2026-12-03T20:15:28.792Z,"264 km WSW of Adak, Alaska",earthquake,10.8,5.7938,0.1,8,reviewed,ak,ak
+2026-12-03T12:47:18.226Z,51.133,179.702,18.7,3.4,ml,21,243,0.4,0.6,ak,aka2026xxoygh,2026-12-03T20:19:02.211Z,"267 km WSW of Adak, Alaska",earthquake,7.2,3.786,0.1,15,reviewed,ak,ak
+2026-12-03T14:05:08.515Z,51.0969,179.8341,10,3.2,ml,19,239,0.438,0.35,us,us6000uffc,2026-12-04T17:12:26.040Z,"260 km WSW of Adak, Alaska",earthquake,2.19,1.941,0.081,20,reviewed,us,us
+2026-12-03T20:11:05.302Z,51.067,179.798,15.4,3.1,ml,14,252,0.4,0.3,ak,aka2026xydtax,2026-12-03T23:45:23.050Z,"263 km WSW of Adak, Alaska",earthquake,7.9,4.9609,0.2,11,reviewed,ak,ak
+2026-12-04T01:11:29.605Z,51.0019,179.7762,5,4.2,mb,44,239,0.481,0.67,us,us6000ufiu,2026-12-05T01:17:37.701Z,"267 km WSW of Adak, Alaska",earthquake,3.59,1.952,0.106,25,reviewed,us,us

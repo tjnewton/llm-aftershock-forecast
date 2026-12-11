@@ -1,0 +1,11 @@
+{
+ "event_id": "nc75468702",
+ "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?starttime=2026-10-21T06%3A49%3A16&endtime=2026-12-10T23%3A55%3A00&latitude=36.6072&longitude=-121.2083&maxradiuskm=19.8&minmagnitude=3.0&eventtype=earthquake&format=csv&orderby=time-asc",
+ "expected_rows": 3,
+ "catalog_start_ms": 1792565356340,
+ "catalog_end_ms": 1796946900000,
+ "center_lat": 36.6071666666667,
+ "center_lon": -121.208333333333,
+ "radius_km": 19.75189831010063,
+ "min_mag": 3.0
+}

@@ -1,0 +1,2 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-08T19:20:31.592Z,44.0194,-128.5536,10,4.4,mb,95,195,2.311,0.75,us,us7000twyw,2026-12-06T19:30:36.069Z,"off the coast of Oregon",earthquake,7.13,1.796,0.058,88,reviewed,us,us

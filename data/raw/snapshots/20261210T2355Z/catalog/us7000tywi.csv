@@ -1,0 +1,6 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-03T08:16:31.930Z,12.1724,143.7307,10,4.7,mb,56,128,1.793,0.77,us,us7000txlb,2026-11-26T12:07:03.040Z,"158 km SW of Merizo Village, Guam",earthquake,11.03,1.901,0.065,73,reviewed,us,us
+2026-11-18T02:22:56.742Z,12.1099,143.9295,10,5.8,mww,132,38,1.733,0.95,us,us7000tywi,2026-12-10T02:33:09.433Z,"151 km SSW of Merizo Village, Guam",earthquake,8.2,1.704,0.103,9,reviewed,us,us
+2026-11-18T16:06:51.066Z,12.121,143.9584,10,5.3,mww,136,40,1.709,0.71,us,us7000tz1a,2026-12-07T19:29:04.040Z,"148 km SSW of Merizo Village, Guam",earthquake,6.7,1.657,0.103,9,reviewed,us,us
+2026-11-22T05:38:23.813Z,12.0563,143.8926,10,4.7,mb,42,124,1.797,0.63,us,us6000udye,2026-12-04T08:23:43.040Z,"158 km SSW of Merizo Village, Guam",earthquake,11.08,1.896,0.088,39,reviewed,us,us
+2026-11-23T21:25:33.146Z,12.2523,144.0855,35,4.6,mb,40,91,1.533,0.69,us,us6000ud2y,2026-12-01T01:14:11.040Z,"128 km SSW of Merizo Village, Guam",earthquake,9.65,1.928,0.102,29,reviewed,us,us

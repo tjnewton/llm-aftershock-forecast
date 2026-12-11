@@ -1,0 +1,3 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-11-01T07:55:18.515Z,37.0001,-104.9521,5.285,3.7,mwr,20,80,0.182,0.39,us,us7000tunh,2026-11-12T14:10:37.299Z,"17 km SSW of Weston, Colorado",earthquake,2.96,6.512,0.063,24,reviewed,us,us
+2026-11-25T07:40:44.054Z,36.9498,-104.8395,5,4.1,mwr,19,78,0.178,0.76,us,us6000ude6,2026-12-09T07:50:48.755Z,"20 km S of Weston, Colorado",earthquake,1.41,1.931,0.052,36,reviewed,us,us
