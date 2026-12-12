@@ -214,10 +214,11 @@ test: only one of them (M5.5) is an M≥5 mainshock in a tested model's clean pe
 
 The candidate list ends before the prospective arm starts. Sequences with a mainshock between
 29 October 2026 and the start of the prospective arm (*L*, Section 2.9) were fetched once, at
-least 7 days after *L*, into a supplementary snapshot built by the same outcome-blind
-procedure with the backward-looking half of the rule; its items and baselines were hashed and
-time-stamped before any model saw them. They belong to the retrospective part of test B
-(Section 2.8).
+least 7 days after *L*, into a supplementary snapshot of 16 sequences built by the same
+outcome-blind procedure with the backward-looking half of the rule. Its items and baselines
+were hashed and time-stamped before any model saw them, and I registered that hash on the Open
+Science Framework before the model calls [@Newton_2026_supplementary]. These sequences belong
+to the retrospective part of test B (Section 2.8).
 
 The primary set for each model is the candidates with a mainshock of M≥5 in that model's clean
 period (Section 2.5). A secondary set holds M4.0–4.9 mainshocks located by United States
