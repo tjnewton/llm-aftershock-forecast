@@ -116,6 +116,18 @@ Each entry: UTC time, change, reason, expected effect on the registered analyses
   cannot tell forecasters apart there. The registered prompts, prompts/v2/, both existing
   HASHES.json files and every items file are unchanged (tested). Effect: none on registered,
   E3 or D2 results; nothing is sent with v3 until a run is approved.
+- 2026-12-13 (Seismica phase). `.github/workflows/path-guard.yml` (a frozen brake) changes in
+  three ways, after a security review:
+  - `actions/checkout` is pinned to the full commit SHA of v4.4.0 instead of the tag `v4`.
+  - The push job's checkout no longer keeps the token in the clone's git config.
+  - The comment on its triggers is corrected. It said to remove the `pull_request` fallback
+    once `main` carried the workflow (it has since 2026-11-24). But GitHub's default policy
+    blocks `pull_request_target` on public repositories until an Actions policy allows it.
+    Since 2026-12-03 all 16 such runs ended in `startup_failure`. So the fallback stays: since
+    then it has been the only path guard on each pull request.
+
+  The guard code, frozen-path list and rules are unchanged. Effect: none on any analysis; the
+  guard checks the same things.
 
 # Deviations from preregistration v2 (tag prereg-v2)
 

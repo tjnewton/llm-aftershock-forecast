@@ -6,9 +6,10 @@ on:
     branches: [post-submission]
   # pull_request_target runs this file from the default branch (main), so a pull request cannot
   # edit the check that judges it; only trusted code runs, the PR's commits are only diffed.
-  # Until main carries this file (it is frozen during hackathon judging), pull_request runs the
-  # same job as an accident brake: guard code and rules still come from the base commit, but a
-  # pull request that edits this workflow file could skip it. Remove pull_request once main has it.
+  # GitHub's default policy blocks pull_request_target on public repositories (runs end in
+  # startup_failure) until an Actions policy allows it, so pull_request runs the same job as an
+  # accident brake: guard code and rules still come from the base commit, but a pull request that
+  # edits this workflow file could skip it. Actions are pinned to full commit SHAs.
   pull_request_target:
     types: [opened, synchronize, reopened, labeled, unlabeled]
   pull_request:
@@ -21,9 +22,10 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: commits pushed outside a merged pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,7 +54,7 @@ jobs:
     if: github.event_name == 'pull_request_target' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4  # the PR's base commit: trusted rules and guard code
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0; the PR's base commit: trusted rules and guard code
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0

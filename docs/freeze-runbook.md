@@ -1,9 +1,14 @@
 # Freeze and live-start runbook (prereg v2)
 
 Steps from the freeze to the final analysis, in order. Tyler alone decides the freeze and
-approves every paid batch with its estimate. Since 2026-11-03 every step runs on the Windows
-machine: development in the repo root and `.claude\worktrees`, the detector in its service
-worktree `..\laf-service` (section 0). Outages and restores: section 7.
+approves every paid batch with its estimate. Since 2026-11-03 every step runs on one Windows
+machine: development in the repository, the detector in a separate service worktree at the
+deployed commit (section 0). Outages and restores: section 7.
+
+This public copy gives the procedure. The machine-specific details are in the operator's
+private runbook, with the same section numbers: paths, account and task names, schedules,
+credentials, and the exact registration and restore commands. Placeholders in angle brackets
+stand for them.
 
 ## 0. Before the tag
 Done before the freeze, because after it every code fix is a deviation.
@@ -21,33 +26,27 @@ Done before the freeze, because after it every code fix is a deviation.
    fe904a0b, from a copy of the detector's data folder: aka2026ukynnb (its 28-day version), 12
    answers on the first attempt, all valid with a usable M>=5 probability, the reported
    models as requested, $0.49.
-3. The Windows host for 6 months (the clock does not pause for outages): sleep off; Windows
-   Update notifies before a restart, active hours 06:00 to 24:00; the startup task
-   `laf-detector` (Tyler registers it with his password, so it can read Git Credential
-   Manager) runs `C:\Users\tjnew\git\laf-detector.ps1`, a loop that restarts the detector
-   whenever it stops.
-4. The service worktree: `git worktree add --detach ..\laf-service <commit>`; the script runs
-   the detector there, so development in the repo root never changes the running code (many
-   `laf` functions import modules when called) or its `config\live_stop.toml`. Nobody edits,
-   pulls or commits in it. A deploy: right after a poll, `Stop-ScheduledTask laf-detector`,
-   `git -C ..\laf-service checkout --detach <commit>`, `Start-ScheduledTask laf-detector`, one
-   line in `ops\deploys.md` (UTC time, commit, reason). After the tag, a deploy that changes
+3. The host for 6 months (the clock does not pause for outages): sleep off, and operating
+   system updates notify before any restart. A startup task runs a script that restarts the
+   detector in a loop whenever it stops. Unattended jobs get only the access they need. The
+   detector needs to write only to this repository's `live` branch, so its credential should
+   reach nothing else. The backup needs no network credential.
+4. The service worktree: `git worktree add --detach <service worktree> <commit>`; the script
+   runs the detector there, so development in the repository never changes the running code
+   (many `laf` functions import modules when called) or its `config\live_stop.toml`. Nobody
+   edits, pulls or commits in it. A deploy: right after a poll, stop the detector's task,
+   `git -C <service worktree> checkout --detach <commit>`, start the task, one line in
+   `ops\deploys.md` (UTC time, commit, reason). After the tag, a deploy that changes
    `src\laf` is also a deviation (section 12 of the prereg). The detector's commits run the
-   repository's git hooks, which call the repo root's `.venv`: keep it installed.
+   repository's git hooks, which call the repository's `.venv`: keep it installed.
 5. Backups: every night an encrypted copy of the service worktree's `data\interim` and the
    detector's `--out` folder (its state and the full live records, private until release)
-   goes off the machine, with a key only Tyler holds. Without it, a lost disk turns
-   unreleased items into failures. The rest of the service worktree's `runs` is tracked in
-   git and is not packed. The daily task `laf-backup` (Tyler registers it, at 23:30) runs
-   `C:\Users\tjnew\git\laf-backup.ps1`: it waits for the end of a poll (`state.json` is written
-   last), packs both folders and the two task scripts with `tar`, encrypts the archive with
-   Git's `gpg` to Tyler's public key `C:\Users\tjnew\git\laf-backup.pub.asc` (he keeps the
-   private key off this machine) and writes `OneDrive\laf-backup\laf-backup-<weekday>.tar.gz.gpg`:
-   seven nights, older copies in OneDrive's version history. Each night adds one line to
-   `C:\Users\tjnew\git\laf-backup.log`: ok with the size and OneDrive's use (current files
-   only, of the 5 GB free plan), or FAILED with the error. A WARN line follows when OneDrive
-   is over 80% full. Keep OneDrive's backup of the Desktop, Documents and Pictures folders
-   off: it filled the quota once (2026-11-04). Restore: section 7.
+   goes off the machine, encrypted to a key only Tyler holds and keeps off the machine.
+   Without it, a lost disk turns unreleased items into failures. The rest of the service
+   worktree's `runs` is tracked in git and is not packed. The backup waits for the end of a
+   poll (`state.json` is written last), packs both folders and the two task scripts, keeps
+   seven nightly copies, and logs one line a night: ok with the size, or FAILED with the
+   error. Restore: section 7.
 6. Parity: `laf freeze-manifest` checks the committed items and baselines against a fresh
    rebuild, floats up to last-bit libm noise (macOS and Windows differ in P(M>=6) by at most
    4.4e-16), and hashes the committed bytes. Done 2026-11-04 (T18): Windows reproduces the
@@ -75,23 +74,22 @@ Done before the freeze, because after it every code fix is a deviation.
 ## 2. Live start (after the tag)
 1. Create the orphan branch `live` (README, guard-only hooks, no workflows), as `live-test`.
    The `protect-live` ruleset (no deletion, no force-push) already covers it.
-2. Tyler copies `.env` into `..\laf-service` (the paid detector reads its keys and caps
+2. Tyler copies `.env` into the service worktree (the paid detector reads its keys and caps
    there).
-3. Worktree `..\laf-live` on `live`; deploy the tagged commit to `..\laf-service`; create the
-   folder `..\laf-service\runs\live` (the script appends the detector's output there, and
-   `cmd` refuses a redirect into a missing folder, so the detector would never start); point
-   `laf-detector.ps1` at `laf live-watch --paid --publish ..\laf-live --out runs\live
+3. A worktree on `live` (`<live worktree>`); deploy the tagged commit to the service worktree;
+   create its folder `runs\live` (the script appends the detector's output there, and `cmd`
+   refuses a redirect into a missing folder, so the detector would never start); point the
+   detector's script at `laf live-watch --paid --publish <live worktree> --out runs\live
    --live-data data\interim\live` and restart the task: its own state and issue folders,
    never the dry run's (`live_watch.run` refuses them). Before its first poll the paid
    detector commits `start.json` to `live`: L, its start time (prereg v2 section 5). It admits
    only sequences with origin at or after L. Check that `start.json` is on GitHub and that the
    first polls appear in `runs\live\log.jsonl`.
-4. Point the backup's `-Out` default in `laf-backup.ps1` at
-   `C:\Users\tjnew\git\laf-service\runs\live` (an absolute path: the task starts in
-   System32; the script waits for that folder's `state.json`); the next night's line in
-   `laf-backup.log` is ok.
-5. Every working session: `uv run laf live-status --live ..\laf-live --out
-   ..\laf-service\runs\live` (no model calls, no ComCat). It lists L, the eligible
+4. Point the backup at the detector's `--out` folder, by absolute path (the task does not start
+   in the service worktree; the backup waits for that folder's `state.json`). The next
+   night's backup log line is ok.
+5. Every working session: `uv run laf live-status --live <live worktree> --out <service
+   worktree>\runs\live` (no model calls, no ComCat). It lists L, the eligible
    prospective sequences in order of first detection and S, and flags a stale poll, errors,
    unpushed commits, seals without a push receipt and this month's live spend; exit code 1
    means something needs a look. When it reports S as passed, go to section 5.
@@ -148,14 +146,14 @@ finishes in January (decision 20).
    with origin at or after L). Normally the latest origin is the 26th's own. Prospective
    origins are in [L, S] (decisions 23 and 27). `laf live-status` (section 2.5) reports S.
 2. The stop commit is the deployed commit plus the stop file, so the stop deploys no other
-   code: `git worktree add -b live-stop ..\laf-stop <the commit of the last line in
+   code: `git worktree add -b live-stop <stop worktree> <the commit of the last line in
    ops\deploys.md>`; in it, write `config/live_stop.toml` with `s_ms = <S>` (epoch ms),
    commit, push the branch `live-stop`, and check that `git diff <that commit> live-stop
    --stat` lists only `config/live_stop.toml`. Tyler tags that commit `prereg-v2-stop`
    (`git tag -a`: the gate refuses a lightweight tag) and pushes the tag; it descends from
    `prereg-v2`, as `laf.splits` requires. Merge it into `post-submission` through a pull request
    afterwards.
-3. Deploy that commit to `..\laf-service` (section 0.4), so the file is in the detector's
+3. Deploy that commit to the service worktree (section 0.4), so the file is in the detector's
    checkout. `laf.live_watch` reads it every poll: from then on a sequence whose origin is after
    S is not admitted ("after the stop" in the log), while admitted sequences keep their
    scheduled issues to the 28-day slot and releases continue.
@@ -195,25 +193,19 @@ unreliable, decision 14's fallback applies (GitHub Actions with a private reposi
 records until release), as a deviation.
 
 If the service worktree or the disk is lost, restore on this machine or a replacement:
-1. Only one detector at a time: `Stop-ScheduledTask laf-detector` if it still runs (two
-   detectors could issue the same version twice before either publishes).
-2. On a replacement, clone the repository to `C:\Users\tjnew\git\llm-aftershock-forecast` and
-   add the worktree `..\laf-live` on `live` (before L, `..\laf-live-dryrun` on `live-dryrun`
-   and `..\laf-live-test` on `live-test`; the dry run's log and state are in
-   `..\laf-live-dryrun`, whose log is on GitHub up to its last commit).
-   Then `git worktree add --detach ..\laf-service <commit>` at the commit of the last line in
-   `ops\deploys.md`, and `uv sync --locked` there; after the live start Tyler copies `.env`
-   in.
-3. Tyler decrypts the newest backup with his private key (`gpg --output <a temporary
-   folder>\laf-backup.tar.gz --decrypt laf-backup-<weekday>.tar.gz.gpg`; not `>`, which
-   corrupts binary output in Windows PowerShell) and unpacks it with `tar -xzf <that file> -C
-   C:\Users\tjnew\git`: the service worktree's `data\interim`, the detector's `--out` folder
-   (`laf-service\runs\live`; before L, `laf-live-dryrun\runs\live-dryrun`), and
-   `laf-detector.ps1` and `laf-backup.ps1`. On a replacement he registers both
-   tasks and the Windows Update setting again with `ops\register-tasks.ps1` (admin PowerShell;
-   sections 0.3 and 0.5) and puts his public key back (`gpg --armor --export`).
-4. `git -C ..\laf-live pull --ff-only origin live`: the detector reads issued seals and the
+1. Only one detector at a time: stop the detector's task if it still runs (two detectors could
+   issue the same version twice before either publishes).
+2. On a replacement, clone the repository and add a worktree on `live` (before L, the dry
+   run's worktrees on `live-dryrun` and `live-test`; the dry run's log is on GitHub up to its
+   last commit). Then `git worktree add --detach <service worktree> <commit>` at the commit of
+   the last line in `ops\deploys.md`, and `uv sync --locked` there; after the live start Tyler
+   copies `.env` in.
+3. Tyler decrypts the newest backup with his private key and unpacks it: the service
+   worktree's `data\interim`, the detector's `--out` folder and the two task scripts. On a
+   replacement he registers both tasks again and puts his public key back. The exact commands
+   are in the private runbook.
+4. `git -C <live worktree> pull --ff-only origin live`: the detector reads issued seals and the
    spend ledger from it (a stale copy undercounts spend and repeats issues), and the `live`
    branch, not local state, decides what is already issued.
-5. `Start-ScheduledTask laf-detector`; one line in `ops\deploys.md` (the restore and the
-   backup it used).
+5. Start the detector's task; one line in `ops\deploys.md` (the restore and the backup it
+   used).
