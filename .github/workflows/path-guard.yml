@@ -6,9 +6,13 @@ on:
     branches: [post-submission]
   # pull_request_target runs this file from the default branch (main), so a pull request cannot
   # edit the check that judges it; only trusted code runs, the PR's commits are only diffed.
-  # (The pull_request fallback, kept while main lacked this file, was removed once main had it.)
-  # Actions are pinned to full commit SHAs.
+  # GitHub's default policy blocks pull_request_target on public repositories (runs end in
+  # startup_failure) until an Actions policy allows it, so pull_request runs the same job as an
+  # accident brake: guard code and rules still come from the base commit, but a pull request that
+  # edits this workflow file could skip it. Actions are pinned to full commit SHAs.
   pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 permissions:
   contents: read
@@ -47,7 +51,7 @@ jobs:
           done
           python3 "$RUNNER_TEMP/guard.py" push --frozen "$RUNNER_TEMP/frozen.txt" $direct
   pull-request:
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request_target' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0; the PR's base commit: trusted rules and guard code
