@@ -15,7 +15,8 @@ by hand. "Registered" means preregistered (tag `prereg-v1`) and scored by the fr
 | `combined_<snapshot>.csv` | `uv run laf combined --snapshot <snapshot> [--runs runs/e3]` | Equal-weight average of each Claude model's quantiles and the official ones, minus the official forecast |
 | `e2_literature.csv` | `uv run laf literature --snapshot 20261021T1027Z` | Papers about each registered mainshock, counted before each model's cutoff and before its issue times |
 | `etas_recal_fit.json` | `uv run laf outcome-training` | Best global rate and spread transform of the ETAS refit on historical outcomes (the identity) |
-| `live-panama-1_provisional.csv` | `uv run laf live-score --snapshot <refetch> --name live-panama-1 --version <update_ms>` | Provisional scores of the live Panama forecasts whose windows have closed |
+| `panama_settled_cells.csv`, `panama_settled_dqs.csv` | `uv run python runs/panama_settled/score.py` | The 12 registered Panama cells on the settled snapshot 20261215T1737Z: counts and each forecaster's mean score per cell, and the differences from the official forecast with those for H2 and H4. Reported apart from the registered tables |
+| `live-panama-1_provisional.csv`, `live-panama-2_provisional.csv` | `uv run laf live-score --snapshot 20261215T1737Z --name live-panama-1 --version 1792598462493` (and `live-panama-2`) | Scores of the two live Panama rounds. They are settled despite the file name: the snapshot is more than 21 days after the last window closed |
 
 Columns in the score tables: `dQS` is the mean difference in log-scale quantile score (lower is
 better, so a negative value favors the first forecaster), `lo` and `hi` its 95% moving-block
