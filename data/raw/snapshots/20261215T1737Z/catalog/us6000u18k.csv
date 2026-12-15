@@ -1,0 +1,223 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-09-10T08:26:53.928Z,9.057,-84.0167,10,5,mww,69,140,0.788,1.2,us,us7000tg98,2026-12-04T17:21:58.040Z,"44 km SSE of Quepos, Costa Rica",earthquake,4.75,1.868,0.056,31,reviewed,us,us
+2026-09-10T18:04:00.415Z,9.0921,-84.1812,10,4.6,mb,76,69,0.907,1.18,us,us7000tget,2026-12-04T17:21:58.040Z,"37 km S of Quepos, Costa Rica",earthquake,5.8,1.841,0.058,89,reviewed,us,us
+2026-09-11T09:45:31.807Z,3.2591,-78.9412,10,4.5,mb,79,118,1.442,0.3,us,us7000tgki,2026-12-04T17:22:00.040Z,"99 km NNW of Mosquera, Colombia",earthquake,6.7,1.872,0.074,53,reviewed,us,us
+2026-09-11T16:42:31.376Z,4.4626,-76.8003,68.328,4.7,mb,49,90,2.133,1.3,us,us7000tgpu,2026-12-04T17:22:00.040Z,"27 km SW of Sipí, Colombia",earthquake,5.32,7.327,0.063,76,reviewed,us,us
+2026-09-12T01:59:50.236Z,8.329,-82.8155,10,4.7,mb,53,135,1.02,0.89,us,us7000tgw1,2026-12-04T17:22:01.040Z,"0 km NE of Manaca Civil, Panama",earthquake,6.18,1.91,0.091,36,reviewed,us,us
+2026-09-12T11:16:12.322Z,4.4328,-76.7471,77.125,4.7,mb,50,96,2.126,0.87,us,us7000tgyx,2026-12-04T17:22:02.040Z,"26 km SSW of Sipí, Colombia",earthquake,6.93,7.541,0.037,217,reviewed,us,us
+2026-09-13T07:10:28.766Z,4.6073,-76.8281,76.445,4.3,mb,22,104,2.037,1.27,us,us7000th4s,2026-12-04T17:22:04.040Z,"21 km WSW of Sipí, Colombia",earthquake,3.41,10.695,0.137,15,reviewed,us,us
+2026-09-14T14:57:10.300Z,4.5173,-76.6989,65.22,4.5,mb,66,54,2.03,0.84,us,us7000thdw,2026-12-04T17:22:06.040Z,"16 km SSW of Sipí, Colombia",earthquake,6.89,6.46,0.073,55,reviewed,us,us
+2026-09-14T20:02:04.673Z,4.5034,-76.7177,63.624,4.9,mww,78,98,2.052,0.77,us,us7000thge,2026-12-04T17:22:06.040Z,"18 km SSW of Sipí, Colombia",earthquake,7.09,5.188,0.083,14,reviewed,us,us
+2026-09-14T20:04:50.939Z,4.5069,-76.6921,71.459,4.4,mb,32,100,2.035,0.65,us,us7000tica,2026-12-04T17:22:06.040Z,"17 km SSW of Sipí, Colombia",earthquake,7.62,9.532,0.134,16,reviewed,us,us
+2026-09-14T20:08:04.768Z,4.4634,-76.8214,52.692,4.6,mb,76,91,2.145,0.74,us,us7000thgj,2026-12-04T17:22:06.040Z,"28 km SW of Sipí, Colombia",earthquake,6.97,7.31,0.049,127,reviewed,us,us
+2026-09-14T21:13:16.363Z,4.5305,-76.8274,52.707,4.9,mww,72,87,2.096,0.68,us,us7000thh2,2026-12-04T17:22:06.040Z,"24 km SW of Sipí, Colombia",earthquake,6.98,6.94,0.11,8,reviewed,us,us
+2026-09-14T22:39:03.955Z,4.4807,-76.7835,69.4,4.5,mb,49,100,2.109,0.66,us,us7000thht,2026-12-04T17:22:06.040Z,"24 km SW of Sipí, Colombia",earthquake,4.71,7.702,0.048,129,reviewed,us,us
+2026-09-16T06:18:04.823Z,4.4322,-76.8119,63.356,4.6,mb,71,89,2.164,1.36,us,us7000thse,2026-12-04T17:22:10.040Z,"30 km SW of Sipí, Colombia",earthquake,6.26,8.094,0.046,140,reviewed,us,us
+2026-09-16T07:02:12.284Z,6.0548,-77.7752,10,4.8,mb,83,105,2.238,0.76,us,us7000thsp,2026-12-04T17:22:10.040Z,"45 km WSW of Bahía Solano, Colombia",earthquake,6.04,1.829,0.031,327,reviewed,us,us
+2026-09-16T20:12:52.358Z,4.5473,-76.8441,65.803,4.9,mww,153,67,2.093,0.5,us,us7000thxc,2026-12-04T17:22:11.040Z,"25 km WSW of Sipí, Colombia",earthquake,6,5.275,0.11,8,reviewed,us,us
+2026-09-16T20:14:30.623Z,4.4937,-76.8127,62.251,4.5,mb,55,100,2.116,0.78,us,us6000twwu,2026-12-04T17:22:11.040Z,"25 km SW of Sipí, Colombia",earthquake,7.36,7.857,0.077,50,reviewed,us,us
+2026-09-16T20:55:01.454Z,4.4631,-76.8196,56.619,4.7,mb,106,91,2.144,0.97,us,us7000thxm,2026-12-04T17:22:11.040Z,"28 km SW of Sipí, Colombia",earthquake,5.79,7.478,0.047,140,reviewed,us,us
+2026-09-17T01:12:49.694Z,4.5186,-76.788,63.112,4.4,mb,54,101,2.081,0.84,us,us7000thyk,2026-12-12T22:54:29.040Z,"21 km SW of Sipí, Colombia",earthquake,6.92,8.448,0.087,38,reviewed,us,us
+2026-09-17T21:10:25.543Z,4.4632,-76.8127,57.258,4.9,mww,78,90,2.14,1.14,us,us7000ti5y,2026-12-12T22:54:34.040Z,"28 km SW of Sipí, Colombia",earthquake,5.95,5.895,0.11,8,reviewed,us,us
+2026-09-18T06:17:03.958Z,4.3576,-76.827,71.756,4.7,mb,55,100,2.233,1.32,us,us7000ti7x,2026-12-12T22:54:37.040Z,"38 km SSW of Sipí, Colombia",earthquake,7.24,7.381,0.045,149,reviewed,us,us
+2026-09-18T08:45:21.605Z,7.0509,-77.7982,10,4.4,mb,18,133,2.286,0.94,us,us7000ti8q,2026-12-12T22:54:38.040Z,"7 km SW of Juradó, Colombia",earthquake,7.85,1.873,0.155,12,reviewed,us,us
+2026-09-18T18:41:23.319Z,4.3989,-76.6893,83.3,4.5,mb,54,96,2.122,0.41,us,us7000tie4,2026-12-12T22:54:42.040Z,"28 km S of Sipí, Colombia",earthquake,7.45,7.646,0.074,53,reviewed,us,us
+2026-09-18T19:19:17.348Z,4.4476,-76.7537,62.712,4.4,mb,33,98,2.118,0.65,us,us6000txf0,2026-12-12T22:54:12.040Z,"25 km SSW of Sipí, Colombia",earthquake,6.06,8.792,0.127,19,reviewed,us,us
+2026-09-18T22:09:36.758Z,8.7413,-82.9935,10,3.9,mb,13,205,0.574,0.48,us,us7000tij9,2026-12-12T22:54:46.040Z,"8 km W of Cañas Gordas, Panama",earthquake,5.51,1.977,0.229,5,reviewed,us,us
+2026-09-19T05:01:49.345Z,4.484,-76.7735,76.051,4.3,mb,55,90,2.1,1.05,us,us7000tihg,2026-12-12T22:54:45.040Z,"23 km SW of Sipí, Colombia",earthquake,7.45,8.747,0.1,28,reviewed,us,us
+2026-09-19T05:42:45.180Z,8.2183,-82.7261,13.247,4.2,mb,43,136,1.157,0.91,us,us6000txd6,2026-12-12T22:54:10.040Z,"15 km SE of Manaca Civil, Panama",earthquake,7.96,6.294,0.096,30,reviewed,us,us
+2026-09-19T13:44:35.883Z,4.5125,-76.8689,59.506,4.7,mwr,179,92,2.135,0.86,us,us7000tijs,2026-12-12T22:54:47.040Z,"29 km WSW of Sipí, Colombia",earthquake,6.54,8.806,0.098,10,reviewed,us,us
+2026-09-19T22:28:51.599Z,4.442,-76.8788,73.699,4.4,mb,22,92,2.196,0.75,us,us7000tim0,2026-12-12T22:54:49.040Z,"34 km SW of Sipí, Colombia",earthquake,6.75,6.903,0.179,9,reviewed,us,us
+2026-09-19T23:20:15.326Z,4.4429,-76.6617,78.959,4.3,mb,22,94,2.071,1.21,us,us7000timg,2026-12-12T22:54:50.040Z,"23 km S of Sipí, Colombia",earthquake,5.96,8.689,0.201,7,reviewed,us,us
+2026-09-24T07:39:08.396Z,4.474,-76.7393,73.074,4.1,mb,37,100,2.088,0.76,us,us6000tx9s,2026-10-21T06:32:06.040Z,"22 km SSW of Sipí, Colombia",earthquake,5.49,8.506,0.109,23,reviewed,us,us
+2026-09-25T00:57:07.701Z,4.4951,-76.907,55.883,4.6,mb,39,78,2.173,0.84,us,us6000txhs,2026-10-12T00:08:58.040Z,"34 km WSW of Sipí, Colombia",earthquake,6.34,7.467,0.122,20,reviewed,us,us
+2026-09-27T21:57:52.848Z,4.516,-76.7957,71.347,4.6,mb,47,89,2.088,0.79,us,us6000ty0u,2026-10-21T00:36:43.040Z,"22 km SW of Sipí, Colombia",earthquake,7.24,7.922,0.092,35,reviewed,us,us
+2026-09-30T01:38:45.776Z,4.6264,-76.9659,66.722,4.2,mb,17,104,2.112,0.41,us,us6000tygt,2026-10-14T00:08:08.040Z,"35 km W of Sipí, Colombia",earthquake,8.19,12.756,0.215,6,reviewed,us,us
+2026-10-04T02:26:38.685Z,4.5221,-76.7853,71.021,4.4,mb,24,86,2.077,1.39,us,us6000tzg5,2026-12-09T23:52:05.040Z,"21 km SW of Sipí, Colombia",earthquake,7.16,5.355,0.162,11,reviewed,us,us
+2026-10-04T02:29:43.747Z,4.4903,-76.8238,66.081,4.4,mb,38,94,2.125,0.99,us,us6000u229,2026-10-22T23:15:57.040Z,"26 km SW of Sipí, Colombia",earthquake,5.97,8.729,0.112,23,reviewed,us,us
+2026-10-04T14:06:10.091Z,5.251,-82.6909,10,5,mww,60,71,4.023,1.29,us,us6000tzj8,2026-10-17T15:23:52.040Z,"south of Panama",earthquake,9.72,1.868,0.06,27,reviewed,us,us
+2026-10-09T17:56:05.534Z,7.5803,-80.7906,10,7.7,mww,107,62,1.837,0.73,us,us6000u18k,2026-12-14T16:55:24.791Z,"15 km WSW of Pitaloza Arriba, Panama",earthquake,6.58,1.836,0.025,154,reviewed,us,us
+2026-10-09T18:01:50.693Z,7.4455,-80.4778,10,5.2,mb,68,110,1.824,0.62,us,us6000u2uc,2026-11-17T05:18:55.040Z,"5 km NW of Tonosí, Panama",earthquake,9.47,1.419,0.082,50,reviewed,us,us
+2026-10-09T18:02:42.419Z,7.8185,-80.8496,10,5.3,mb,31,131,1.672,0.54,us,us6000u2ud,2026-11-17T05:23:09.040Z,"3 km SW of Cerro Largo, Panama",earthquake,10.02,1.954,0.124,22,reviewed,us,us
+2026-10-09T18:06:30.447Z,7.5055,-80.847,10,5.1,mb,27,206,2.946,0.52,us,us6000u2us,2026-10-27T07:08:06.040Z,"8 km NNE of Quebro, Panama",earthquake,12.9,1.986,0.202,8,reviewed,us,us
+2026-10-09T18:08:20.701Z,7.3934,-80.9127,10,4.8,mb,33,258,2.962,0.54,us,us6000u2ur,2026-10-27T07:01:59.040Z,"5 km SSW of Quebro, Panama",earthquake,13.06,2.008,0.128,19,reviewed,us,us
+2026-10-09T18:09:09.942Z,7.4461,-80.7984,10,4.8,mb,32,245,3.02,0.92,us,us6000u2uk,2026-10-27T06:29:14.040Z,"9 km E of Quebro, Panama",earthquake,16.52,2.013,0.124,20,reviewed,us,us
+2026-10-09T18:09:34.505Z,7.7064,-80.9269,10,4.6,mb,32,127,1.807,0.44,us,us6000u2ul,2026-11-17T05:36:19.040Z,"5 km ESE of Tebario, Panama",earthquake,3.23,1.929,0.151,13,reviewed,us,us
+2026-10-09T18:12:44.715Z,7.3502,-80.3467,10,4.6,mb,45,145,1.874,0.72,us,us6000u2t4,2026-10-20T06:01:21.040Z,"12 km ESE of Tonosí, Panama",earthquake,7.71,1.935,0.111,24,reviewed,us,us
+2026-10-09T18:13:10.718Z,7.5197,-80.4638,10,4.7,mb,38,127,1.75,1.03,us,us6000u2t2,2026-10-20T04:58:07.040Z,"7 km WNW of Flores, Panama",earthquake,5.5,1.905,0.127,19,reviewed,us,us
+2026-10-09T18:14:43.329Z,7.7257,-80.8967,10,4.5,mb,27,133,1.774,0.56,us,us6000u2um,2026-11-17T06:53:41.040Z,"4 km SW of El Toro, Panama",earthquake,5.03,1.955,0.14,15,reviewed,us,us
+2026-10-09T18:16:47.961Z,7.6524,-80.6018,10,5.1,mb,38,126,1.684,0.75,us,us6000u2t1,2026-10-19T09:22:03.040Z,"2 km ESE of La Mesa, Panama",earthquake,9.21,1.938,0.083,48,reviewed,us,us
+2026-10-09T18:17:38.856Z,7.6166,-80.7746,10,4.8,mb,33,141,1.798,0.63,us,us6000u2uh,2026-11-17T05:34:22.040Z,"11 km SSW of Quebrada del Rosario, Panama",earthquake,6.22,1.956,0.139,16,reviewed,us,us
+2026-10-09T18:18:48.363Z,7.3862,-80.1367,10,4.9,mb,54,131,1.793,0.56,us,us6000u2t3,2026-10-20T05:35:55.040Z,"14 km S of Los Asientos, Panama",earthquake,5.87,1.679,0.089,39,reviewed,us,us
+2026-10-09T18:20:13.638Z,7.4845,-81.0791,10,4.6,mb,24,173,3.661,0.65,us,us6000u2uf,2026-10-26T09:05:00.040Z,"21 km WNW of Quebro, Panama",earthquake,8.12,1.966,0.151,13,reviewed,us,us
+2026-10-09T18:21:05.531Z,7.3775,-80.4165,10,4.6,mb,26,194,1.868,0.73,us,us6000u2ue,2026-11-17T05:27:06.040Z,"4 km SE of Tonosí, Panama",earthquake,8.79,1.972,0.165,11,reviewed,us,us
+2026-10-09T18:22:15.544Z,7.561,-80.3171,10,5.5,mb,80,112,1.664,0.75,us,us6000u18t,2026-11-03T16:37:53.930Z,"1 km E of La Miel, Panama",earthquake,7.23,1.865,0.039,226,reviewed,us,us
+2026-10-09T18:26:41.140Z,7.7204,-80.7328,10,4.6,mb,32,144,1.688,0.41,us,us6000u2t9,2026-10-20T09:23:18.040Z,"1 km NE of Quebrada del Rosario, Panama",earthquake,8.47,1.946,0.133,17,reviewed,us,us
+2026-10-09T18:30:48.124Z,7.9311,-81.2575,10,4.7,mb,50,133,1.865,0.5,us,us6000u2t8,2026-10-20T09:01:01.040Z,"6 km SW of Utirá, Panama",earthquake,6.26,1.91,0.106,27,reviewed,us,us
+2026-10-09T18:33:23.407Z,7.7221,-80.9234,10,4.5,mb,39,140,1.793,0.54,us,us6000u2ta,2026-10-20T09:31:07.040Z,"5 km E of Tebario, Panama",earthquake,7.38,1.899,0.156,12,reviewed,us,us
+2026-10-09T18:37:02.879Z,7.4077,-80.5752,10,4.5,mb,51,133,1.894,0.54,us,us6000u2t7,2026-10-20T08:52:09.040Z,"3 km SSE of La Tronosa, Panama",earthquake,6.81,1.893,0.122,20,reviewed,us,us
+2026-10-09T18:37:16.814Z,7.4857,-80.6506,10,5,mb,54,133,1.854,0.68,us,us6000u2uw,2026-10-27T07:23:43.040Z,"6 km NNW of El Cortezo, Panama",earthquake,7.2,1.892,0.085,44,reviewed,us,us
+2026-10-09T18:37:45.872Z,7.4835,-80.451,10,5.8,mb,103,107,1.779,0.89,us,us6000u18x,2026-11-03T16:41:37.644Z,"4 km W of Flores, Panama",earthquake,6.38,1.849,0.023,676,reviewed,us,us
+2026-10-09T18:41:03.540Z,7.6896,-80.6056,10,4.9,mb,13,165,1.653,1.17,us,us6000u2uy,2026-12-11T06:59:58.040Z,"3 km NNE of La Mesa, Panama",earthquake,9.82,1.967,0.187,9,reviewed,us,us
+2026-10-09T18:42:26.001Z,7.6218,-81.2534,10,5,mb,62,129,2.078,0.65,us,us6000u2td,2026-10-20T11:04:42.040Z,"13 km SE of Río Grande, Panama",earthquake,3.15,1.898,0.081,49,reviewed,us,us
+2026-10-09T18:47:04.172Z,7.5899,-81.0988,10,4.9,mb,64,130,2.003,0.71,us,us6000u195,2026-11-02T10:15:15.040Z,"18 km S of Leones Arriba, Panama",earthquake,2.98,1.772,0.074,58,reviewed,us,us
+2026-10-09T18:50:12.097Z,7.2706,-80.2811,10,4.9,mb,48,129,1.934,0.62,us,us6000u194,2026-11-17T05:05:57.040Z,"19 km S of Cañas, Panama",earthquake,6.48,1.875,0.074,58,reviewed,us,us
+2026-10-09T18:52:49.823Z,7.3631,-80.3634,10,4.2,mb,37,132,1.866,0.49,us,us6000u2tf,2026-10-20T11:18:42.040Z,"9 km ESE of Tonosí, Panama",earthquake,5.55,1.877,0.124,18,reviewed,us,us
+2026-10-09T18:58:34.930Z,7.4876,-80.108,10,4.3,mb,31,129,1.689,0.42,us,us6000u2te,2026-10-20T11:12:03.040Z,"4 km SE of Los Asientos, Panama",earthquake,8,1.911,0.143,14,reviewed,us,us
+2026-10-09T19:02:12.356Z,7.4397,-80.0834,10,4.2,mb,22,127,1.733,1.2,us,us6000u2ub,2026-10-30T18:05:38.040Z,"10 km SSE of Los Asientos, Panama",earthquake,6.01,1.949,0.373,2,reviewed,us,us
+2026-10-09T19:02:58.045Z,7.546,-80.4787,10,4.5,mb,23,136,1.731,0.51,us,us6000u2uv,2026-10-30T18:20:37.040Z,"10 km NW of Flores, Panama",earthquake,5.93,1.891,0.22,7,reviewed,us,us
+2026-10-09T19:04:49.566Z,7.6745,-81.2713,10,5,mb,77,130,2.052,0.7,us,us6000u197,2026-10-30T18:24:24.040Z,"8 km SE of Río Grande, Panama",earthquake,5.89,1.662,0.068,70,reviewed,us,us
+2026-10-09T19:09:40.061Z,7.6172,-80.6269,10,4.3,mb,14,137,1.726,1.12,us,us6000u2ua,2026-10-30T18:38:41.040Z,"4 km S of La Mesa, Panama",earthquake,4.68,1.892,0.218,6,reviewed,us,us
+2026-10-09T19:11:14.927Z,7.5596,-80.5341,10,4.6,mb,36,138,1.739,0.64,us,us6000u2ti,2026-10-30T18:50:29.040Z,"12 km SSE of Llano de Piedra, Panama",earthquake,6.83,1.884,0.122,23,reviewed,us,us
+2026-10-09T19:15:04.763Z,7.7197,-80.9397,10,4.7,mb,48,127,1.804,1.01,us,us6000u2tg,2026-11-03T22:20:27.040Z,"3 km E of Tebario, Panama",earthquake,5.78,1.887,0.102,32,reviewed,us,us
+2026-10-09T19:17:20.004Z,7.5818,-81.0782,10,4.9,mb,89,119,1.997,0.62,us,us6000u198,2026-11-03T22:27:59.040Z,"19 km SW of Tebario, Panama",earthquake,6.22,1.88,0.065,74,reviewed,us,us
+2026-10-09T19:19:20.461Z,7.4998,-80.9434,10,4.6,mb,67,133,1.985,0.77,us,us6000u2th,2026-11-03T22:43:09.040Z,"9 km NW of Quebro, Panama",earthquake,2.27,1.888,0.075,52,reviewed,us,us
+2026-10-09T19:22:27.368Z,7.6897,-81.4229,10,4.6,mb,54,131,2.148,1.17,us,us6000u2tj,2026-11-03T22:51:17.040Z,"10 km WSW of Río Grande, Panama",earthquake,5.58,1.892,0.089,40,reviewed,us,us
+2026-10-09T19:24:39.008Z,7.8175,-81.1744,10,4.5,mb,83,134,1.883,0.59,us,us6000u2tk,2026-11-04T15:01:40.040Z,"9 km ENE of Guarumal, Panama",earthquake,5.74,1.889,0.069,61,reviewed,us,us
+2026-10-09T19:28:07.797Z,7.6063,-80.5743,10,4.6,mb,72,132,1.713,0.83,us,us6000u2tl,2026-11-04T16:11:03.040Z,"6 km S of Llano de Piedra, Panama",earthquake,6.04,1.885,0.084,48,reviewed,us,us
+2026-10-09T19:32:19.415Z,7.5758,-80.5428,10,4.7,mb,32,129,1.728,0.57,us,us6000u19c,2026-11-04T16:36:03.894Z,"10 km SSE of Llano de Piedra, Panama",earthquake,6.84,1.946,0.159,12,reviewed,us,us
+2026-10-09T19:33:05.483Z,7.5739,-80.7892,10,4.8,mb,47,134,1.841,0.73,us,us6000u2uq,2026-11-04T17:14:17.040Z,"15 km WSW of Pitaloza Arriba, Panama",earthquake,5.25,1.903,0.103,36,reviewed,us,us
+2026-10-09T19:36:20.520Z,7.7896,-81.3409,10,4.5,mb,47,120,2.021,0.94,us,us6000u2tm,2026-11-04T17:39:58.040Z,"7 km N of Río Grande, Panama",earthquake,5.46,1.906,0.101,33,reviewed,us,us
+2026-10-09T19:41:23.579Z,7.7437,-81.0177,10,4.4,mb,42,133,1.833,0.93,us,us6000u2tn,2026-11-04T18:09:08.040Z,"5 km WNW of Tebario, Panama",earthquake,6.27,1.924,0.098,32,reviewed,us,us
+2026-10-09T19:42:49.704Z,7.5353,-80.2296,10,4.5,mb,27,87,1.667,1.23,us,us6000u19e,2026-11-04T18:20:12.040Z,"4 km NW of Oria Arriba, Panama",earthquake,7.05,1.902,0.15,13,reviewed,us,us
+2026-10-09T19:45:57.831Z,7.4964,-80.1534,10,4.8,mb,82,125,1.689,0.62,us,us6000u19i,2026-11-04T18:23:00.040Z,"3 km SW of Los Asientos, Panama",earthquake,7.21,1.902,0.055,101,reviewed,us,us
+2026-10-09T19:48:55.192Z,7.6379,-81.2635,10,5.2,mb,238,42,2.073,0.75,us,us6000u19h,2026-11-04T18:32:08.821Z,"11 km SE of Río Grande, Panama",earthquake,5.86,1.747,0.026,488,reviewed,us,us
+2026-10-09T20:02:01.470Z,7.7382,-81.0253,10,4.6,mb,31,75,1.842,0.99,us,us6000u2ts,2026-11-04T18:56:04.040Z,"5 km WNW of Tebario, Panama",earthquake,1.87,1.938,0.193,8,reviewed,us,us
+2026-10-09T20:03:22.582Z,7.5935,-80.6345,10,4.5,mb,41,130,1.751,0.62,us,us6000u2tr,2026-11-04T19:12:53.040Z,"6 km SE of Pitaloza Arriba, Panama",earthquake,6.63,1.919,0.135,16,reviewed,us,us
+2026-10-09T20:20:22.698Z,7.5838,-81.0113,10,5,mb,75,60,1.955,0.68,us,us6000u19s,2026-11-04T19:29:29.040Z,"15 km SSW of Tebario, Panama",earthquake,4.46,1.748,0.081,48,reviewed,us,us
+2026-10-09T20:21:38.000Z,7.4853,-80.5014,10,5,mb,156,67,1.795,0.93,us,us6000u19t,2026-11-04T19:34:22.040Z,"10 km W of Flores, Panama",earthquake,7.1,1.802,0.035,262,reviewed,us,us
+2026-10-09T20:25:38.424Z,7.676,-81.4515,10,6.6,mww,280,26,2.178,0.78,us,us6000u19w,2026-11-04T19:58:26.053Z,"13 km WSW of Río Grande, Panama",earthquake,5.74,1.726,0.062,25,reviewed,us,us
+2026-10-09T20:28:01.944Z,7.7846,-81.4214,10,5.6,mb,102,132,2.083,0.8,us,us6000u2un,2026-11-18T15:57:26.971Z,"12 km NW of Río Grande, Panama",earthquake,7.19,1.881,0.063,88,reviewed,us,us
+2026-10-09T20:35:57.950Z,7.752,-81.4808,10,5.1,mb,88,131,2.149,0.53,us,us6000u2tu,2026-11-04T21:51:03.040Z,"16 km WNW of Río Grande, Panama",earthquake,5.81,1.9,0.073,62,reviewed,us,us
+2026-10-09T20:41:04.159Z,7.7456,-81.0847,10,4.9,mb,58,126,1.875,0.5,us,us6000u1a5,2026-11-04T21:55:04.040Z,"3 km ESE of Leones Arriba, Panama",earthquake,6.41,1.882,0.074,59,reviewed,us,us
+2026-10-09T20:42:08.433Z,7.6999,-81.4835,10,5,mb,67,120,2.185,0.67,us,us6000u1aa,2026-11-04T21:57:18.040Z,"16 km W of Río Grande, Panama",earthquake,6.38,1.9,0.079,52,reviewed,us,us
+2026-10-09T20:54:56.076Z,7.7266,-81.4954,10,4.9,mb,55,131,2.177,0.69,us,us6000u1a6,2026-11-04T22:18:10.040Z,"17 km W of Río Grande, Panama",earthquake,7.06,1.91,0.08,49,reviewed,us,us
+2026-10-09T21:05:25.470Z,7.6851,-81.4864,10,4.9,mb,46,130,2.197,1.07,us,us6000u1a9,2026-10-27T05:14:28.040Z,"17 km WSW of Río Grande, Panama",earthquake,7.78,1.9,0.059,92,reviewed,us,us
+2026-10-09T21:08:21.966Z,7.545,-80.5805,10,4.4,mb,16,197,1.771,0.7,us,us6000u2ui,2026-12-11T03:36:15.040Z,"12 km N of La Tronosa, Panama",earthquake,4.74,1.978,0.309,3,reviewed,us,us
+2026-10-09T21:41:52.214Z,7.4259,-80.5982,10,4.5,mb,16,186,1.886,1.18,us,us6000u2u0,2026-10-30T03:21:35.040Z,"1 km SW of La Tronosa, Panama",earthquake,7.06,1.959,0.311,3,reviewed,us,us
+2026-10-09T21:47:49.806Z,7.7641,-81.3337,10,4.6,mb,33,130,2.033,0.9,us,us6000u1ai,2026-10-30T03:34:06.409Z,"4 km N of Río Grande, Panama",earthquake,5.89,1.767,0.146,14,reviewed,us,us
+2026-10-09T21:52:21.475Z,7.7447,-81.1937,10,4.5,mb,26,158,1.948,0.93,us,us6000u2ty,2026-10-30T04:48:20.040Z,"8 km W of Leones Arriba, Panama",earthquake,6.71,1.942,0.118,21,reviewed,us,us
+2026-10-09T22:27:13.816Z,7.7349,-80.9147,10,4.3,mb,19,145,1.777,1.27,us,us6000u2u3,2026-10-30T22:08:53.040Z,"5 km WSW of El Toro, Panama",earthquake,6.44,1.951,0.202,7,reviewed,us,us
+2026-10-09T22:36:31.319Z,7.8491,-81.3006,10,4.6,mb,25,142,1.951,0.75,us,us6000u2u4,2026-10-31T00:35:46.040Z,"7 km NW of Guarumal, Panama",earthquake,5.86,1.943,0.172,10,reviewed,us,us
+2026-10-09T22:38:28.530Z,7.4107,-80.3756,10,4.4,mb,21,129,1.824,0.89,us,us6000u2u5,2026-10-31T03:03:50.040Z,"5 km SE of El Cacao, Panama",earthquake,6.57,1.949,0.309,3,reviewed,us,us
+2026-10-09T23:10:02.977Z,7.4188,-80.5486,10,5,mb,57,68,1.874,1.11,us,us6000u1ax,2026-11-16T23:47:20.040Z,"4 km ESE of La Tronosa, Panama",earthquake,6.42,1.874,0.038,221,reviewed,us,us
+2026-10-09T23:12:38.232Z,7.4647,-80.1705,10,5.4,mb,104,107,1.723,1.01,us,us6000u1ay,2026-10-31T04:04:16.101Z,"6 km SE of Oria Arriba, Panama",earthquake,6.3,1.802,0.022,703,reviewed,us,us
+2026-10-09T23:23:13.388Z,7.7507,-81.307,10,5,mb,58,131,2.023,0.84,us,us6000u1az,2026-10-31T04:13:37.618Z,"4 km NE of Río Grande, Panama",earthquake,7.77,1.91,0.035,260,reviewed,us,us
+2026-10-09T23:34:23.008Z,7.8072,-81.3133,10,4.3,mb,35,137,1.989,0.84,us,us6000u2u6,2026-10-31T04:46:14.040Z,"6 km W of Guarumal, Panama",earthquake,6.19,1.945,0.148,13,reviewed,us,us
+2026-10-09T23:54:24.845Z,7.2896,-79.8753,10,4.5,mb,26,130,1.865,1.04,us,us6000u1b3,2026-12-11T03:31:41.040Z,"31 km SSE of Pedasí, Panama",earthquake,7.49,1.917,0.074,53,reviewed,us,us
+2026-10-09T23:57:38.208Z,7.7195,-81.4873,10,4.7,mb,32,129,2.175,1.1,us,us6000u1b4,2026-10-31T21:43:49.040Z,"16 km W of Río Grande, Panama",earthquake,6.68,1.854,0.073,56,reviewed,us,us
+2026-10-10T00:03:04.785Z,7.4039,-80.2975,10,4.8,mb,59,132,1.809,1.19,us,us6000u1b5,2026-10-31T21:45:58.040Z,"6 km SW of Cañas, Panama",earthquake,6.39,1.786,0.083,45,reviewed,us,us
+2026-10-10T00:34:48.989Z,7.3956,-80.1824,10,4.2,mb,23,79,1.792,0.87,us,us6000u3e0,2026-10-31T22:09:02.040Z,"10 km ESE of Cañas, Panama",earthquake,7.16,1.938,0.263,4,reviewed,us,us
+2026-10-10T00:45:20.433Z,7.5028,-80.029,10,4.1,mb,31,129,1.664,0.83,us,us6000u1bg,2026-10-31T23:39:39.040Z,"3 km S of Pedasí, Panama",earthquake,4.41,1.948,0.214,6,reviewed,us,us
+2026-10-10T00:51:49.033Z,7.5338,-80.5456,10,4.6,mb,60,124,1.767,0.88,us,us6000u1bj,2026-11-01T02:40:27.122Z,"11 km NNE of La Tronosa, Panama",earthquake,4.63,1.906,0.079,48,reviewed,us,us
+2026-10-10T01:11:46.930Z,7.5459,-80.4256,10,4.5,mwr,30,121,1.712,1.34,us,us6000u1bl,2026-12-11T04:47:12.040Z,"6 km NNW of Flores, Panama",earthquake,7.4,1.801,0.065,23,reviewed,us,us
+2026-10-10T01:35:48.149Z,7.7134,-81.3519,10,4.2,mwr,38,119,2.081,0.87,us,us6000u1bp,2026-12-11T04:48:31.040Z,"2 km WSW of Río Grande, Panama",earthquake,6.54,1.911,0.086,13,reviewed,us,us
+2026-10-10T01:43:28.648Z,7.5682,-80.3727,10,4.3,mb,16,131,1.674,1.1,us,us6000u1br,2026-10-29T01:04:13.040Z,"5 km W of La Miel, Panama",earthquake,3.91,1.956,0.237,5,reviewed,us,us
+2026-10-10T02:20:15.307Z,7.6668,-81.3614,10,4.4,mb,16,255,2.12,0.65,us,us6000u3e8,2026-10-29T03:52:36.040Z,"6 km SSW of Río Grande, Panama",earthquake,9.41,2.008,0.24,5,reviewed,us,us
+2026-10-10T02:26:32.941Z,7.4449,-80.4611,10,4.9,mb,61,117,1.819,0.9,us,us6000u1bu,2026-12-11T04:50:12.040Z,"4 km NNW of Tonosí, Panama",earthquake,7.03,1.894,0.085,44,reviewed,us,us
+2026-10-10T02:43:38.690Z,7.6758,-81.0845,10,4.5,mb,33,118,1.928,0.83,us,us6000u1bw,2026-10-29T04:08:25.554Z,"9 km SSE of Leones Arriba, Panama",earthquake,5.98,1.913,0.125,19,reviewed,us,us
+2026-10-10T03:14:39.594Z,7.651,-80.1842,10,4.1,mb,25,127,1.544,1.32,us,us6000u1c2,2026-11-22T03:32:43.040Z,"2 km NNW of Paritilla, Panama",earthquake,6.19,1.934,0.174,9,reviewed,us,us
+2026-10-10T03:27:02.159Z,7.6495,-80.4619,10,4.4,mb,19,125,1.629,1.33,us,us6000u1c6,2026-10-30T04:16:55.265Z,"0 km W of Mogollón, Panama",earthquake,6.89,1.934,0.203,7,reviewed,us,us
+2026-10-10T03:32:54.486Z,7.5088,-81.1214,10,4.4,mb,11,142,2.08,0.48,us,us6000u3fd,2026-10-30T01:34:06.040Z,"27 km WNW of Quebro, Panama",earthquake,5.38,1.982,0.24,5,reviewed,us,us
+2026-10-10T03:56:16.798Z,7.4964,-80.6181,10,4.5,mb,27,128,1.83,0.96,us,us6000u1cb,2026-10-30T03:05:41.984Z,"7 km NNW of La Tronosa, Panama",earthquake,6.94,1.923,0.181,9,reviewed,us,us
+2026-10-10T04:12:39.766Z,7.5522,-80.5764,10,4.5,mb,18,133,1.763,1.36,us,us6000u3ec,2026-10-30T04:47:20.990Z,"12 km S of Llano de Piedra, Panama",earthquake,6.95,1.958,0.271,4,reviewed,us,us
+2026-10-10T04:14:01.655Z,7.4977,-80.5552,10,6,mww,99,45,1.804,1.31,us,us6000u1cf,2026-12-11T04:56:49.461Z,"7 km NNE of La Tronosa, Panama",earthquake,5.65,1.829,0.044,50,reviewed,us,us
+2026-10-10T04:33:02.901Z,7.5644,-80.4954,10,4.5,mb,27,126,1.72,0.64,us,us6000u1ck,2026-10-30T05:24:29.836Z,"10 km SSW of Mogollón, Panama",earthquake,5.85,1.922,0.156,12,reviewed,us,us
+2026-10-10T05:21:08.128Z,7.5448,-81.369,10,4.4,mb,55,132,2.212,0.61,us,us6000u1cs,2026-11-01T22:20:04.040Z,"19 km SSW of Río Grande, Panama",earthquake,4.13,1.912,0.079,46,reviewed,us,us
+2026-10-10T06:04:20.444Z,7.7507,-80.9814,10,4.3,mb,23,129,1.805,0.73,us,us6000u1cz,2026-11-01T22:12:30.040Z,"3 km NNW of Tebario, Panama",earthquake,5.95,1.851,0.129,17,reviewed,us,us
+2026-10-10T06:16:32.466Z,7.3372,-79.9147,10,4.5,mb,53,129,1.819,0.84,us,us6000u1d1,2026-11-01T22:11:26.040Z,"24 km SSE of Pedasí, Panama",earthquake,7.64,1.911,0.062,77,reviewed,us,us
+2026-10-10T06:18:55.615Z,7.5374,-80.0513,10,4.9,mb,81,127,1.632,1.12,us,us6000u1d2,2026-11-01T22:11:01.848Z,"2 km WNW of Pedasí, Panama",earthquake,8.41,1.902,0.035,260,reviewed,us,us
+2026-10-10T06:27:09.683Z,7.2885,-80.0295,10,4.7,mb,61,126,1.876,0.61,us,us6000u1d5,2026-11-01T22:04:20.040Z,"26 km S of Pedasí, Panama",earthquake,5.96,1.726,0.049,128,reviewed,us,us
+2026-10-10T06:30:03.355Z,7.292,-79.9464,10,4.9,mb,61,128,1.865,0.73,us,us6000u1d7,2026-11-01T22:00:37.040Z,"27 km SSE of Pedasí, Panama",earthquake,7.36,1.889,0.032,299,reviewed,us,us
+2026-10-10T06:47:49.420Z,7.4621,-79.9742,10,4.5,mb,58,132,1.699,0.66,us,us6000u1db,2026-11-01T21:57:43.040Z,"9 km SE of Pedasí, Panama",earthquake,7.67,1.928,0.073,55,reviewed,us,us
+2026-10-10T07:13:31.165Z,7.6051,-80.5719,10,4.6,mb,27,133,1.713,1.46,us,us6000u1dc,2026-11-22T16:20:38.040Z,"6 km S of Llano de Piedra, Panama",earthquake,7.09,1.941,0.146,14,reviewed,us,us
+2026-10-10T07:24:34.778Z,7.6272,-80.6053,10,4.4,mb,40,128,1.708,1.07,us,us6000u1df,2026-11-01T21:36:45.040Z,"4 km SSE of La Mesa, Panama",earthquake,6.5,1.91,0.1,29,reviewed,us,us
+2026-10-10T09:48:18.931Z,7.3744,-80.0944,10,4.3,mb,40,132,1.799,0.81,us,us6000u1dx,2026-10-21T07:25:10.040Z,"16 km SSE of Los Asientos, Panama",earthquake,7.47,1.919,0.113,22,reviewed,us,us
+2026-10-10T10:35:11.831Z,7.7062,-81.3927,10,4.8,mb,66,133,2.115,0.88,us,us6000u1e5,2026-11-03T00:29:22.040Z,"6 km WSW of Río Grande, Panama",earthquake,6.44,1.887,0.037,224,reviewed,us,us
+2026-10-10T10:38:40.538Z,7.3481,-80.517,10,4.5,mb,28,201,1.928,1.08,us,us6000u3eq,2026-11-20T13:58:00.040Z,"7 km WNW of Ave María, Panama",earthquake,8.91,1.973,0.124,19,reviewed,us,us
+2026-10-10T11:28:55.465Z,7.8491,-83.0729,10,4.5,mb,24,145,1.414,1.24,us,us6000u1eb,2026-11-20T13:42:20.040Z,"30 km SW of Burica, Panama",earthquake,6.25,1.922,0.144,14,reviewed,us,us
+2026-10-10T12:34:08.977Z,7.7119,-80.9637,10,4.4,mwr,49,128,1.825,0.76,us,us6000u1em,2026-12-13T06:25:16.040Z,"1 km SE of Tebario, Panama",earthquake,7.1,1.919,0.08,15,reviewed,us,us
+2026-10-10T13:22:12.480Z,7.5646,-80.2834,10,4.5,mb,24,130,1.652,0.83,us,us6000u1ev,2026-11-05T16:55:17.040Z,"4 km E of La Miel, Panama",earthquake,5.92,1.939,0.164,11,reviewed,us,us
+2026-10-10T13:46:56.597Z,7.4682,-80.5545,10,4.8,mww,145,65,1.831,0.66,us,us6000u1ex,2026-11-05T17:07:44.040Z,"5 km NE of La Tronosa, Panama",earthquake,6.59,1.839,0.103,9,reviewed,us,us
+2026-10-10T14:51:45.054Z,7.4367,-80.6671,10,4.4,mb,28,129,1.905,0.85,us,us6000u1f3,2026-11-05T17:41:23.040Z,"3 km WNW of El Cortezo, Panama",earthquake,7.14,1.931,0.144,14,reviewed,us,us
+2026-10-10T14:59:23.797Z,7.8361,-81.3201,10,4.5,mb,87,129,1.974,0.51,us,us6000u1f6,2026-11-05T17:43:38.040Z,"7 km WNW of Guarumal, Panama",earthquake,6.86,1.901,0.062,83,reviewed,us,us
+2026-10-10T15:56:57.457Z,7.3253,-80.9358,10,4.3,mb,33,149,2.128,0.82,us,us6000u3f0,2026-11-05T20:30:36.040Z,"9 km WSW of Arenas, Panama",earthquake,3.77,1.982,0.116,23,reviewed,us,us
+2026-10-10T15:58:19.722Z,7.5758,-81.0234,10,4.8,mww,91,130,1.969,0.79,us,us6000u1fj,2026-11-18T15:50:50.040Z,"16 km SSW of Tebario, Panama",earthquake,6.68,1.88,0.103,9,reviewed,us,us
+2026-10-10T16:05:43.201Z,7.4488,-80.4389,17.568,4.7,mww,81,125,1.808,0.87,us,us6000u1fk,2026-12-04T22:56:38.040Z,"3 km W of El Cacao, Panama",earthquake,2.85,4.535,0.11,8,reviewed,us,us
+2026-10-10T21:51:48.650Z,7.3565,-80.1441,10,4.3,mb,18,188,1.824,0.85,us,us6000u3fg,2026-11-01T04:05:27.040Z,"16 km SE of Cañas, Panama",earthquake,7.84,1.978,0.309,3,reviewed,us,us
+2026-10-11T00:06:09.228Z,7.8188,-81.4733,10,4.6,mb,42,128,2.1,1.19,us,us6000u1hj,2026-11-01T23:06:42.621Z,"18 km SSW of Calidonia, Panama",earthquake,5.98,1.912,0.098,32,reviewed,us,us
+2026-10-11T01:50:52.037Z,7.464,-80.5025,10,4.9,mb,64,127,1.815,0.85,us,us6000u1hw,2026-11-22T03:37:30.040Z,"9 km NW of Tonosí, Panama",earthquake,7.02,1.895,0.082,47,reviewed,us,us
+2026-10-11T02:11:34.165Z,7.5549,-80.7669,10,4.4,mb,17,136,1.847,1.31,us,us6000u3n2,2026-10-30T23:53:35.040Z,"14 km SW of Pitaloza Arriba, Panama",earthquake,5.11,1.945,0.24,5,reviewed,us,us
+2026-10-11T02:21:07.751Z,7.9066,-81.5026,10,4.3,mb,12,246,2.069,0.65,us,us6000u3n7,2026-10-31T03:24:58.040Z,"11 km S of Zapotillo, Panama",earthquake,5.86,2.017,0.266,4,reviewed,us,us
+2026-10-11T03:18:14.582Z,7.6463,-80.7178,10,4.4,mb,21,137,1.744,1.11,us,us6000u1i9,2026-10-31T04:26:34.138Z,"5 km W of Pitaloza Arriba, Panama",earthquake,7.7,1.946,0.204,7,reviewed,us,us
+2026-10-11T03:31:18.906Z,7.4236,-80.7486,10,4.3,mb,11,139,1.952,0.67,us,us6000u1i5,2026-10-31T04:47:52.040Z,"12 km W of El Cortezo, Panama",earthquake,5.65,1.939,0.308,3,reviewed,us,us
+2026-10-11T08:13:57.841Z,7.5272,-80.2788,10,4.5,mb,35,143,1.686,0.81,us,us6000u1jc,2026-10-22T06:51:51.040Z,"4 km E of Nuario, Panama",earthquake,5.22,1.931,0.127,18,reviewed,us,us
+2026-10-11T17:11:29.751Z,7.7613,-81.607,10,4.8,mb,61,128,2.202,0.77,us,us6000u1lf,2026-11-02T10:26:46.040Z,"29 km SSW of Zapotillo, Panama",earthquake,6.64,1.881,0.066,70,reviewed,us,us
+2026-10-11T18:29:45.718Z,7.6706,-81.0165,10,4.4,mb,43,143,1.889,0.77,us,us6000u1lp,2026-11-02T10:54:28.040Z,"7 km SW of Tebario, Panama",earthquake,6.2,1.898,0.112,23,reviewed,us,us
+2026-10-11T21:19:20.507Z,7.7125,-81.5273,10,4.7,mww,35,132,2.21,0.73,us,us6000u1me,2026-11-04T22:37:06.040Z,"21 km W of Río Grande, Panama",earthquake,8.05,1.911,0.098,10,reviewed,us,us
+2026-10-11T22:25:36.567Z,7.6802,-81.4597,10,4.4,mb,23,134,2.181,0.97,us,us6000u1my,2026-11-04T22:53:05.040Z,"14 km WSW of Río Grande, Panama",earthquake,6.5,1.957,0.178,9,reviewed,us,us
+2026-10-11T22:40:24.510Z,7.7981,-81.1144,10,4.6,mb,21,145,1.856,0.57,us,us6000u1mz,2026-10-20T22:28:34.040Z,"4 km N of Leones Arriba, Panama",earthquake,6.59,0.983,0.182,9,reviewed,us,us
+2026-10-12T02:22:30.057Z,7.6283,-80.0818,10,4.5,mb,29,128,1.547,1.36,us,us6000u1ny,2026-11-02T04:36:59.342Z,"5 km SE of Pocrí, Panama",earthquake,5.35,1.944,0.18,9,reviewed,us,us
+2026-10-12T04:15:03.156Z,7.6383,-80.5159,10,4.2,mb,16,131,1.66,0.71,us,us6000u1pf,2026-10-29T22:16:29.164Z,"5 km SSW of Las Palmas, Panama",earthquake,5.66,1.948,0.236,5,reviewed,us,us
+2026-10-12T07:16:06.248Z,7.7317,-80.9287,10,4.5,mb,84,125,1.788,0.32,us,us6000u1qd,2026-11-05T17:00:35.040Z,"5 km ENE of Tebario, Panama",earthquake,5.78,1.871,0.079,47,reviewed,us,us
+2026-10-12T11:07:27.389Z,7.4836,-80.6339,10,4.3,mb,30,135,1.849,1.21,us,us6000u1re,2026-11-01T20:52:01.040Z,"6 km N of El Cortezo, Panama",earthquake,6.56,1.956,0.154,12,reviewed,us,us
+2026-10-12T13:17:18.936Z,7.4228,-80.5089,10,4.5,mb,42,76,1.856,0.4,us,us6000u1rx,2026-10-26T16:56:53.040Z,"7 km WNW of Tonosí, Panama",earthquake,8.55,1.927,0.1,29,reviewed,us,us
+2026-10-12T20:05:25.317Z,7.7327,-81.5284,10,4.8,mww,47,138,2.197,0.81,us,us6000u1vf,2026-12-11T06:57:28.040Z,"21 km W of Río Grande, Panama",earthquake,6.44,1.879,0.059,28,reviewed,us,us
+2026-10-12T21:43:30.584Z,7.8453,-81.5198,10,4.5,mb,51,139,2.12,0.75,us,us6000u1w6,2026-11-04T23:12:42.040Z,"17 km S of Zapotillo, Panama",earthquake,6.1,1.926,0.11,24,reviewed,us,us
+2026-10-12T21:48:54.500Z,7.9385,-81.4925,10,4.5,mb,37,143,2.042,0.81,us,us6000u1w7,2026-11-04T23:23:57.767Z,"7 km SSE of Zapotillo, Panama",earthquake,7.65,1.902,0.11,24,reviewed,us,us
+2026-10-12T23:20:36.005Z,7.7098,-81.4715,11,6.1,mww,120,50,2.17,0.78,us,us6000u1wn,2026-10-22T18:53:12.047Z,"15 km W of Río Grande, Panama",earthquake,2.87,1.739,0.035,77,reviewed,us,us
+2026-10-12T23:27:50.675Z,7.7509,-81.4336,10,5,mb,36,130,2.115,0.71,us,us6000u3vr,2026-11-17T21:51:41.040Z,"11 km WNW of Río Grande, Panama",earthquake,8.47,1.866,0.106,28,reviewed,us,us
+2026-10-12T23:36:46.090Z,7.7261,-81.5153,10,4.9,mb,52,60,2.192,0.63,us,us6000u1ww,2026-10-22T01:06:27.971Z,"19 km W of Río Grande, Panama",earthquake,6.6,1.858,0.063,78,reviewed,us,us
+2026-10-12T23:45:13.378Z,7.7733,-81.6177,10,4.5,mb,35,145,2.24,0.71,us,us6000u1wz,2026-11-04T23:25:33.040Z,"28 km SSW of Zapotillo, Panama",earthquake,9,1.95,0.111,24,reviewed,us,us
+2026-10-13T00:02:01.415Z,7.7686,-81.4951,10,4.6,mb,49,147,2.149,0.84,us,us6000u1x2,2026-11-04T23:33:55.040Z,"18 km WNW of Río Grande, Panama",earthquake,5.75,1.475,0.091,36,reviewed,us,us
+2026-10-13T01:03:25.635Z,8.9805,-82.1685,10,4.4,mb,20,190,1.1,0.48,us,us6000u43p,2026-10-29T23:28:52.040Z,"6 km WNW of Chiriquí Grande, Panama",earthquake,7.8,1.985,0.219,6,reviewed,us,us
+2026-10-13T02:48:01.316Z,7.6052,-80.5527,10,4.7,mb,66,126,1.705,0.69,us,us6000u1y4,2026-11-02T05:25:04.040Z,"6 km S of Llano de Piedra, Panama",earthquake,6.82,1.885,0.073,57,reviewed,us,us
+2026-10-13T04:15:19.615Z,7.6486,-80.9811,10,4.3,mb,13,132,1.885,1.06,us,us6000u1yg,2026-11-03T23:38:45.040Z,"7 km S of Tebario, Panama",earthquake,7.18,1.961,0.237,5,reviewed,us,us
+2026-10-13T05:14:14.326Z,7.9179,-81.6015,10,4.6,mb,34,139,2.104,0.79,us,us6000u1yr,2026-11-02T23:18:58.040Z,"14 km SW of Zapotillo, Panama",earthquake,7.23,1.935,0.114,23,reviewed,us,us
+2026-10-13T05:28:18.425Z,7.4193,-79.972,10,4.4,mb,27,137,1.741,1.16,us,us6000u1yx,2026-11-01T20:24:58.503Z,"13 km SSE of Pedasí, Panama",earthquake,7.76,1.925,0.127,18,reviewed,us,us
+2026-10-13T06:39:05.284Z,7.8109,-81.3973,10,4.6,mb,93,130,2.048,0.7,us,us6000u1zh,2026-11-01T17:04:09.040Z,"12 km NW of Río Grande, Panama",earthquake,6.9,1.492,0.048,131,reviewed,us,us
+2026-10-13T12:51:32.225Z,7.7598,-81.4992,10,4.5,mb,56,131,2.158,0.56,us,us6000u21d,2026-11-05T16:51:22.040Z,"18 km WNW of Río Grande, Panama",earthquake,6.49,1.902,0.094,33,reviewed,us,us
+2026-10-14T03:00:52.949Z,7.7554,-80.5313,10,4.4,mb,32,115,1.561,1.2,us,us6000u270,2026-11-04T04:38:20.415Z,"2 km S of Cedro Arriba, Panama",earthquake,5.69,1.71,0.123,19,reviewed,us,us
+2026-10-14T04:59:51.684Z,7.5174,-80.2004,10,4.2,mb,20,129,1.677,0.92,us,us6000u45t,2026-11-04T02:59:28.040Z,"1 km NNE of Oria Arriba, Panama",earthquake,7.14,1.946,0.236,5,reviewed,us,us
+2026-10-14T05:09:35.445Z,7.582,-80.6178,10,4.7,mb,47,127,1.753,0.83,us,us6000u27j,2026-11-04T07:48:00.379Z,"8 km SE of Pitaloza Arriba, Panama",earthquake,8.12,1.895,0.065,72,reviewed,us,us
+2026-10-15T13:31:36.928Z,7.3975,-80.0983,10,4.5,mb,18,133,1.776,0.94,us,us6000u2ht,2026-10-24T14:33:26.989Z,"13 km SSE of Los Asientos, Panama",earthquake,6.78,1.62,0.171,10,reviewed,us,us
+2026-10-16T01:50:43.946Z,7.6067,-80.9683,10,4.4,mb,28,129,1.911,0.55,us,us6000u2me,2026-11-04T23:52:31.040Z,"12 km S of Tebario, Panama",earthquake,5.78,1.821,0.134,16,reviewed,us,us
+2026-10-16T05:22:28.020Z,7.7246,-81.1907,10,4.4,mb,39,129,1.961,0.64,us,us6000u2n7,2026-11-11T13:28:02.040Z,"8 km WSW of Leones Arriba, Panama",earthquake,7.24,1.89,0.073,54,reviewed,us,us
+2026-10-16T13:02:37.670Z,7.0745,-77.3356,10,4.5,mwr,14,91,1.998,0.7,us,us6000u2pw,2026-11-23T21:21:24.040Z,"47 km E of Juradó, Colombia",earthquake,10.06,1.907,0.071,19,reviewed,us,us
+2026-10-16T14:14:03.991Z,7.0583,-77.3361,10,4.1,mwr,12,194,1.991,0.84,us,us6000u4ei,2026-11-23T21:31:20.040Z,"47 km E of Juradó, Colombia",earthquake,10.19,1.966,0.083,14,reviewed,us,us
+2026-10-16T22:41:03.663Z,7.65,-80.9667,10,4.6,mww,55,126,1.876,0.81,us,us6000u2wn,2026-11-03T05:39:55.674Z,"7 km S of Tebario, Panama",earthquake,5.89,1.884,0.078,16,reviewed,us,us
+2026-10-17T16:24:16.588Z,7.5191,-80.3563,10,4.2,mb,22,123,1.715,0.65,us,us6000u30p,2026-11-11T19:46:03.981Z,"4 km WSW of Nuario, Panama",earthquake,6.24,1.951,0.187,8,reviewed,us,us
+2026-10-18T05:00:12.865Z,7.3758,-80.1527,10,4.4,mb,32,122,1.806,1.23,us,us6000u33d,2026-10-29T06:39:19.277Z,"14 km ESE of Cañas, Panama",earthquake,6.11,1.747,0.143,14,reviewed,us,us
+2026-10-18T06:15:47.215Z,7.746,-81.1182,10,4.1,mb,33,135,1.897,0.75,us,us6000u33l,2026-10-29T06:43:26.040Z,"0 km SSW of Leones Arriba, Panama",earthquake,7.42,1.955,0.135,15,reviewed,us,us
+2026-10-18T07:16:10.156Z,5.6591,-77.5453,20.142,4,mb,17,163,2.074,1.01,us,us7000ttpv,2026-11-12T06:53:26.040Z,"30 km W of Nuquí, Colombia",earthquake,9.19,7.715,0.144,13,reviewed,us,us
+2026-10-18T16:12:54.857Z,7.6979,-81.3308,10,4.5,mb,31,141,2.076,0.74,us,us6000u36m,2026-10-30T20:07:00.040Z,"2 km S of Río Grande, Panama",earthquake,7.11,1.922,0.145,14,reviewed,us,us
+2026-10-20T17:05:47.182Z,6.1629,-82.522,10,5.4,mww,105,67,3.162,0.6,us,us6000u3nl,2026-11-13T20:44:42.528Z,"210 km S of Burica, Panama",earthquake,10.09,1.068,0.066,22,reviewed,us,us
+2026-10-20T17:18:36.745Z,6.0964,-82.6544,10,4.5,mb,66,92,3.199,0.67,us,us6000u3nn,2026-11-02T18:26:37.040Z,"215 km S of Burica, Panama",earthquake,12.82,1.947,0.071,58,reviewed,us,us
+2026-10-20T22:51:44.087Z,7.5558,-80.6667,10,4.5,mb,26,146,1.799,0.5,us,us6000u3qu,2026-11-23T22:11:55.040Z,"9 km S of Pitaloza Arriba, Panama",earthquake,6.01,1.854,0.106,26,reviewed,us,us
+2026-10-21T01:20:02.044Z,4.7032,-82.7987,10,5,mww,41,141,4.551,1.26,us,us6000u3rr,2026-11-06T00:46:33.040Z,"south of Panama",earthquake,9,1.92,0.063,24,reviewed,us,us
+2026-10-21T10:54:34.083Z,7.8248,-81.5307,10,4.5,mb,27,139,2.141,0.73,us,us7000tu1s,2026-11-12T12:32:46.040Z,"20 km S of Zapotillo, Panama",earthquake,7.76,1.956,0.128,18,reviewed,us,us
+2026-10-22T03:24:07.719Z,7.564,-80.5596,10,4,mb,12,131,1.745,0.55,us,us6000u40p,2026-11-16T00:06:44.104Z,"11 km S of Llano de Piedra, Panama",earthquake,5.18,1.982,0.365,2,reviewed,us,us
+2026-10-22T09:16:47.169Z,9.1506,-82.1874,10,4.4,mb,36,162,1.05,0.49,us,us6000u426,2026-12-03T14:59:05.040Z,"6 km W of Punta Laurel, Panama",earthquake,6.01,1.951,0.123,19,reviewed,us,us
+2026-10-22T11:38:52.031Z,9.0769,-82.2267,10,4.4,mb,33,192,1.023,0.39,us,us6000u42v,2026-11-18T10:04:39.040Z,"4 km NNE of Punta Róbalo, Panama",earthquake,8.62,1.99,0.117,21,reviewed,us,us
+2026-10-23T01:19:47.189Z,7.6049,-80.3612,10,4.2,mb,19,134,1.636,1.07,us,us6000u491,2026-11-16T03:47:23.040Z,"2 km SW of Valle Rico, Panama",earthquake,6.97,1.946,0.2,7,reviewed,us,us
+2026-10-23T04:29:28.531Z,7.236,-75.9067,57.517,4.2,mb,16,86,1.104,0.41,us,us6000u49w,2026-11-16T22:59:28.040Z,"17 km WNW of Ituango, Colombia",earthquake,6.5,16.619,0.263,4,reviewed,us,us
+2026-10-26T04:25:32.352Z,4.3347,-76.842,81.57,4.4,mb,31,116,2.26,1.09,us,us6000u4xx,2026-11-17T03:15:01.530Z,"41 km SSW of Sipí, Colombia",earthquake,6.92,9.357,0.126,18,reviewed,us,us
+2026-10-27T15:26:03.117Z,7.7091,-81.5828,10,5.1,mww,170,60,2.254,0.7,us,us7000ttgm,2026-11-20T18:45:35.536Z,"27 km W of Río Grande, Panama",earthquake,6.09,0.959,0.047,44,reviewed,us,us
+2026-10-29T13:42:58.101Z,7.6173,-80.6394,10,4.7,mb,35,133,1.732,0.77,us,us7000ttyw,2026-11-07T21:54:44.075Z,"4 km SE of Pitaloza Arriba, Panama",earthquake,6.9,1.934,0.084,43,reviewed,us,us
+2026-10-31T15:50:18.475Z,7.5082,-80.2836,10,5.2,mww,208,30,1.706,0.8,us,us7000tujf,2026-12-08T14:19:23.040Z,"4 km ESE of Nuario, Panama",earthquake,5.94,1.704,0.049,40,reviewed,us,us
+2026-11-06T19:06:54.525Z,7.4657,-80.0137,10,4.6,mww,100,128,3.662,0.66,us,us7000twmq,2026-11-28T22:53:05.040Z,"7 km SSE of Pedasí, Panama",earthquake,7.44,1.904,0.11,8,reviewed,us,us
+2026-11-07T16:01:51.434Z,7.4871,-80.0183,10,4.4,mb,23,131,1.678,0.99,us,us7000twsy,2026-12-03T18:56:12.040Z,"4 km SSE of Pedasí, Panama",earthquake,7.13,1.919,0.18,9,reviewed,us,us
+2026-11-11T17:36:39.582Z,7.2398,-80.0254,10,4.4,mb,63,137,1.923,0.82,us,us7000txrd,2026-12-04T18:52:31.040Z,"32 km S of Pedasí, Panama",earthquake,6.96,1.892,0.08,50,reviewed,us,us
+2026-11-13T08:01:57.672Z,7.7368,-81.5127,10,4.6,mb,38,140,2.183,0.96,us,us7000txyr,2026-11-22T12:04:50.708Z,"19 km W of Río Grande, Panama",earthquake,6.28,1.949,0.116,22,reviewed,us,us
+2026-11-15T03:01:43.074Z,8.5639,-82.9788,15.418,4.3,mb,17,222,0.742,0.64,us,us7000tybq,2026-11-27T05:32:08.634Z,"9 km SSW of Corredor, Costa Rica",earthquake,6.36,2.092,0.177,9,reviewed,us,us
+2026-11-17T18:02:32.085Z,7.7916,-80.6406,10,4.4,mb,47,123,1.58,0.53,us,us7000tytu,2026-12-07T17:33:12.040Z,"0 km NE of Los Pozos, Panama",earthquake,6.74,1.908,0.135,16,reviewed,us,us
+2026-11-21T17:14:21.656Z,7.9994,-80.9816,10,4.4,mb,18,138,1.62,0.81,us,us6000ucn2,2026-12-14T19:19:31.040Z,"1 km S of La Colorada, Panama",earthquake,8.17,1.943,0.162,11,reviewed,us,us
+2026-11-24T01:55:57.084Z,7.5178,-80.601,14.206,4.5,mb,27,132,1.804,0.72,us,us6000ud3m,2026-12-09T06:49:00.040Z,"9 km N of La Tronosa, Panama",earthquake,6.46,5.42,0.191,8,reviewed,us,us
+2026-11-29T19:32:42.642Z,7.5906,-80.3943,10,4.6,mb,44,133,1.66,1.06,us,us6000ueci,2026-11-29T19:56:45.040Z,"5 km SSW of Bayano, Panama",earthquake,6.6,1.925,0.105,27,reviewed,us,us
+2026-11-30T01:49:09.666Z,6.2584,-82.6512,10,4.4,mb,24,173,3.042,0.73,us,us6000uedw,2026-12-14T04:57:17.040Z,"197 km S of Burica, Panama",earthquake,8.9,1.965,0.089,36,reviewed,us,us
+2026-12-01T15:27:16.225Z,5.3481,-76.3128,111.631,4.6,mb,35,58,1.144,0.57,us,us6000ueu0,2026-12-01T18:09:15.868Z,"13 km ESE of Bagadó, Colombia",earthquake,7.07,7.451,0.125,19,reviewed,us,us
+2026-12-02T17:45:12.082Z,8.6766,-77.7057,10,5,mww,85,56,1.334,0.58,us,us6000uf4v,2026-12-03T13:06:00.719Z,"30 km S of Mulatupo, Panama",earthquake,8.41,1.878,0.073,18,reviewed,us,us
+2026-12-03T17:42:52.208Z,7.4212,-80.5021,10,5,mww,103,107,1.855,1.04,us,us6000ufdw,2026-12-04T16:20:19.759Z,"7 km WNW of Tonosí, Panama",earthquake,5.94,0.922,0.069,20,reviewed,us,us
+2026-12-08T19:51:36.023Z,7.7594,-81.4071,10,4.4,mb,21,139,2.09,1.19,us,us6000uh19,2026-12-08T20:34:11.040Z,"9 km WNW of Río Grande, Panama",earthquake,7.19,1.957,0.268,4,reviewed,us,us
+2026-12-09T22:28:35.760Z,4.995,-77.9126,10,4.5,mb,30,121,2.653,0.72,us,us6000uhd0,2026-12-10T01:40:06.040Z,"60 km W of Pizarro, Colombia",earthquake,4.74,1.916,0.135,16,reviewed,us,us
+2026-12-10T02:06:39.272Z,10.1472,-84.3942,69.076,4.3,mb,47,138,0.314,1.15,us,us6000uhe3,2026-12-10T21:58:24.423Z,"4 km S of Zarcero, Costa Rica",earthquake,6.32,5.138,0.073,54,reviewed,us,us

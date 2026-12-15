@@ -73,7 +73,8 @@ happened. (b) Average score difference from the USGS forecast on the preregister
 - **No memorization:** test sequences began after the models' training cutoffs; earlier
   sequences serve as a contamination check.
 - **Prospective:** live forecasts for the ongoing M7.7 Panama sequence were hashed and published
-  before their windows opened (tags `live-panama-1`, `live-panama-2`).
+  before their windows opened (tags `live-panama-1`, `live-panama-2`). Their settled scores
+  are in `results/`; one sequence is too few to rank the forecasters.
 - **Reproducible:** every download is hashed in `data/manifest.jsonl`, and every result
   regenerates offline (below). Total API cost: $64.
 

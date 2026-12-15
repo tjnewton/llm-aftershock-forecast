@@ -128,6 +128,29 @@ Each entry: UTC time, change, reason, expected effect on the registered analyses
 
   The guard code, frozen-path list and rules are unchanged. Effect: none on any analysis; the
   guard checks the same things.
+- 2026-12-15T17:38Z (Seismica phase). The Panama follow-up that preregistration section 4 sets:
+  settled scores from a refetch of Panama alone (snapshot 20261215T1737Z), more than 21 days
+  after the last window closed (2026-11-22T01:00Z). Reported separately from the registered
+  tables, in two parts:
+  - The 12 registered cells (four issue times, three windows), from the October batch answers.
+    `runs/panama_settled/score.py` calls the frozen `laf.analysis` with the registered
+    notebook's runs, models, seed and bootstrap size; only the outcomes come from the new
+    snapshot, recounted in the same windows and circles. Catalog revisions since October
+    changed the M>=5 count of three windows that had closed by then (2 to 1, 4 to 3, 1 to 2).
+    Direct answers with the catalog minus the official forecast, in log-scale quantile score
+    (above 0 is worse than official): Haiku 0.070 [-0.015, 0.139], Sonnet 0.013
+    [-0.008, 0.034], Opus -0.003 [-0.063, 0.006]. No interval excludes 0.
+  - The two live rounds, with `laf live-score` against official version 1792598462493:
+    live-panama-1, whose settled scores replace the provisional ones of 2026-10-22 (the 1-day
+    rows did not change), and live-panama-2, scored for the first time. The files keep the
+    command's name, `_provisional`. The windows held 0 (day), 1 (week) and 2 (month) M>=5
+    aftershocks. The official forecast scored better than all three models in the week window
+    (0.087 against 0.117 to 0.159); in the day and month windows every difference was below
+    0.02, in either direction.
+
+  This is one sequence with overlapping windows, and an interval from four issue times is
+  rough, so neither part supports a general claim. Effect: none on the registered results,
+  which exclude Panama.
 
 # Deviations from preregistration v2 (tag prereg-v2)
 
