@@ -1,0 +1,18 @@
+{
+ "items": {
+  "us7000u5xh@live-matched": {
+   "first_window_ms": 1797386400000,
+   "on_time": true
+  },
+  "us7000u5xh@live-strict": {
+   "first_window_ms": 1797390000000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "ea2e314b3788a3133138013672a686e07c501bae95c3cdbf0600fb2b7dbc6c9a",
+  "items.jsonl": "69e44e51a88aa84585534476585df85c9af4f2fd80106704ffff50e28d17c0a0"
+ },
+ "record_sha256": "8eef6331d9ba1fe258a9cd580c760411358cbfed89962aeb0f77a65aa3e4da56",
+ "sealed_ms": 1797384896893
+}
