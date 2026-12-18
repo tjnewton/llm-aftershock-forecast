@@ -1,0 +1,18 @@
+{
+ "items": {
+  "aka2026yltogv@live-matched": {
+   "first_window_ms": 1797573600000,
+   "on_time": true
+  },
+  "aka2026yltogv@live-strict": {
+   "first_window_ms": 1797573600000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "0028340f7db2007f3983fd6a5c6f04659f84ee30c695a7e8f550f1ccdc3e22c7",
+  "items.jsonl": "06522a99ca3d0e2c0b43e09d3a1c654120223d92d71120fb2b6801210e7a1106"
+ },
+ "record_sha256": "8398830dbbe629ebc4c3d54587b08e7224d8787d3a86ef2d823450dcfc0baeb4",
+ "sealed_ms": 1797571042695
+}
