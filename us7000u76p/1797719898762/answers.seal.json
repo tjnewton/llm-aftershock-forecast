@@ -1,0 +1,18 @@
+{
+ "items": {
+  "us7000u76p@live-matched": {
+   "first_window_ms": 1797719400000,
+   "on_time": false
+  },
+  "us7000u76p@live-strict": {
+   "first_window_ms": 1797724800000,
+   "on_time": true
+  }
+ },
+ "manifest": {
+  "calls.jsonl": "db2a296e1dc7cf511b2b0e25c99b91090560d18df322025dd4844489143d0b0a",
+  "items.jsonl": "e5cac402add4876f968121288652edec3af513d9c642a9dc2e48ce7bf1abdf4a"
+ },
+ "record_sha256": "e60858cc81777ef23b2163f4a760c6b3b942f7ef7dbf3a719b295b04f64bb562",
+ "sealed_ms": 1797720262568
+}
