@@ -34,8 +34,9 @@ Requeima_2024, Paleka_2025). They are cited in the text only once read.
 The mock review's design findings were decided by the author (docs/preregistration-v2.md,
 decisions 32 to 44: primary score, margin, negative controls, invalid-answer rule). Sections
 2.5, 2.7, 2.8, 2.10 and 4.1 follow those decisions; Serafini_2022 and Brehmer_2023 have been
-read and are cited; Nandan_2019 is cited from its abstract only and is to be read in full
-before submission.
+read and are cited; Nandan_2019 has been read in full in its arXiv version. What was read of
+each paper on the list above is in docs/reviews/reading-notes-discussion.md (Pigeot_2003 and
+Zhuang_2026: abstracts only).
 
 A mock review of this draft (docs/reviews/mock-review-manuscript.md) was answered by decisions
 45 to 50 of the protocol, and the text follows them: the reference's own effect, the bound at
@@ -68,7 +69,20 @@ from either in the title, abstract or conclusions.]
 
 ## Non-technical summary
 
-[TBD: about 200 words; encouraged by the journal, not required.]
+After a large earthquake, people nearby want to know what comes next. The U.S. Geological
+Survey answers with an official forecast of the chance of aftershocks over the coming days to a
+year. Anyone can now put the same question to an AI chatbot, and I tested how such
+general-purpose language models compare with the official forecast. The main test asks whether
+one model's chances for an aftershock of magnitude 5 or larger are worse than the official ones
+by no more than a small margin set in advance. Before scoring any forecast, I registered the
+rules in public. Each model was tested only on earthquakes that struck after its training data
+ended, so it could not have read what happened next, and it saw only the earthquake records the
+official forecast had, as nearly as I could rebuild them. Two newer models also forecast
+earthquakes as they happened, each forecast time-stamped in public. [TBD after the registered
+analysis: the finding, at most 30 words, from the pre-written plain-language sentences in
+outcome-paragraphs-test-a.md; the journal's checklist and template cap this summary at 200
+words.] These are forecasts of chances, not predictions of individual earthquakes, and they are
+not official forecasts.
 
 ## 1 Introduction
 
@@ -85,10 +99,13 @@ aftershock sequence (ETAS) model lets every earthquake trigger its own aftershoc
 [@Ogata_1988], and USGS also issues ETAS-based forecasts [@van_der_Elst_2022]; for the
 sequences of this study the official forecast is almost always an RJ product (Section 4.1).
 Both are simple, well understood and hard to beat. In a benchmark of neural point processes on
-California catalogs none beat ETAS [@Stockman_2024], a well-known deep-learning result on
+California catalogs none beat ETAS [@Stockman_2024], and a well-known deep-learning result on
 aftershock locations was reproduced by a model with a single neuron
-[@DeVries_2018; @Mignan_2019], and gains over ETAS or the operational forecast are only now
-being reported for models trained for the task [@Xiong_2026; @Zhu_2026].
+[@DeVries_2018; @Mignan_2019]. Gains over ETAS have been reported for models trained for the
+task since 2023 [@Dascher_Cousineau_2023; @Zlydenko_2023], and recent preprints report gains
+over ETAS [@Xiong_2026; @Tian_2026], the second from authors of that benchmark, and over the
+operational forecast [@Zhu_2026]; what such a gain means depends on how strong the ETAS
+benchmark was [@Zhuang_2026].
 
 General-purpose large language models (LLMs) are a different kind of forecaster. They are not
 trained on earthquake catalogs for this task, yet they have read much of the seismological
@@ -142,6 +159,8 @@ of the probability the model states for at least one M≥5 aftershock is worse t
 official probability by less than 0.02 nats per cell (one forecast window at one issue time;
 the mean is taken over sequences, of each sequence's mean), on the sequences whose mainshock
 came at least three months after the knowledge cutoff that the model's vendor documents.
+This test is retrospective: the primary model is not part of the prospective arm, which
+follows two newer models and is reported without a verdict.
 Non-inferiority within a margin is a weaker claim than equivalence in skill, and the design
 says so in four ways. The same test is run for the generic RJ forecast, which uses nothing
 about a sequence but its mainshock; if that forecast also passes, as I expect it to, the test
@@ -253,14 +272,18 @@ retrospective arm that catalog is rebuilt as it stood at the cutoff. ComCat keep
 version of every origin with the time at which it was indexed; for each event I kept the
 versions indexed by the cutoff and took the preferred origin among them. As a check, each
 official ETAS and RJ product records how many events above several magnitudes it had fetched.
-On 194 of the 195 candidates the rebuilt catalog reproduces those counts exactly in 99.05%
-of 23,264 checks, against 96.85% for the catalog as it stands today. The observation counts
+On 194 of the 195 candidates the catalog rebuilt at each product's creation time reproduces
+those counts exactly in 99.05% of 23,264 checks, against 96.85% for the catalog as it stands
+today. The forecasters' catalog is rebuilt at the information cutoff, which is earlier than
+the creation time where a product's first window starts before the product was created; the
+check does not cover that difference. The observation counts
 of a later version hold part of the outcome of an earlier version's windows, so this check
 is listed among the prior exposures (Section 2.1). In the prospective arm the catalog is the
 one fetched when the official version is detected.
 
 Six gaps remain and are not corrected. Events that existed at the time and were later
-deleted cannot be rebuilt. The mainshock's location, depth, magnitude type and place name in
+deleted cannot be rebuilt, and neither can events that have since been revised below M3.0 or
+relocated outside the catalog query, which reaches at least 1.5 times the circle's radius. The mainshock's location, depth, magnitude type and place name in
 the prompt are those of the catalog snapshot; only its magnitude is the official version's.
 An official version is matched to its event by today's mainshock magnitude and location,
 which matters at about 1% of issue times. Settings that an analyst chose inside an official
@@ -309,12 +332,15 @@ vendor's programming interface with a system prompt that casts the model as a st
 seismologist, a JSON schema for the answer, a fixed reasoning setting and the catalog of
 Section 2.4; it is not a conversation in a consumer chatbot. All requests were made without
 sampling parameters, tools, prefilled answers or server-side fallbacks, to the vendors' own
-endpoints. The model identifier returned with each answer was logged; in the retrospective
+endpoints. Retrospective requests went through each vendor's batch interface and prospective
+ones through synchronous calls, streamed for the Anthropic model. The answer schema also
+holds a free-text note, asked to be at most two sentences, which is not scored. The model identifier returned with each answer was logged; in the retrospective
 runs an answer from a model other than the one requested was invalid.
 
 The prompt states the mainshock, the forecast circle, the issue time and the windows, and
 lists the catalog of M≥3 events in the circle from 7 days before the mainshock to the
-information cutoff (at most 800 events, with daily counts beyond that). It asks, for each
+information cutoff (the 800 most recent events, with daily counts for the whole period when
+there are more). It asks, for each
 window, for nine quantiles (2.5, 5, 10, 25, 50, 75, 90, 95 and 97.5%) of the number of
 earthquakes of M≥5, M≥4 and M≥3, and for the probability of at least one earthquake of M≥3,
 M≥4, M≥5 and M≥6. The system prompt tells the model that its probabilities and quantiles will
@@ -324,8 +350,9 @@ registered for the first stage, a sensitivity analysis here; the count score of 
 is not a proper score of the reported quantiles alone. The model is told neither where the
 catalog is complete (Section 2.4) nor that probabilities are clipped before scoring (Section
 2.7). The wording was fixed on development items; a paraphrase of it is run as a robustness
-check. Each item was sent three times, and a model's score in a cell is the mean over its
-three answers, which estimates the expected score of a single answer.
+check. Each item was sent three times, and a model's score in a cell is the mean of its
+three answers' scores (not the score of their mean probability), which estimates the expected
+score of a single answer and so counts the spread between answers against the model.
 
 For the primary score an answer is invalid in a window when it gives no usable probability
 of an M≥5 earthquake there: a refusal, an answer cut off at the output limit (32,000 tokens),
@@ -338,19 +365,23 @@ and a stricter rule under which a defect anywhere in the answer makes it invalid
 stricter rule was the registered one until the development run with this prompt; the change
 and its effect are stated in Section 4.1. If the verdict differs between $\log 2$ and the
 worst possible score, I report the result as depending on how invalid answers are handled.
-For every other target the whole answer must be valid. In the Brier-score analysis an
+For every other target the whole answer must be valid. In the count-score analyses an
+invalid answer takes the worst score in its cell among the official forecast and the four
+baselines. In the Brier-score analysis an
 invalid answer takes the worst Brier score, 1, and on the strict items of Section 2.9, which
 have no official forecast, it scores $\log 2$ itself. Invalid rates are reported per model
 and arm, by time since the mainshock and by whether an M≥5 earthquake occurred in the cell.
-Only a failure to deliver any answer counts as a transport error. Such a request was sent up
-to ten times in all; persistent failures are listed and left out of the estimate, so a cell
+Only a failure to deliver any answer counts as a transport error. In the retrospective runs such a
+request was sent up to ten times in all. In the prospective arm a call was attempted up to
+four times in a row, and a call that still failed was not sent again. Persistent failures are listed and left out of the estimate, so a cell
 with no delivered answer drops out.
 
 ### 2.6 Baselines
 
 Four statistical forecasts were computed for every cell from the same catalog the LLMs saw.
 
-1. *Rule of thumb.* The number of M≥5 events so far, extended with an Omori decay with
+1. *Rule of thumb.* The number of M≥5 events in the circle since the mainshock, the mainshock
+   itself not counted, extended with an Omori decay with
    *p* = 1 and *c* = 0.05 days, Poisson counts, and a Gutenberg–Richter *b* of 1 for the other
    magnitudes.
 2. *Generic RJ.* The RJ model with the USGS generic parameters for the tectonic regime of the
@@ -366,7 +397,9 @@ Four statistical forecasts were computed for every cell from the same catalog th
    paper that describes this model's fitting in full, so the reimplementation follows the
    code; the formulas, each with the source file and line it comes from, are in the
    repository. It is refitted at each issue on the as-of catalog and forecast with 10,000
-   simulated catalogs. On identical inputs the reimplementation reaches the same posterior
+   simulated catalogs. Its completeness magnitude and b-value are those of the official
+   product where that is an ETAS product; where it is an RJ product (463 of the primary set's
+   472 issue times) they are 4.95 and 1, so only events of M≥4.95 enter the fit. On identical inputs the reimplementation reaches the same posterior
    mode as the USGS code in 5 of 5 test issues, with forecast quantiles within that code's own
    run-to-run noise. I also ran it on the catalog as it stood at each official issue. Its
    forecasts then agree with the published products within simulation noise for three of five
@@ -390,9 +423,10 @@ the target is then a doublet or foreshock probability more than an aftershock on
 The primary score is the logarithmic score [@Gneiting_2007] of the probability $p$ a
 forecaster gives to that event: $S = -\log p$ if it occurred and $S = -\log(1 - p)$ if it
 did not, in nats, with $p$ clipped to [0.001, 0.999]; lower is better. The probability of at
-least one aftershock is the headline number of the official product, and scoring binary
-events with small probabilities by a proper score is established in earthquake forecasting
-[@Serafini_2022; @Brehmer_2023]. The LLM's $p$ is the probability stated in its answer, the
+least one aftershock is the headline number of the official product. The logarithmic score is
+one of the proper scores recommended for binary earthquake forecasts with small probabilities
+[@Serafini_2022], and comparing forecasts by the mean of a score suited to the quantity
+forecast is principled in general [@Brehmer_2023]. The LLM's $p$ is the probability stated in its answer, the
 official forecast's is the published probability for the M≥5 bin, and each baseline's comes
 from its own count distribution, so the scorer reconstructs nothing; it does clip (below).
 
@@ -401,15 +435,19 @@ now a secondary one. An LLM gives nine quantiles of the count, not a distributio
 distribution has to be built from them: I interpolate the cumulative distribution of a
 continuous latent count monotonically [@Fritsch_1980] through the quantiles on a logarithmic
 scale, with a power-law upper tail, and every forecaster, the official forecast included, is
-reduced to the same nine quantiles and rebuilt the same way. The reconstruction is the
+reduced to the same nine quantiles and rebuilt the same way. The probability that the
+rebuilt distribution gives to the observed count is floored at $10^{-6}$ before the
+logarithm is taken. The reconstruction is the
 scorer's, so this is not a proper score of the reported quantiles alone. A review of the
 design before the freeze, by an LLM agent instructed to act as a hostile referee (Section
 4.1), showed what it costs on moderate sequences: in 71% of the primary test's cells all
 nine M≥5 quantiles of the official forecast are zero, and the reconstruction then gives
 every forecaster the same distribution, whatever it believed. Nine zero quantiles can say no
 more than that the probability is at most 2.5%, and the official probability in the primary
-test's cells has a median of 0.8%. The count score is still reported, because counts carry
-information that the probability of at least one event discards [@Nandan_2019].
+test's cells has a median of 0.8%. The count score is still reported, because a
+distribution of counts holds more than the probability of at least one event; in earlier tests
+on California seismicity, ETAS models scored on their full count distribution did better than
+the same models reduced to a mean and a Poisson assumption [@Nandan_2019].
 
 For a model and a cell, $dS = S_\mathrm{model} - S_\mathrm{official}$, so negative values
 favor the model. The M≥4 and M≥3 targets are descriptive, the latter only where the catalog
@@ -418,7 +456,8 @@ its Brier score [@Brier_1950].
 
 The clip decides part of the score, and I state how much. The official probability is at or
 below 0.001 in 15% of the primary test's cells. In development the probability stated by the
-primary model was at or below 0.001 in 49% of its answers. In those cells the scorer uses
+primary model was at or below 0.001 in 49% of its answers; before the clip it was at or below
+the official probability in 88% of answers, and a fifth of it at the median. In those cells the scorer uses
 0.001, and the models are not told that it does. Clips of 0.0001 and 0.01 are registered
 sensitivity analyses, without a verdict because the margin is set for a clip of 0.001. The
 primary model's development mean is +0.009, +0.017 and +0.022 nats per cell at clips of 0.01,
@@ -457,8 +496,8 @@ development results (Table S1).
 **The margin.** A margin has to be fixed in advance and to mean something. Its meaning here
 comes from the forecasts alone. If the official probability were the truth, a forecaster
 stating half of it in every cell would lose 0.006 nats per cell on the primary test's cells,
-one stating double 0.012, one stating a third 0.014, one stating three times it 0.052, one
-stating a tenth 0.042, and one stating a single constant probability in every cell, sequence
+one stating double 0.012, one stating a third 0.014, one stating a fifth 0.025, one stating
+three times it 0.052, one stating a tenth 0.042, and one stating a single constant probability in every cell, sequence
 and window at least 0.031. A margin of 0.02 therefore lets through a forecaster that is wrong
 by a factor of two everywhere and keeps out a forecaster that knows nothing about the
 sequence. It is not symmetric: it admits a threefold under-forecast and rejects a threefold
@@ -486,7 +525,7 @@ effective treatment from a less effective or ineffective one [@ICH_2000, section
 are tested exactly as a model would be and are predicted not to be supported, which an
 inconclusive result also fulfills: the rule of thumb, and a constant probability of
 0.041 in every cell (the share of scored development cells with an M≥5 earthquake). If
-either is supported, the test could not tell forecasters apart and no claim rests on (A).
+either is supported, the test could not tell forecasters apart and no claim rests on a supported (A).
 *The reference's own effect*: a non-inferiority result means something only if the reference
 is itself better than a forecaster that knows nothing, and on development data that is not
 shown: the constant control's mean $dS$ is +0.021 (90% interval −0.030 to +0.099). Whatever
@@ -505,7 +544,10 @@ registered bound is studentized (bootstrap-*t*) [@Efron_1994]. Its size was simu
 the freeze in 1,000 studies of 89 sequences, drawn from development effects shifted so that
 the true mean equals $\delta$. At a nominal 0.05 it is 0.034 with effects like the primary
 model's, 0.047 with effects like `claude-opus-5-5`'s and 0.083, above the nominal level, with
-effects like the constant control's. Its power is low: with the primary model's development
+effects like the constant control's. At a nominal 0.025 the three figures are 0.031, 0.030 and
+0.062, all above that level: the error rate hardly responds to the level, because it comes
+from samples that hold too few of the rare sequences with a large aftershock. Each simulated
+study used 2,000 resamples. Its power is low: with the primary model's development
 effects, (A) is supported in 4% of simulated studies if the true mean is the development
 estimate (+0.017) and in 11% if it is 0. The protocol therefore states in advance that the
 primary test is expected to be inconclusive, that an inconclusive result is evidence in
@@ -534,7 +576,7 @@ almost every cell. (S5) The prospective models against the baselines on the on-t
 items of Section 2.9, at the same level.
 
 Beside the mean I report the 10% trimmed mean and the median of the sequence effects with
-bootstrap intervals, the influence of each sequence on the result, and a hierarchical model
+95% percentile bootstrap intervals, the influence of each sequence on the result, and a hierarchical model
 with random effects for sequence and issue and fixed effects for window and time since the
 mainshock. The trimmed mean and the median discount the rare sequences with a large
 aftershock, which are what matters for hazard: in development the primary model's median
@@ -591,7 +633,8 @@ Answers not made for that reason are listed as missed for budget. Secondary sequ
 not exhaust a month's reserve before an M≥5 sequence arrived.
 
 Sequences stopped entering at a time *S* [TBD]: the latest origin among the first 26 eligible
-M≥5 sequences, or *L* + 182 days if earlier. The rule was fixed in advance and there was no
+M≥5 sequences in order of first detection (eligible: included as a primary sequence at its
+first detection), or *L* + 182 days if earlier. The rule was fixed in advance and there was no
 early stopping. One snapshot of outcomes for the whole study was taken at *S* + 90 days, which
 covers the last 28-day issue, a month window and the settling time, and all confirmatory
 scores were computed once, on that snapshot.
@@ -610,12 +653,13 @@ of the primary model's clean candidates including M<5 mainshocks; the three forw
 events; a clean period without the three-month buffer; a clean period that starts at the
 model's release date; and the mean $dS$ on a model's sequences before its release minus that
 on the sequences after it, with a 90% interval (for the primary model, 62 sequences before
-and 27 after). No recall probe was run on confirmatory mainshocks. Strata, from none of
+and 27 after). No recall probe was run on confirmatory mainshocks. Strata, all reported as estimates without a verdict, and from none of
 which a claim is made in the title, abstract or conclusions: time since the mainshock (under 1 day, 1–7 days, later; the
-official probability has a median of 8.4% in the first day and 0.3% after day 7); and, as
-estimates without a verdict, mainshock depth (under 70 km; 70 km or more) and region (Alaska;
+official probability has a median of 8.4% in the first day and 0.3% after day 7); mainshock depth (under 70 km; 70 km or more) and region (Alaska;
 the Marianas region; elsewhere). Dependence: the cluster-block bootstrap of Section 2.8.
-Cells: a subset of windows that do not overlap; the cells where the rebuilt catalog matches
+Cells: a subset of windows with less overlap (every day window, the week windows of the first,
+7-day, 14-day and 28-day issues and the month window of the first issue; the first issue keeps
+its three nested windows); the cells where the rebuilt catalog matches
 the official event count exactly; settling of 2 days instead of 21; forecast circles of half
 and 1.5 times the radius. Answers: the paraphrased prompt; valid answers only; an invalid
 answer at the worst possible score; an answer invalid when anything in it is defective.
@@ -628,8 +672,11 @@ floors of $10^{-4}$ and $10^{-8}$ with the rate at which each binds. Only analys
 primary score at its registered clip carry a verdict; the others give an estimate and a
 bound. Diagnostics per
 forecaster: the number test of the Collaboratory for the Study of Earthquake Predictability
-(CSEP) [@Zechar_2010; @Savran_2022], probability integral transform histograms for counts
-[@Czado_2009], and the information gain per earthquake [@Rhoades_2011]. Registered as
+(CSEP) [@Zechar_2010; @Savran_2022] applied cell by cell, reported as the share of forecasts
+whose observed count falls in either 2.5% tail of the count distribution, probability
+integral transform histograms for counts [@Czado_2009], and the information gain per
+earthquake over the official forecast [@Rhoades_2011], in which an earthquake that falls in
+several cells is counted once in each. Registered as
 descriptive, without a test: `claude-sonnet-4-6`, the retrospective `gpt-6.1-sol`, the M≥4
 and M≥3 targets, behavioral probes of the models and the effect of hindsight in the catalog
 on the forecasts. The probes change one input of a development item at a time (the
@@ -785,7 +832,8 @@ These hold whatever the results are.
 - **Wording.** Adding the probabilities to the prompt changed the count forecasts of one of
   the four models run with both prompts in development by 0.14 nats per cell and left the
   other three unchanged. The
-  paraphrase check runs for two models only.
+  paraphrase check runs for two models only, and the paraphrase keeps the structure, the
+  order of the requested numbers and the answer schema of the registered prompt.
 - **Review of the protocol.** No outside review of the protocol took place before the freeze.
   Two reviews of the protocol and one of a draft of this paper, by LLM agents instructed to
   act as hostile referees, were made and are in the repository; they are not independent of
@@ -803,8 +851,8 @@ These hold whatever the results are.
   identifier carries a date. For the others the model name returned with each answer was
   logged: it shows a redirect to another model, not a silent update under the same name. Reasoning settings differ between models.
 - **One host.** The prospective arm ran on a single machine. Forecasts missed during outages
-  are listed and were not backfilled, and when a monthly budget reserve was exhausted the
-  second live model was dropped first, so its missing forecasts cluster in busy months [TBD: the count and the comparison of missed with issued
+  are listed and were not backfilled, and each vendor's monthly reserve was spent in a fixed order
+  (for `claude-opus-5-5` the matched item before the strict one), so forecasts missed for budget fall in busy months [TBD: the count and the comparison of missed with issued
   versions].
 
 ## 5 Conclusions

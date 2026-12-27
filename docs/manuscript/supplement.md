@@ -83,6 +83,12 @@ unsealed. None changes code, a prompt, an item, a baseline or an analysis.
    (pilot output tokens plus 25%). The raise makes room for all of the primary model's
    registered batches before that deadline. It changes only when batches can be sent: the
    batches, their items and their analyses are unchanged.
+3. **7 December 2026, 10:25.** Two OpenAI batches that are not test A's, the primary model on
+   the forward-excluded candidates and `gpt-6.1-sol`'s descriptive batch, were sent before test
+   A's remaining parts, against the protocol's order (test A's batches first). December's
+   remaining OpenAI room could not hold test A's next part, and from March 2027 these two would
+   have had no room. No code, prompt, item or analysis changed, and the answers stay unscored
+   until both gates open.
 
 The log also corrects a figure in the first entry: its comparison with the planned cost of the
 primary model's batches had used the plan's 167 USD instead of the runners' estimates. That
