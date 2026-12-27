@@ -200,3 +200,117 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   Tyler (2026-12-06), with January for the sensitivity set and February for v3B and the
   extras. No code, prompt, item or analysis changes; the answers are unscored until both
   gates open. Effect: none on any result; test A keeps its registered order and its room.
+- 2026-12-23T00:31Z. An audit of preregistration v2 against the code at the tag
+  (`docs/reviews/prereg-v2-code-audit.md`, which quotes both texts for each point; its section
+  numbers are used below) found test A's primary path built as registered, and the places
+  below where the code and the text differ or where the text promises something that has no
+  code yet. No confirmatory outcome has been read and no confirmatory score computed, so none
+  of them has changed a number. Decided by Tyler (2026-12-23T00:31Z): "1 A, 2 A", on these
+  options. 1 A: "one entry in docs/deviations.md now, by pull request [...]: the list above,
+  and for each the reading the analysis will use. The missing pieces of section 3 are built
+  before unsealing, on development data, each logged. Nothing on the live service changes."
+  2 A, on four metadata counts on the collected batches ("They read ledger fields only (how
+  many answers per item, stop reason, reported model name). They read no answer text and no
+  outcome, but they do open files under runs/."): "I run them [...] and report the counts."
+  Each reading is fixed by this entry, before any outcome is unsealed. No frozen file changes
+  with it; each code change it names is made on development data before unsealing and gets
+  its own entry. The live service is not changed.
+  - 2.1, a released live issue without a baselines record. Section 6 says "Every released
+    issue is scored" and section 5 that a delivered answer is "never excluded";
+    `live_scores.py:122-123` skips such an issue whole. The answers are sealed and pushed
+    before the baselines run, so the case can arise. Reading: the issue's matched item is
+    scored on the primary probability score, which needs only the answers, the official
+    probability and section 7's log 2 rule, and it counts in test B if it is on time. Its
+    cells are absent from S3 and S4, which compare with the baselines, and its strict item,
+    which is scored against the baselines only, is not scored. The issue is listed. Needs
+    code. So far all 26 issues have their baselines.
+  - 2.2, a matched live cell whose official version does not pass the event check in the
+    outcome snapshot. `live_scores.py:152-154` then finds no published probability, drops the
+    cell and lists it nowhere; section 5 says late, missed and failed items "are listed with
+    reasons". The usual cause would be a mainshock magnitude revised after the issue: the
+    check rejects a version whose `magMain` is more than 0.25 from the event's magnitude
+    (`oaf.py:207-208`). Reading: the event check is applied once, when the issue is built, as
+    in the retrospective part. A version that passed it then stays the matched version, and
+    its cell is scored against the probability that version published, read from the
+    version's product in the outcome snapshot's fresh fetch (section 5: "Sequences with
+    origin at L or later come from the fresh fetch alone"). A cell whose published
+    probability cannot be read there is listed with that reason. Needs code.
+  - 2.3, "never backfilled" (section 5). If a scheduled version's first try fails before its
+    folder is made and the next new version is a duplicate or invalid, `live.py:53` builds the
+    older version then. Reading: as built. The push receipt alone decides whether its matched
+    item is on time; its strict item's windows start after the build, as in any issue, and
+    are scored as usual. The issue is reported as issued late. It has not happened: the live
+    branch holds 26 issues and the detector's log 26 published detections.
+  - 2.4, exclusion decisions. Section 4 takes a prospective mainshock's magnitude "at first
+    detection", and the detector decides inclusion then. Only an inclusion is published
+    (`live_watch.py:373`); an exclusion is kept in the detector's local state. Reading: the
+    first decision governs. If that state is ever restored from a backup, each decision made
+    again afterward is checked against the first one in the detector's log, and the restore
+    is logged here. No restore has happened.
+  - 2.5, "Prospective sequences have origin in [L, S]" (section 5). The detector and S use the
+    origin at first detection (`live_watch.py:137-142`); the analysis uses the origin in the
+    first scored item (`confirmatory.py:687-688`). Reading: the origin at first detection, as
+    published in the sequence's inclusion record, governs. A sequence with an inclusion
+    record belongs to the prospective part and to no other, so a revised origin cannot put
+    it in both parts or in neither (section 5: "A sequence belongs to exactly one part").
+    Needs code.
+  - 2.6, an OpenAI response delivered with HTTP 200 whose body reports the status `failed`,
+    an error without an answer. `openai_runner.py:350-351` records it as a delivered answer,
+    and the live call does the same, so it would be scored log 2 and never sent again. The
+    text says otherwise: "only a failure to deliver an answer is a transport error"
+    (section 7), and "Failed" means "no answer was delivered (an error, or no reported
+    model)" (section 5). Reading: such a response is a transport error. In the retrospective
+    runs it is sent again under section 7's rule ("retried, up to 10 attempts"); in the live
+    arm it is listed as failed. A response cut off or refused is a delivered answer, as
+    built. Needs code if any such row exists; their number is one of the four counts and is
+    reported whatever it is.
+  - 2.8, the live ETAS refit. ADR 0010 uses the minimum magnitude that the matched official
+    version's fractiles reveal; the live issue rows do not carry it (`live.py:66-80`), so the
+    live refit always takes the date rule. Reading: as built. The sealed live ETAS baselines
+    stand and the paper says so. It touches the ETAS contrasts only, not tests A or B.
+  - 2.9, settling. Section 4: "A cell is primary once its window closed at least 21 days
+    before the outcome snapshot". The code counts the 21 days back from the end of the
+    sequence's catalog, the earlier of the snapshot and 90 days after the mainshock
+    (`usgs.py:215`, `outcome.py:179-181`; the live cells follow the same rule), and section 5
+    agrees with the code: the fresh fetch gives "the catalog end that decides settling".
+    Reading: as built: a window must end at most 69 days after the mainshock (88 for the
+    2-day sensitivity analysis). The five scheduled issues keep every cell as long as a
+    version's windows start within about three days of its information cutoff. A first
+    version issued later than about 38 to 41 days after the mainshock (by the month's length)
+    loses its month cell, then its week cell (about day 62) and its day cell (day 68). The
+    rule reads no outcome and is the same for every forecaster; the number of cells it
+    removes is reported with the results.
+  - Promised, not built yet (the audit's section 3); each is built before unsealing and
+    logged then: the attrition of sequences and cells (section 4); the trimmed mean, median
+    and hierarchical model for test B's two-part set, and the sensitivity and scoring tables
+    for its prospective answers (section 6); invalid rates by stratum and by M>=5 event for
+    the prospective answers, and the rates of the two probability warnings (section 7); the
+    on-time share by slot (section 5); the outcome fetch for a sequence whose preferred ComCat
+    ID changed (`usgs.py:192-193` stops on it; section 4 matches identities through
+    associated IDs); and a check that makes `laf probe` refuse confirmatory mainshocks
+    (decision 49). Until that check exists no probe is run.
+  - The four counts (2 A) are made by `docs/reviews/audit_counts.py`, whose header lists every
+    field it keeps: fields of the request ledgers and of the result rows other than the
+    answer and its token usage, and, for the fourth count, two columns each of two frozen
+    input tables. It prints how many succeeded rows each request and item has, the delivered
+    rows whose stop reason is not an expected one (the expected ones are not split, so the counts of
+    cut-off and refused answers stay unseen), and the reported model names. The fourth count opens
+    two tables of each frozen snapshot under `data/processed`, which option 2 A's text did not name.
+    Tyler approved it separately (2026-12-23): "count 4 yes", on the question put to him as the
+    validity and error fields of the official-forecast table and the minimum-magnitude fields of the
+    baseline-forecast table, with no model answer and no outcome. The script reads those four
+    columns only (`valid`, `error`; `min_mag`, `min_mag_source`). Their results, and anything they
+    change above, go in a later entry.
+  The audit's sections 2.7 and 2.10 are points of wording with no effect on the analysis.
+- 2026-12-25T20:30Z. Live arm, operations (section 5; runbook section 7). An outage stopped the
+  detector between the polls of 16:44Z and 20:31Z and left its local state file without content,
+  so it could not restart. In place of the nightly backup, which was 12 hours older, the state
+  was rebuilt from the detector's own log (the versions already seen, the time of the last good
+  poll) and from the inclusion decisions already published on the live branch; the exclusions
+  keep the reason logged at first detection. The frozen code read the rebuilt state on a copy
+  before it was put in place. Decided by Tyler (2026-12-25). No code, prompt, item or analysis
+  changed, and nothing was forecast, repeated or scored by the repair: the live branch, not the
+  local state, decides what is already issued. The detector's first poll looked back to the last
+  good poll and found no new version, so no scheduled issue was missed. The last line of the
+  log before the outage (141 bytes, the size of a failed-poll line) was not written to disk and
+  is lost. Effect: none on any forecast or result; the gap in polling is reported with the others.
