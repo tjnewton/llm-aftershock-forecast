@@ -213,8 +213,9 @@ depending on how invalid answers are handled. For every other target the whole a
 valid. In the count-score analyses an invalid answer takes the worst score in its cell among
 the official forecast and the four baselines. In the Brier-score analysis an invalid answer
 takes the worst Brier score, 1. On the strict items of Section 2.9, which have no official
-forecast, it scores $\log 2$ itself. In the comparisons with baselines S3 and S4 it is given the official forecast's score
-plus $\log 2$; the protocol does not state this, and the frozen code does it. Invalid rates are
+forecast, it scores $\log 2$ itself. In the comparisons with the baselines (S3 and
+S4) it is given the official forecast's score plus $\log 2$; the protocol does not state this,
+and the frozen code does it. Invalid rates are
 reported per model and arm, by time since the mainshock and by whether an M≥5 earthquake
 occurred in the cell. Only a failure to deliver any answer counts as a transport error. In the
 retrospective runs such a request was sent up to ten times in all. In the prospective arm a
