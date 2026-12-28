@@ -319,9 +319,10 @@ Notes for the author, not for the paper:
 > bound is below $\delta$, *inferior* when the lower bound is above $\delta$, *inconclusive*
 > otherwise, with "worse" added to *supported* or *inconclusive* when the lower bound is
 > above 0. Only the primary test (A: `gpt-5.1`, [N_seq] sequences, [N_cells] cells) and the
-> three rows that say what it can mean carry a label. Those rows run the same test on the
-> same cells for the generic RJ forecast (the generic-model check) and for two negative
-> controls that were predicted not to be supported: the rule of thumb (C1) and a constant
+> three rows that say what it can mean carry a label. The generic RJ row reads *non-inferior*
+> where the others read *supported*, and "worse" is not added to it.
+> The three rows run the same test on the same cells for the generic RJ forecast (the
+> generic-model check) and for two negative controls that were predicted not to be supported: the rule of thumb (C1) and a constant
 > probability of 0.041 in every cell (C2). In row C2 the column "beats constant" says
 > whether the official forecast is shown to beat that constant (the lower bound of C2's
 > difference is above 0). *p* is given for A only: the one-sided bootstrap *p*-value against
@@ -1000,7 +1001,7 @@ Registered outputs, as section 6 of the protocol names them:
 | `[upper_A_025]` | upper bound at one-sided 0.025 | sensitivity table, row `one-sided 0.025`, `upper` |
 | "below / not below 0.05 and 0.10" | `[upper_A]` read at the sensitivity margins | sensitivity table, rows `margin 0.05` and `margin 0.1`, `noninferior` |
 | `[upper_A_cluster]`, `[N_clusters]` | upper bound and number of clusters under the cluster-block bootstrap | sensitivity table, row `cluster-block bootstrap`, `upper`, `clusters` (verdict: `noninferior`) |
-| `[delta_A_worst]`, `[upper_A_worst]` | estimate and upper bound with invalid answers at the worst case | sensitivity table, row `invalid answers at the worst case`, `mean`, `upper` (verdict: `noninferior`); the row is absent when there is nothing to rescore |
+| `[delta_A_worst]`, `[upper_A_worst]` | estimate and upper bound with invalid answers at the worst case | sensitivity table, row `invalid answers at the worst case`, `mean`, `upper` (verdict: `noninferior`); the row repeats the main one when there is nothing to rescore |
 | `[mean_without_min]`, `[mean_without_max]`, `[upper_without_min]`, `[upper_without_max]`, `[N_flip]` | range of the mean and of the upper bound with one sequence left out; number of sequences whose removal changes `noninferior` | influence table: `mean_without`, `upper_without`, `noninferior_without` |
 | `[N_answer_windows]`, `[N_invalid]`, `[share_invalid]` | forecasts of a window (one answer, one window) on the primary set's cells; those invalid for the primary score; their share | `confirmatory_invalid_cells_*.csv`: sums of `answers` and `invalid` over the model's rows |
 | `[share_invalid_event]`, `[share_invalid_no_event]` | invalid rate in cells with and without an M≥5 earthquake | same file, by `m5_event` |

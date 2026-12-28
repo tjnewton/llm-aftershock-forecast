@@ -706,8 +706,8 @@ sequences), that is reported in its row and the analysis goes on." (prereg 6) Th
 written for a test [test]; for (A) it belongs with A's paragraph and Figure 3, and is given
 here so that the wording is the same across tests. For B the registered tables carry the
 trimmed mean, the median and the hierarchical model on its retrospective part only (Section
-7, gap G1), so for B write "the retrospective part of test B" for [test] and compare with
-[mean_B_retro].
+7, gap G1), so in those templates write "the retrospective part of test B" for [test] and
+compare with [mean_B_retro]. The influence template covers test B as a whole.
 
 **Template, trimmed mean and median (labeled: descriptive, beside the mean).**
 
@@ -733,9 +733,9 @@ trimmed mean, the median and the hierarchical model on its retrospective part on
 
 - for (A), no single sequence changes on which side of the margin the bound lies: "Leaving
   out any one sequence leaves the bound on the same side of the margin."
-- for (A), some do: "Leaving out any one of [N_seq_flip, A] sequences moves the bound to the
-  other side of the margin ([seqs_flip, A]). The registered result is the one with every
-  sequence in."
+- for (A), some do: "{Leaving out one sequence moves | Leaving out any one of [N_seq_flip, A]
+  sequences moves} the bound to the other side of the margin ([seqs_flip, A]). The
+  registered result is the one with every sequence in."
 - for B (no verdict): the range and the most influential sequence only, with the part it
   belongs to: "It is a {retrospective | prospective} sequence."
 
@@ -810,8 +810,9 @@ gap G1).
 > sequences, cells or answers or another rule, and record whether the upper bound is below
 > the margin. (*pattern sentence*) Across these rows the mean dS ranges from
 > [mean_sens_min] ([row_min]) to [mean_sens_max] ([row_max]), against [mean_A] in the primary
-> analysis. The other rows (other clips and scores, the strata and the release contrast)
-> give an estimate and a bound without a verdict. For `claude-opus-5-5` and
+> analysis. The two sensitivity margins and the one-sided 0.025 level are reported with the
+> primary test. The remaining rows (other clips and scores, the strata and the release
+> contrast) give an estimate and a bound without a verdict. For `claude-opus-5-5` and
 > `claude-opus-4-6` every row is an estimate and a bound.
 
 **Patterns.**
@@ -909,9 +910,9 @@ their placeholders, moved to the supplement if space is short.
 > without a verdict.
 
 - the estimates have the same sign: "The estimates have the same sign in every group."
-- the signs differ: "The estimate for {[group] has | [groups] have} the other sign. With
-  [N_seq_sens, group, gpt-5.1] sequences {in that group | in those groups}, and no
-  registered test of a difference between groups, I report it without interpretation."
+- the signs differ: "The estimate is positive for {the groups, by name} and negative for {the
+  groups, by name}. No test of a difference between groups was registered, so I report this
+  without interpretation."
 
 ("most ... in Alaska or the Marianas region" and "about a fifth": prereg 6, 36, 35 and 18 of
 89, and 20 of 89 at 70 km or deeper; counts that use no outcome, already in Supplement
@@ -1149,8 +1150,8 @@ event covers the retrospective batches (Section 7, gap G2).
 
 **Patterns.**
 
-- no invalid answer for any model: "No answer of any model was invalid for the primary
-  score{; by the whole-answer rule [N_invalid_whole, model, arm] were}."
+- no invalid answer for any model: "No forecast of a window by any model was invalid for
+  the primary score{; by the whole-answer rule [N_invalid_whole, model, arm] were}."
 - invalid answers, not concentrated: "The invalid answers are spread over the strata, and
   [N_invalid_event_cells] of the invalid answer-windows lie in cells where an M≥5
   earthquake occurred, [share_invalid_event_cells] of them against
@@ -1419,8 +1420,8 @@ without text, is scored under section 7, never excluded." (prereg 5)
 > The schedule picked [N_versions_scheduled] official versions of the included sequences.
 > The detector issued forecasts for [N_versions_issued] of them and never issued
 > [N_versions_unissued] ([unissued reasons, with counts]). Of the matched items issued,
-> [N_matched_late, all sequences] were late. Of the answers requested, [N_failed_answers,
-> claude-opus-5-5] of `claude-opus-5-5`'s and [N_failed_answers, gpt-6.1-sol] of
+> [N_matched_late, all sequences] were late. Of the answers due on the issued items,
+> [N_failed_answers, claude-opus-5-5] of `claude-opus-5-5`'s and [N_failed_answers, gpt-6.1-sol] of
 > `gpt-6.1-sol`'s were never delivered and [N_missed_budget, all] were not requested for
 > lack of budget (Section 3.x). Nothing was forecast after the fact. A delivered answer that
 > was invalid is not among these: it was scored with the registered penalty ([N_invalid,
