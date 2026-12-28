@@ -314,3 +314,28 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   good poll and found no new version, so no scheduled issue was missed. The last line of the
   log before the outage (141 bytes, the size of a failed-poll line) was not written to disk and
   is lost. Effect: none on any forecast or result; the gap in polling is reported with the others.
+- 2026-12-27T20:00Z. The four metadata counts of the entry of 2026-12-23T00:31Z, made once by
+  `docs/reviews/audit_counts.py` (run 2026-12-27T20:00Z, as merged). They read no answer text,
+  no token usage and no outcome. They cover the eleven retrospective batches collected so far
+  (2,553 requests) and the three frozen snapshots; test A's batches 8 to 10 and the live arm are
+  not in them. No reading of that entry changes, and no deviation follows from them.
+  - Answers per item: each of the 2,553 requests has one result, all succeeded. Every item in
+    the request ledgers has exactly three answers per model and prompt: `gpt-5.1` 478 items (472
+    of the candidate snapshot and 6 of the forward-excluded sequences), `claude-opus-4-6` 127
+    (121 and 6), `claude-opus-5-5` 71 under each of v3A and v3B, `claude-sonnet-4-6` 74,
+    `gpt-6.1-sol` 30. No request was answered twice and no two answers share the key the
+    analysis pools on. An item that was never sent would not show in these counts.
+  - Stop reasons: no answer has one outside the four expected (complete, cut off, refused). How
+    the answers divide among those four was not looked at. So no row of the kind described in
+    2.6 exists in these batches; the reading stays for the batches and live calls still to come.
+  - Reported model: every answer names the model that was requested.
+  - Frozen inputs, official versions: the event check accepted 11,625 of 11,747 versions in the
+    candidate snapshot (119 rejected for a mainshock magnitude more than 0.25 from the event's,
+    3 for a circle centered too far from the epicenter), all 165 in the forward-excluded
+    snapshot, and 348 of 379 in the supplementary snapshot (31 rejected, all for the magnitude).
+    That is 1.0% and 8.2% of the versions; section 1 gives about 1% of issue times.
+    The check works as registered; the rejections also show that the case in 2.2 can arise.
+  - Frozen inputs, ETAS refit: the simulated minimum magnitude is at most 3.4, so the undefined
+    case of a minimum above 5 (the audit's part 6) does not occur. All 3,317 rows of the
+    forecast tables took the date rule; no matched official version revealed a minimum. The
+    retrospective refit therefore used the same rule as the live one (2.8).
