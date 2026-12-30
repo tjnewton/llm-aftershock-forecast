@@ -363,3 +363,16 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   - Effect: one of the 36 live issues so far is affected, and no other sequence has two
     forecasts for one slot. The code is written on development data with the code for 2.2, before
     unsealing, and gets its own entry. The live service is not changed.
+- 2026-12-30T11:34Z. Code for reading 2.2 (entry of 2026-12-23T00:31Z) and for the extra forecasts of the
+  entry of 2026-12-30T11:18Z, in `laf.live_scores` and `laf.confirmatory`. Written and tested on
+  development data and synthetic issues; no live answer, score or outcome was read.
+  - Reading 2.2: a matched version the event check rejects in the outcome snapshot is scored
+    against the probability in its own product in the fresh fetch. If that cannot be read, the
+    cell is left out and `live_items_*.csv` lists it with that reason (new column `reason`).
+  - Extra forecasts: an issue is extra if the ADR 0004 schedule, applied to the sequence's own
+    issues, does not pick it and an earlier issue of the sequence had another mainshock
+    magnitude. It is left out of test B, S2 to S4 and S5, and listed with both magnitudes. When
+    there is one, the row "B with extra forecasts" gives test B with it included. A first
+    forecast that came late, or one after a revision that fills an empty target day, counts.
+  - The invalid-answer rates and the on-time table still cover every released issue.
+  Effect: none on any number so far; nothing prospective has been scored.

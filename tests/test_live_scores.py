@@ -110,11 +110,52 @@ def test_live_answers_are_scored_like_batch_answers(live):
     issue.unlink()  # released without its baselines record (the baselines push failed)
     try:
         bare = L.live_samples(root, _mature(tables))
-        listed = L.live_items(root)
+        listed = L.live_items(root, tables)
     finally:
         issue.write_text(kept)
     # no registered penalty pool without the baselines: a pipeline failure, listed, not scored
     assert bare.empty and not listed["baselines"].any()
+
+
+def test_a_version_the_event_check_rejects_later_stays_matched(live, tmp_path):
+    root, items = live
+    tables = _mature(load_tables(Path("data/processed") / SNAP))
+    m = next(i for i in items if i.item_id.endswith("@live-matched"))
+    b = tables["forecast_bins"]
+    gone = (b["sequence_id"] == m.sequence_id) & (b["info_cutoff_ms"] == m.issue_ms)
+    assert gone.any()
+    revised = {**tables, "forecast_bins": b[~gone]}  # as after a magnitude revision
+    want, got = L.live_samples(root, tables), L.live_samples(root, revised)
+    pd.testing.assert_frame_equal(got, want)  # read from the version's own product
+    assert not L.live_items(root, revised)["reason"].any()
+    lost = L.live_samples(root, revised, tmp_path)  # the product is not in the fetch
+    assert set(lost["kind"]) == {"strict"}
+    reason = L.live_items(root, revised, tmp_path).set_index("item_id")["reason"]
+    assert reason[m.item_id].startswith("no published probability: 1 Day")
+
+
+def test_an_extra_first_forecast_after_a_magnitude_revision(live, tmp_path):
+    day = 86_400_000
+    m = next(i for i in live[1] if i.item_id.endswith("@live-matched"))
+
+    def issue(folder: str, days: float, mag: float) -> str:
+        shock = m.mainshock.model_copy(update={"mag": mag})
+        cut = shock.origin_ms + int(days * day)
+        d = tmp_path / folder / str(cut)
+        d.mkdir(parents=True)
+        it = m.model_copy(update={"mainshock": shock, "issue_ms": cut})
+        (d / "items.jsonl").write_text(it.model_dump_json() + "\n")
+        (d / "NOTICE.txt").write_text("x")
+        return f"{folder}/{cut}"
+
+    for t in (0.01, 1.0, 3.0, 7.0):
+        issue("a", t, 5.6)
+    extra = issue("a", 10.0, 5.3)
+    issue("a", 14.0, 5.3)  # a target day after the revision counts
+    issue("b", 10.0, 5.3)  # a first version that came late is no extra
+    issue("c", 0.01, 5.6)
+    issue("c", 3.2, 5.3)  # restarted, but it fills day 3's empty slot
+    assert L.extra_issues(tmp_path) == {extra: "extra: mainshock revised from M5.6 to M5.3"}
 
 
 def test_nothing_released_yet_keeps_the_report_running(tmp_path, monkeypatch):
@@ -134,7 +175,10 @@ def test_nothing_released_yet_keeps_the_report_running(tmp_path, monkeypatch):
 
 def test_every_live_item_is_listed_with_its_status(live):
     root, _ = live
-    rows = {r["item_id"]: r for r in L.live_items(root).to_dict("records")}
+    rows = {
+        r["item_id"]: r
+        for r in L.live_items(root, load_tables(Path("data/processed") / SNAP)).to_dict("records")
+    }
     m = next(r for i, r in rows.items() if i.endswith("@live-matched"))
     assert m["on_time"] and m["released"] and m["missed_budget"] == 1 and m["answers"] == 4
     assert m["failed"] == 0 and m["after_model_change"] == 2  # gpt-6.1-sol's two answers
@@ -215,7 +259,8 @@ def test_scheduled_versions_never_issued_are_listed(tmp_path):
 def _rows(model, sid, kind="matched", on_time=True, origin=10, d=-0.1, mag=5.5):
     return {"model": model, "effort": "high", "variant": "v3A", "status": "ok", "sample": 0,
             "sequence_id": sid, "item_id": f"{sid}@{kind}", "window": "day", "kind": kind,
-            "on_time": on_time, "origin_ms": origin, "mag": mag, "elapsed_days": 2.0, "d5": d,
+            "on_time": on_time, "extra": False, "origin_ms": origin, "mag": mag,
+            "elapsed_days": 2.0, "d5": d,
             "tier": "primary" if mag >= 5 else "secondary", "table_sequence_id": sid,
             "worst_base_d5": 1.0, **{f"base_d5_{b}": 0.5 for b in BASELINES}}  # fmt: skip
 
@@ -269,6 +314,14 @@ def test_test_b_joins_its_two_parts_and_s2_s5_use_the_live_items(monkeypatch):
     s5 = [r for r in recs if r["hypothesis"] == "S5"]
     assert {r["model"] for r in s5} == {"claude-opus-5-5", "gpt-6.1-sol"} and len(s5) == 6
     assert {r["sequences"] for r in s5} == {6}
+    assert "B with extra forecasts" not in t  # no such forecast, no added row
+    more = live[(live["sequence_id"] == "p0")].assign(extra=True, d5=9.0)
+    more["item_id"] += "#extra"
+    recs2 = C.live_report(retro, pd.concat([live, more]), seqs, elapsed, start, None, keep)
+    x = {r["hypothesis"]: r for r in recs2.to_dict("records")}
+    assert x["B with extra forecasts"]["mean"] > x["B"]["mean"] == t["B"]["mean"]
+    s5x = [r["mean"] for r in recs2.to_dict("records") if r["hypothesis"] == "S5"]
+    assert s5x == pytest.approx([r["mean"] for r in s5])
     late = live.assign(on_time=live["kind"] == "matched")  # every strict answer sealed late
     recs = C.live_report(retro, late, seqs, elapsed, start, None).to_dict("records")
     assert not [r for r in recs if r["hypothesis"] == "S5"]

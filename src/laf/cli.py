@@ -867,7 +867,7 @@ def main(argv: list[str] | None = None) -> None:
             from laf.confirmatory import INFORMATIVE_P
             from laf.live_scores import live_informative
 
-            ls = live_samples(a.live, tables)
+            ls = live_samples(a.live, tables, a.data_dir)
             # the informative rule on prospective sequences reads their sealed baselines
             keep_all = keep | live_informative(a.live, INFORMATIVE_P)
             lv = live_report(samples, ls, tables["sequences"], elapsed, start, stop_ms(), keep_all)
@@ -885,7 +885,7 @@ def main(argv: list[str] | None = None) -> None:
                                index=False, lineterminator="\n")  # fmt: skip
             print(lv.round(3).to_string(index=False))
             listing = Path("results") / f"live_items_{a.snapshot}.csv"
-            live_items(a.live).to_csv(listing, index=False, lineterminator="\n")
+            live_items(a.live, tables, a.data_dir).to_csv(listing, index=False, lineterminator="\n")
             missed = Path("results") / f"live_missed_{a.snapshot}.csv"
             unissued(a.live, tables, start).to_csv(missed, index=False, lineterminator="\n")
             print(f"-> {path}, {listing} (every live item: on time, failed, missed), {missed} "
@@ -1065,13 +1065,13 @@ def main(argv: list[str] | None = None) -> None:
             from laf.confirmatory import INFORMATIVE_P
             from laf.live_scores import live_informative
 
-            ls = live_samples(a.live, lt)
+            ls = live_samples(a.live, lt, a.data_dir)
             keep_all = keep | live_informative(a.live, INFORMATIVE_P)
             lv = live_report(samples, ls, tables["sequences"], elapsed, start, None, keep_all)
             path = Path("results") / f"confirmatory_dryrun_live_{a.snapshot}.csv"
             lv.to_csv(path, index=False, lineterminator="\n")
             print(lv.round(3).to_string(index=False))
-            print(live_items(a.live).to_string(index=False))
+            print(live_items(a.live, lt, a.data_dir).to_string(index=False))
             print(unissued(a.live, tables, start).to_string(index=False))  # never issued
             print(f"-> {path} (rehearsal: synthetic answers, development data)")
             from laf.confirmatory import b_parts

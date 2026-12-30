@@ -16,14 +16,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from pydantic import ValidationError
 
 from laf.catalog import count_in_window
 from laf.d2 import BASELINES, CONTROL_P
 from laf.items import Item
-from laf.oaf import Circle
+from laf.oaf import Circle, parse_forecast_lenient
 from laf.schemas import fields, stated_p5, validate
 from laf.scoring import P_CLIP, log_score_binary
 from laf.splits import require_outcomes
+from laf.usgs import read_raw
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -88,36 +90,84 @@ def _sp(p: float | None, event: bool) -> float:
     return float("nan") if p is None or p != p else log_score_binary(float(p), event)
 
 
-def _p_official(bins: pd.DataFrame, sequence_id: str, cutoff_ms: int, window: str):
-    """The matched official version's published probability of at least one M>=5 earthquake."""
-    b = bins[(bins["sequence_id"] == sequence_id) & (bins["info_cutoff_ms"] == cutoff_ms)
+def _p_official(bins: pd.DataFrame, item: Item, window: str, data_dir: Path, update_ms: int):
+    """The matched official version's published probability of at least one M>=5 earthquake.
+    The event check was applied when the issue was built (reading 2.2, docs/deviations.md
+    2026-12-23T00:31Z): a version it rejects later, so absent from `bins`, is read from its own
+    product in the fresh fetch. None if that cannot be read."""
+    b = bins[(bins["sequence_id"] == item.sequence_id) & (bins["info_cutoff_ms"] == item.issue_ms)
              & (bins["window"] == window) & (bins["magnitude"] == 5.0)]  # fmt: skip
-    return float(b["probability"].iloc[0]) if len(b) else None
+    if len(b):
+        return float(b["probability"].iloc[0])
+    try:
+        raw = read_raw(data_dir, f"raw/oaf/{item.sequence_id}/{update_ms}.json")
+        f, _ = parse_forecast_lenient(raw)
+    except (FileNotFoundError, ValidationError):
+        return None
+    if f.info_cutoff_ms != item.issue_ms:
+        return None  # not the version the item was built from
+    return next((b.probability for w in f.forecast if w.label == window
+                 for b in w.bins if b.magnitude == 5.0), None)  # fmt: skip
 
 
-COLUMNS = ("item_id", "window", "sequence_id", "table_sequence_id", "kind", "on_time", "part",
-           "origin_ms", "mag", "tier", "elapsed_days", "worst_base_d5", "worst_case_d5",
+def _items(d: Path) -> list[Item]:
+    lines = (d / "items.jsonl").read_text(encoding="utf-8").split("\n")
+    return [Item.model_validate_json(x) for x in lines if x.strip()]
+
+
+def extra_issues(live: Path) -> dict[str, str]:
+    """Released issues made only because a magnitude revision made earlier versions invalid,
+    with the reason (docs/deviations.md 2026-12-30T11:18Z): the ADR 0004 schedule over the
+    sequence's own issues does not pick them, and an earlier issue had another magnitude. They
+    are listed and left out of test B, S2 to S4 and S5. Reads no answer and no outcome."""
+    from laf.tables import select_issue_times
+
+    groups: dict[str, list[tuple[int, float, str]]] = {}
+    for d in released(live):
+        inclusion = d.parent / "inclusion.json"
+        inc = json.loads(inclusion.read_text(encoding="utf-8")) if inclusion.exists() else {}
+        for it in _items(d):
+            if it.item_id.endswith("@live-matched"):
+                # from the issue's own origin time, which a later revision may shift
+                row = (it.issue_ms - it.mainshock.origin_ms, it.mainshock.mag,
+                       d.relative_to(live).as_posix())  # fmt: skip
+                groups.setdefault(inc.get("key") or d.parent.name, []).append(row)
+    out = {}
+    for issues in groups.values():
+        issues.sort()
+        picked = {p.issue_ms for p in select_issue_times(0, [t for t, _, _ in issues])}
+        for i, (t, mag, rel) in enumerate(issues):
+            other = next((m for _, m, _ in issues[:i] if m != mag), None)
+            if t not in picked and other is not None:
+                out[rel] = f"extra: mainshock revised from M{other:g} to M{mag:g}"
+    return out
+
+
+COLUMNS = ("item_id", "window", "sequence_id", "table_sequence_id", "kind", "on_time", "extra",
+           "part", "origin_ms", "mag", "tier", "elapsed_days", "worst_base_d5", "worst_case_d5",
            "m5_event", *(f"base_d5_{b}" for b in (*BASELINES, "constant")), "model", "effort",
            "variant", "sample", "status", "valid5", "d5")  # fmt: skip
 
 
-def live_samples(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def live_samples(
+    live: Path, tables: dict[str, pd.DataFrame], data_dir: Path = Path("data")
+) -> pd.DataFrame:
     """One row per released live answer and window, on the outcome snapshot `tables` (the
     columns are kept when nothing is released yet). Item IDs repeat across a sequence's issues
     (`<sequence>@live-matched`), so each row's `item_id` adds the issue's OAF update time.
     `tier` is the sequence's first-detection decision (`<sequence>/inclusion.json`, prereg v2
-    section 4). A window counts only once it closed at least 21 days before its sequence's
-    catalog end in the snapshot, the batch rule (`analysis.PRIMARY_SETTLING_DAYS`)."""
+    section 4); `extra` marks an issue of `extra_issues`. A window counts only once it
+    closed at least 21 days before its sequence's catalog end in the snapshot, the
+    batch rule (`analysis.PRIMARY_SETTLING_DAYS`)."""
     from laf.analysis import PRIMARY_SETTLING_DAYS
 
     cat, bins = tables["catalog"], tables["forecast_bins"]
     catalog_end = tables["sequences"].set_index("sequence_id")["catalog_end_ms"]
     settle_ms = PRIMARY_SETTLING_DAYS * 86_400_000
     rows = []
-    changes = model_changes(live)
+    changes, extras = model_changes(live), extra_issues(live)
     for d in released(live):
-        lines = (d / "items.jsonl").read_text(encoding="utf-8").split("\n")
-        items = [Item.model_validate_json(x) for x in lines if x.strip()]
+        items = _items(d)
         require_outcomes({i.sequence_id for i in items})  # the second gate (laf.splits)
         if not (d / "baselines.jsonl").exists():
             continue  # a pipeline failure: no registered penalty pool; listed by `live_items`
@@ -149,9 +199,9 @@ def live_samples(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
                 event = count_in_window(own, circle, w.start_ms, w.end_ms, 5.0) >= 1
                 ls = {b: _sp(base.get((b, it.item_id, w.label)), event) for b in BASELINES}
                 if kind == "matched":
-                    p_off = _p_official(bins, it.sequence_id, it.issue_ms, w.label)
+                    p_off = _p_official(bins, it, w.label, data_dir, int(d.name))
                     if p_off is None:
-                        continue  # no published probability to score against
+                        continue  # no published probability: listed by `live_items`
                     ls["official"] = off = _sp(p_off, event)
                 else:  # strict windows: no official forecast, scores relative to 0, so an
                     off = 0.0  # invalid answer scores log 2 itself, a probability of one half
@@ -165,6 +215,7 @@ def live_samples(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
                     "sequence_id": inc.get("key") or it.sequence_id,
                     "table_sequence_id": it.sequence_id,  # the ID in the outcome tables
                     "kind": kind, "on_time": on_time, "part": "prospective",
+                    "extra": d.relative_to(live).as_posix() in extras,
                     "origin_ms": it.mainshock.origin_ms, "mag": it.mainshock.mag, "tier": tier,
                     "elapsed_days": it.elapsed_days, "worst_base_d5": worst - off,
                     "worst_case_d5": -np.log(P_CLIP) - off, "m5_event": event,
@@ -204,12 +255,16 @@ def live_informative(live: Path, threshold: float) -> set[str]:
     return {k for k, (_, p) in first.items() if p >= threshold}
 
 
-def live_items(live: Path) -> pd.DataFrame:
+def live_items(
+    live: Path, tables: dict[str, pd.DataFrame], data_dir: Path = Path("data")
+) -> pd.DataFrame:
     """Every published live item with its on-time status and its answers: delivered (valid or
     invalid), failed (transport), missed (budget) and, of the delivered, those left out after a
-    model change, as the prereg lists late, missed and failed items."""
+    model change, as the prereg lists late, missed and failed items. `reason` says why an item
+    is left out of the tests although it was answered: an extra issue (`extra_issues`), or a
+    matched item with windows whose published probability cannot be read."""
     rows = []
-    changes = model_changes(live)
+    changes, extras = model_changes(live), extra_issues(live)
     for seal_path in sorted(live.glob("*/*/answers.seal.json")):
         d = seal_path.parent
         seal = json.loads(seal_path.read_text(encoding="utf-8"))
@@ -217,10 +272,17 @@ def live_items(live: Path) -> pd.DataFrame:
         receipt_ms = json.loads(receipt.read_text(encoding="utf-8"))["receipt_ms"] if (
             receipt.exists()) else None  # fmt: skip
         calls = _jsonl(d / "calls.jsonl")  # empty until released
+        rel = d.relative_to(live).as_posix()
+        lost = {
+            it.item_id: [w.label for w in it.windows if _p_official(
+                tables["forecast_bins"], it, w.label, data_dir, int(d.name)) is None]
+            for it in (_items(d) if (d / "NOTICE.txt").exists() else [])
+            if it.item_id.endswith("@live-matched")
+        }  # fmt: skip
         for item_id, v in seal["items"].items():
             mine = [c for c in calls if c["item_id"] == item_id]
             rows.append({
-                "issue": d.relative_to(live).as_posix(), "item_id": item_id,
+                "issue": rel, "item_id": item_id,
                 "first_window_ms": v["first_window_ms"], "receipt_ms": receipt_ms,
                 "on_time": receipt_ms is not None and receipt_ms < v["first_window_ms"],
                 "released": (d / "NOTICE.txt").exists(),
@@ -231,6 +293,11 @@ def live_items(live: Path) -> pd.DataFrame:
                 "after_model_change": sum(
                     _delivered(c) and _after_change(c, seal["sealed_ms"], changes) for c in mine
                 ),
+                "reason": "; ".join(filter(None, [
+                    extras.get(rel, ""),
+                    "no published probability: " + ", ".join(lost[item_id])
+                    if lost.get(item_id) else "",
+                ])),
             })  # fmt: skip
     return pd.DataFrame(rows)
 
