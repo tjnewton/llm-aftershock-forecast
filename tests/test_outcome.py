@@ -109,6 +109,24 @@ def test_frozen_forecast_inputs_with_fresh_outcomes(tmp_path, monkeypatch):
         outcome.write(tmp_path, "OUT", t, lines)
 
 
+def test_an_included_sequence_is_never_retrospective(tmp_path, monkeypatch):
+    from laf.live_scores import included_ids
+
+    monkeypatch.setattr(splits, "unsealed", lambda: True)
+    _frozen(tmp_path, "F")
+    _fresh(tmp_path, "N")
+    for folder, rec in (("alias", {"key": "s1", "tier": "primary"}), ("no", {"tier": None})):
+        (tmp_path / "live" / folder).mkdir(parents=True)
+        (tmp_path / "live" / folder / "inclusion.json").write_text(json.dumps(rec))
+    ids = included_ids(tmp_path / "live")
+    assert ids == {"alias", "s1"}
+    t, lines, _ = outcome.assemble(
+        tmp_path, ["F"], "N", L, manifests=(_no_manifest(tmp_path),), unlisted=True, included=ids
+    )  # s1's origin was revised to before L after its inclusion
+    assert not lines and t["observed_counts"].empty
+    assert t["issue_times"]["issue_id"].tolist() == ["s1@9", "s2@9", "s3@9"]  # all fresh
+
+
 def test_counts_stay_sealed_before_the_gate(tmp_path, monkeypatch):
     monkeypatch.setattr(splits, "unsealed", lambda: False)
     _frozen(tmp_path, "F")

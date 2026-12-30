@@ -48,9 +48,22 @@ def live_start_ms(live: Path) -> int | None:
 
 
 def _delivered(call: dict) -> bool:
-    """The provider returned an answer, valid or not; a call with an error or without a reported
-    model is a pipeline or transport failure."""
-    return not call.get("error") and call.get("model_reported") is not None
+    """The provider returned an answer, valid or not; a call with an error, without a reported
+    model, or whose OpenAI response has the status `failed` (reading 2.6, docs/deviations.md
+    2026-12-23T00:31Z) is a pipeline or transport failure."""
+    return (not call.get("error") and call.get("model_reported") is not None
+            and call.get("status") != "failed")  # fmt: skip
+
+
+def included_ids(live: Path) -> set[str]:
+    """Every ID of the sequences with an inclusion record (folder and tracking key): they belong
+    to the prospective part and to no other (reading 2.5, docs/deviations.md 2026-12-23T00:31Z)."""
+    out: set[str] = set()
+    for p in live.glob("*/inclusion.json"):
+        inc = json.loads(p.read_text(encoding="utf-8"))
+        if inc.get("tier"):
+            out |= {p.parent.name, inc.get("key") or p.parent.name}
+    return out
 
 
 def model_changes(live: Path) -> dict[str, int]:
@@ -156,7 +169,9 @@ def live_samples(
     columns are kept when nothing is released yet). Item IDs repeat across a sequence's issues
     (`<sequence>@live-matched`), so each row's `item_id` adds the issue's OAF update time.
     `tier` is the sequence's first-detection decision (`<sequence>/inclusion.json`, prereg v2
-    section 4); `extra` marks an issue of `extra_issues`. A window counts only once it
+    section 4) and `origin_ms` the origin published with it (reading 2.5); `extra` marks an
+    issue of `extra_issues`. An issue without a baselines record keeps its matched item, with
+    no baseline scores, and not its strict one (reading 2.1). A window counts only once it
     closed at least 21 days before its sequence's catalog end in the snapshot, the
     batch rule (`analysis.PRIMARY_SETTLING_DAYS`)."""
     from laf.analysis import PRIMARY_SETTLING_DAYS
@@ -169,8 +184,6 @@ def live_samples(
     for d in released(live):
         items = _items(d)
         require_outcomes({i.sequence_id for i in items})  # the second gate (laf.splits)
-        if not (d / "baselines.jsonl").exists():
-            continue  # a pipeline failure: no registered penalty pool; listed by `live_items`
         seal = json.loads((d / "answers.seal.json").read_text(encoding="utf-8"))
         receipt = d / "receipt.json"
         receipt_ms = json.loads(receipt.read_text(encoding="utf-8"))["receipt_ms"] if (
@@ -216,7 +229,8 @@ def live_samples(
                     "table_sequence_id": it.sequence_id,  # the ID in the outcome tables
                     "kind": kind, "on_time": on_time, "part": "prospective",
                     "extra": d.relative_to(live).as_posix() in extras,
-                    "origin_ms": it.mainshock.origin_ms, "mag": it.mainshock.mag, "tier": tier,
+                    "origin_ms": inc.get("time_ms", it.mainshock.origin_ms),
+                    "mag": it.mainshock.mag, "tier": tier,
                     "elapsed_days": it.elapsed_days, "worst_base_d5": worst - off,
                     "worst_case_d5": -np.log(P_CLIP) - off, "m5_event": event,
                     **{f"base_d5_{b}": ls[b] - off for b in BASELINES},
@@ -261,8 +275,9 @@ def live_items(
     """Every published live item with its on-time status and its answers: delivered (valid or
     invalid), failed (transport), missed (budget) and, of the delivered, those left out after a
     model change, as the prereg lists late, missed and failed items. `reason` says why an item
-    is left out of the tests although it was answered: an extra issue (`extra_issues`), or a
-    matched item with windows whose published probability cannot be read."""
+    is left out of the tests although it was answered: an extra issue (`extra_issues`), a
+    matched item with windows whose published probability cannot be read, or, for the tests
+    against the baselines only, an issue without its baselines record."""
     rows = []
     changes, extras = model_changes(live), extra_issues(live)
     for seal_path in sorted(live.glob("*/*/answers.seal.json")):
@@ -273,6 +288,7 @@ def live_items(
             receipt.exists()) else None  # fmt: skip
         calls = _jsonl(d / "calls.jsonl")  # empty until released
         rel = d.relative_to(live).as_posix()
+        has_base = (d / "baselines.jsonl").exists() or not (d / "NOTICE.txt").exists()
         lost = {
             it.item_id: [w.label for w in it.windows if _p_official(
                 tables["forecast_bins"], it, w.label, data_dir, int(d.name)) is None]
@@ -286,7 +302,7 @@ def live_items(
                 "first_window_ms": v["first_window_ms"], "receipt_ms": receipt_ms,
                 "on_time": receipt_ms is not None and receipt_ms < v["first_window_ms"],
                 "released": (d / "NOTICE.txt").exists(),
-                "baselines": (d / "baselines.jsonl").exists() or not (d / "NOTICE.txt").exists(),
+                "baselines": has_base,
                 "missed_budget": sum(bool(c.get("missed")) for c in mine),
                 "failed": sum(not c.get("missed") and not _delivered(c) for c in mine),
                 "answers": sum(_delivered(c) for c in mine),
@@ -297,6 +313,8 @@ def live_items(
                     extras.get(rel, ""),
                     "no published probability: " + ", ".join(lost[item_id])
                     if lost.get(item_id) else "",
+                    "" if has_base else "no baselines record: not in " + (
+                        "S3 and S4" if item_id.endswith("@live-matched") else "S5"),
                 ])),
             })  # fmt: skip
     return pd.DataFrame(rows)
@@ -323,8 +341,8 @@ def unissued(live: Path, tables: dict[str, pd.DataFrame], start_ms: int | None) 
     for key, (folders, inc) in groups.items():
         sid = next((f for f in (key, *folders) if f in origin.index), None)
         o = int(origin[sid]) if sid else inc.get("time_ms")
-        if start_ms is None or o is None or o < start_ms:
-            continue  # not prospective
+        if start_ms is None or o is None or inc.get("time_ms", o) < start_ms:
+            continue  # not prospective, by the origin at first detection (reading 2.5)
         if sid is None:  # fetch every included sequence (`laf outcome-config`)
             lost = {"sequence_id": key, "reason": "not in the outcome snapshot"}
             rows.append(dict.fromkeys(cols) | lost)

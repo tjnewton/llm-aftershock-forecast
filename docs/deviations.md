@@ -376,3 +376,20 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     forecast that came late, or one after a revision that fills an empty target day, counts.
   - The invalid-answer rates and the on-time table still cover every released issue.
   Effect: none on any number so far; nothing prospective has been scored.
+- 2026-12-30T22:21Z. Code for readings 2.1, 2.5 and 2.6 (entry of 2026-12-23T00:31Z), in
+  `laf.live_scores`, `laf.outcome`, `laf.openai_runner` and `laf.cli`. Written and tested on
+  development data and synthetic issues; no live answer, score or outcome was read.
+  - Reading 2.1: a released issue without a baselines record keeps its matched item on the
+    primary score, so it counts in test B if it is on time. It has no cell in S3 and S4, and its
+    strict item is not scored. `live_items_*.csv` lists both items with that reason.
+  - Reading 2.5: the origin in the sequence's inclusion record decides whether it lies in [L, S],
+    in the tests and in the list of missed issues. The outcome snapshot takes every sequence
+    with an inclusion record from the fresh fetch and never from a frozen snapshot, so such a
+    sequence cannot also be in the retrospective part. Sequences are matched by the IDs on the
+    live branch (folder name and tracking key).
+  - Reading 2.6: an OpenAI response with the status `failed` is a transport error. In a batch it
+    is recorded as an error with its token usage, and `--retry` sends it again; in the live arm
+    it is listed as failed and not scored. None exists in the eleven batches collected so far
+    (entry of 2026-12-27T20:00Z).
+  Effect: none on any number so far; nothing confirmatory has been scored. The live service is not
+  changed.

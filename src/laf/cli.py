@@ -1426,7 +1426,7 @@ def main(argv: list[str] | None = None) -> None:
 
         print(f"{config(a.configs, a.live, a.out)} sequences -> {a.out}")
     elif a.cmd == "outcome-snapshot":
-        from laf.live_scores import live_start_ms
+        from laf.live_scores import included_ids, live_start_ms
         from laf.outcome import assemble, check_committed, write
         from laf.splits import unsealed
 
@@ -1436,7 +1436,8 @@ def main(argv: list[str] | None = None) -> None:
         start = live_start_ms(a.live) if a.live else None
         if a.live and start is None:
             raise SystemExit(f"{a.live}: no start.json (L, written by the paid detector)")
-        tables, lines, notes = assemble(a.data_dir, a.frozen, a.fresh, start)
+        included = included_ids(a.live) if a.live else set()
+        tables, lines, notes = assemble(a.data_dir, a.frozen, a.fresh, start, included=included)
         print("\n".join(notes))
         print(f"-> {write(a.data_dir, a.out, tables, lines)}")
     elif a.cmd == "freeze-manifest":

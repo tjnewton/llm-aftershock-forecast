@@ -15,6 +15,7 @@ sequence); `laf outcome-snapshot` assembles the directory.
 
 import json
 import tomllib
+from collections.abc import Collection
 from pathlib import Path
 
 import pandas as pd
@@ -98,9 +99,11 @@ def _check_frozen(proc: Path, snapshot: str, manifests: tuple[Path, ...]) -> Pat
 def assemble(
     data_dir: Path, frozen: list[str], fresh: str, live_start: int | None,
     manifests: tuple[Path, ...] = (MANIFEST, SUPPLEMENTARY_MANIFEST), unlisted: bool = False,
+    included: Collection[str] = (),
 ) -> tuple[dict[str, pd.DataFrame], list[str], list[str]]:  # fmt: skip
     """(tables, item lines, notes) of the outcome snapshot. `live_start` is L; without it every
-    frozen sequence counts as retrospective."""
+    frozen sequence counts as retrospective. `included` are the sequences with an inclusion
+    record (`live_scores.included_ids`): prospective whatever a revised origin says."""
     from laf.analysis import load_tables
     from laf.catalog import count_in_window, haversine_km
     from laf.oaf import Circle
@@ -124,6 +127,7 @@ def assemble(
         s = t["sequences"]
         keep = set(s["sequence_id"] if live_start is None else s.loc[s["origin_ms"] < live_start,
                                                                      "sequence_id"])  # fmt: skip
+        keep -= set(included)
         if clash := sorted(keep & set(owner)):
             raise SystemExit(f"{snap}: sequences also in {owner[clash[0]]}: {', '.join(clash)}")
         owner |= dict.fromkeys(keep, snap)
