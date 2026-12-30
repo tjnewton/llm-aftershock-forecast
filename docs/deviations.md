@@ -339,3 +339,27 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     case of a minimum above 5 (the audit's part 6) does not occur. All 3,317 rows of the
     forecast tables took the date rule; no matched official version revealed a minimum. The
     retrospective refit therefore used the same rule as the live one (2.8).
+- 2026-12-30T11:18Z. Live arm, a second "first" forecast after a magnitude revision (section 4's
+  issue times; section 6, test B and S5). The live sequence us7000u76p had its forecasts for the
+  first version, day 1, day 3 and day 7. USGS then revised its mainshock from M5.6 to M5.3 (its
+  catalog: 2026-12-27T23:14Z). The event check rejects an official version whose mainshock
+  magnitude is more than 0.25 from the catalog's (`oaf.py:207-208`), so the earlier versions
+  stopped counting as valid, and at the next new version (2026-12-28T22:38Z, day 10) the detector
+  took that one for the first valid version and issued a forecast. Its push receipt is 1,036 s
+  before its matched window opens, so it is on time. The cause is inferred from the detector's
+  log (M5.6 at the earlier detections, M5.3 at this one) and the code; the version files were not
+  opened. The service did what is frozen. The protocol applies the schedule "in real time" and
+  does not say what happens when a version's validity changes later; reading 2.2 of the entry of
+  2026-12-23T00:31Z keeps the earlier forecasts but does not mention an extra one.
+  - Decided by Tyler (2026-12-30T11:18Z): "A", on this option: "the extra forecast does not count
+    in test B or in the test on our own windows (S5). It is listed with its reason, and one added
+    row shows test B with it included. This carries reading 2.2 through: the first version stays
+    the one of 12-18, and day 10 is no target." The other option was to count it like any other
+    forecast, as the frozen code would. The choice was made knowing that the forecast is on time,
+    so it leaves out one that would otherwise count; no answer, score or outcome was looked at.
+  - The rule holds for every later case of the same kind: a sequence's second forecast for a
+    slot it already has one for, issued because a magnitude revision made the earlier version
+    invalid. S2 to S4, which are computed on the same live items, follow test B.
+  - Effect: one of the 36 live issues so far is affected, and no other sequence has two
+    forecasts for one slot. The code is written on development data with the code for 2.2, before
+    unsealing, and gets its own entry. The live service is not changed.
