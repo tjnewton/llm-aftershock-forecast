@@ -393,3 +393,22 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     (entry of 2026-12-27T20:00Z).
   Effect: none on any number so far; nothing confirmatory has been scored. The live service is not
   changed.
+- 2026-12-30T22:46Z. Six of the eight pieces listed as "promised, not built yet" in the entry of
+  2026-12-23T00:31Z. Written and tested on development data and synthetic issues; no live answer,
+  score or outcome was read. The attrition of sequences and cells, and the sensitivity and scoring
+  tables for test B's prospective answers, are still to be built.
+  - Test B's row carries the trimmed mean, the median and the hierarchical model on its two-part
+    set (section 6), without a verdict.
+  - Invalid answers by stratum and by whether an M>=5 earthquake occurred are also counted for the
+    prospective answers of B and S2 (section 7), over those tests' own cells.
+  - The rates of the two probability warnings (section 7) stand beside the invalid rates. Their
+    denominator is the valid answers, because only a valid answer is checked for them.
+  - The on-time share by slot (section 5; reading 13 of ADR 0019) covers the released matched
+    items: primary sequences, and beside them all sequences. A version rejected after its issue
+    keeps its slot, and an extra forecast (entry of 2026-12-30T11:18Z) has a row of its own.
+  - The fetch accepts a sequence whose preferred ComCat ID changed if the event document lists
+    the old ID among its associated IDs (section 4); the tables keep the old ID throughout.
+  - `laf probe` refuses any mainshock that is not development data (decision 49), before and
+    after unsealing.
+  Effect: none on any number so far; nothing confirmatory has been scored. The live service is not
+  changed.

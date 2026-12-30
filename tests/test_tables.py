@@ -3,11 +3,12 @@ import shutil
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from laf.generic_rj import REFERENCE_REL
 from laf.registry import Sequence
 from laf.tables import DAY_MS, add_months, build_tables, select_issue_times
-from laf.usgs import store
+from laf.usgs import fetch_sequence, store
 
 GOLDEN = Path(__file__).parent / "golden"
 ORIGIN = 1791568566036  # Panama mainshock, ms
@@ -113,6 +114,33 @@ def test_build_tables_from_golden_snapshot(tmp_path: Path):
 
     cat = t["catalog"]
     assert cat["t_days"].min() == 0.0 and (cat["sequence_id"] == "us6000u18k").all()
+
+
+def test_a_changed_preferred_id_is_the_same_sequence(tmp_path: Path):
+    """Fetched and built under its first ID while ComCat now prefers another one."""
+    import gzip
+
+    data = _mini_snapshot(tmp_path)
+    seq = Sequence(id="us6000u18k", name="Panama", role="test-post", catalog_min_mag=3.0)
+    snap = data / "raw/snapshots/20261019T0000Z"
+    want = build_tables(data, "20261019T0000Z", [seq])
+    path = snap / "event/us6000u18k.geojson.gz"
+    event = json.loads(gzip.decompress(path.read_bytes()))
+    event["id"] = "pa2026new"
+    event["properties"]["ids"] = ",pa2026new,us6000u18k,"
+    path.write_bytes(gzip.compress(json.dumps(event).encode()))
+    csv = snap / "catalog/us6000u18k.csv"
+    csv.write_bytes(csv.read_bytes().replace(b",us6000u18k,", b",pa2026new,"))
+    assert b"pa2026new" in csv.read_bytes()
+    fetch = {"now_ms": 0, "get": lambda url: pytest.fail(f"fetched {url}")}  # all files stored
+    assert fetch_sequence(data, "20261019T0000Z", "us6000u18k", 3.0, **fetch) == []
+    got = build_tables(data, "20261019T0000Z", [seq])
+    for name in want:
+        pd.testing.assert_frame_equal(got[name], want[name])
+    event["properties"]["ids"] = ",pa2026new,"
+    path.write_bytes(gzip.compress(json.dumps(event).encode()))
+    with pytest.raises(ValueError, match="document has id"):
+        fetch_sequence(data, "20261019T0000Z", "us6000u18k", 3.0, **fetch)
 
 
 def test_issue_times_carry_their_scoring_circle(tmp_path: Path):

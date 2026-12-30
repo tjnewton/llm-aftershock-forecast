@@ -13,6 +13,7 @@ from laf.catalog import haversine_km
 from laf.prompts import PROMPT_DIR, schema
 from laf.providers import MODELS, anthropic_params, call_anthropic
 from laf.runner import check_budget
+from laf.splits import development_ids
 
 DAY_MS = 86_400_000
 K = 3
@@ -62,13 +63,16 @@ def baseline(seq: dict, generic_median_30d: int) -> dict:
 
 
 def run_probe(client, sequences: pd.DataFrame, out: Path, estimate_usd: float = 1.0) -> int:
-    check_budget(estimate_usd)
-    out.mkdir(parents=True, exist_ok=False)  # before any paid call
     seqs = [
         s
         for s in sequences.to_dict("records")
         if s["role"] != "dev" and s["sequence_id"] not in EXCLUDED
     ]
+    if sealed := sorted({s["sequence_id"] for s in seqs} - development_ids()):
+        raise SystemExit("no recall probe on confirmatory mainshocks (prereg v2 decision 49): "
+                         f"{', '.join(sealed)}")  # fmt: skip
+    check_budget(estimate_usd)
+    out.mkdir(parents=True, exist_ok=False)  # before any paid call
     jobs = []
     for s in seqs:
         user = render_probe(s)

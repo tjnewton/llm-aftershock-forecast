@@ -755,7 +755,15 @@ def live_report(
     b_retro, b_pro = retro, pro[pro["model"] == B_MODEL]
     rows = [
         {"model": B_MODEL}
-        | test("B", both, parts.reindex(sequence_effects(both).index).to_numpy()),
+        | test("B", both, parts.reindex(sequence_effects(both).index).to_numpy())
+        # the robust summaries on the two-part set, without a verdict (prereg v2 section 6)
+        | (
+            robust(sequence_effects(both).to_numpy())
+            | hierarchical(both)
+            | {"hier_noninferior": None}
+            if len(both)
+            else {}
+        ),
         {"model": B_MODEL} | test("B retrospective part", b_retro),
         {"model": B_MODEL} | test("B prospective part", b_pro),
         {"model": S2_MODEL} | test("S2", pro[pro["model"] == S2_MODEL]),

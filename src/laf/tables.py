@@ -134,6 +134,8 @@ def build_tables(data_dir: Path, snapshot: str, seqs: list[Sequence]) -> dict[st
     hidden = set(sealed([s.id for s in seqs]))  # outcomes not counted (docs/adr/0013)
     for seq in seqs:
         event = json.loads(read_raw(data_dir, f"{snap}/event/{seq.id}.geojson.gz"))
+        # one name for the mainshock everywhere, also after a change of its preferred ID
+        preferred, event["id"] = event["id"], seq.id
         props = event["properties"]
         lon, lat, depth = event["geometry"]["coordinates"]
         origin_ms = int(props["time"])
@@ -212,6 +214,7 @@ def build_tables(data_dir: Path, snapshot: str, seqs: list[Sequence]) -> dict[st
         meta = json.loads(read_raw(data_dir, f"{snap}/catalog/{seq.id}.meta.json"))
         catalog_end_ms = int(meta["catalog_end_ms"])
         cat = read_comcat_csv(read_raw(data_dir, f"{snap}/catalog/{seq.id}.csv"))
+        cat.loc[cat["id"] == preferred, "id"] = seq.id
         cat["sequence_id"] = seq.id
         cat["t_days"] = (cat["time_ms"] - origin_ms) / DAY_MS
         cat["dist_km"] = haversine_km(circle.lat, circle.lon, cat["latitude"], cat["longitude"])
