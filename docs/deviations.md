@@ -393,12 +393,21 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     (entry of 2026-12-27T20:00Z).
   Effect: none on any number so far; nothing confirmatory has been scored. The live service is not
   changed.
-- 2026-12-30T22:46Z. Six of the eight pieces listed as "promised, not built yet" in the entry of
+- 2026-12-30T23:51Z. Six of the eight pieces listed as "promised, not built yet" in the entry of
   2026-12-23T00:31Z. Written and tested on development data and synthetic issues; no live answer,
   score or outcome was read. The attrition of sequences and cells, and the sensitivity and scoring
   tables for test B's prospective answers, are still to be built.
   - Test B's row carries the trimmed mean, the median and the hierarchical model on its two-part
-    set (section 6), without a verdict.
+    set (section 6), without a verdict. Two readings:
+    - The 95% intervals of the trimmed mean and the median resample the retrospective and the
+      prospective part separately, each at its own size, as test B's mean does (section 6:
+      "Test B resamples its retrospective and prospective parts separately"). If a part has
+      fewer than two sequences, all are resampled together, as for the mean. Section 6 says of
+      these two only "with bootstrap intervals". Decided by Tyler (2026-12-30T23:50Z): option
+      A, "The lead changes these intervals to resample each part separately, as the primary test
+      does." The first version of this code resampled all sequences together.
+    - The hierarchical model is fitted to both parts together, without a term for the part: the
+      registered formula has none.
   - Invalid answers by stratum and by whether an M>=5 earthquake occurred are also counted for the
     prospective answers of B and S2 (section 7), over those tests' own cells.
   - The rates of the two probability warnings (section 7) stand beside the invalid rates. Their

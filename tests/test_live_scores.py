@@ -366,8 +366,14 @@ def test_test_b_joins_its_two_parts_and_s2_s5_use_the_live_items(monkeypatch):
     recs = C.live_report(retro, aliased, seqs2, elapsed, start, None, keep2).to_dict("records")
     info = {r["model"]: r["sequences"] for r in recs if r["hypothesis"] == "informative"}
     assert info == {"claude-opus-5-5": 5, "gpt-6.1-sol": 3}
-    robust = C.robust(np.r_[effects, live.iloc[:6]["d5"]])  # on the two-part set
-    assert t["B"]["median"] == pytest.approx(robust["median"])
+    e = pd.Series(
+        np.r_[effects, live.iloc[:6]["d5"]],
+        [f"r{i}" for i in range(6)] + [f"p{i}" for i in range(6)],
+    ).sort_index()
+    robust = C.robust(e.to_numpy(), strata=e.index.str[0].to_numpy())  # each part by itself
+    assert robust["trimmed_lo"] != C.robust(e.to_numpy())["trimmed_lo"]
+    for k, v in robust.items():
+        assert t["B"][k] == pytest.approx(v)
     assert np.isfinite(t["B"]["trimmed_mean"]) and pd.isna(t["B"]["hier_noninferior"])
     assert t["B"]["sequences"] == 12  # 6 retrospective + 6 prospective; late and M4.6 out
     assert t["B retrospective part"]["sequences"] == t["B prospective part"]["sequences"] == 6

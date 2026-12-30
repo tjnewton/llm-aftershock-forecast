@@ -43,6 +43,16 @@ def test_heavy_tail_moves_the_mean_not_the_median():
     assert x.mean() == pytest.approx(1 / 18)
 
 
+def test_robust_intervals_resample_test_bs_parts_separately():
+    x, parts = np.r_[np.zeros(20), np.ones(20)], np.repeat(["r", "p"], 20)
+    by_part, pooled = C.robust(x, strata=parts), C.robust(x)
+    assert by_part["trimmed_mean"] == pooled["trimmed_mean"] == 0.5  # the estimates are the same
+    assert by_part["trimmed_lo"] == by_part["trimmed_hi"] == 0.5  # no spread inside either part
+    assert pooled["trimmed_lo"] < 0.4 and pooled["trimmed_hi"] > 0.6
+    few = np.r_[["p"], np.repeat("r", 39)]  # a part of one sequence: all together, as the mean
+    assert C.robust(x, strata=few) == pooled
+
+
 def test_report_corrects_only_the_co_primary_models():
     rng = np.random.default_rng(1)
     cells = pd.DataFrame({
