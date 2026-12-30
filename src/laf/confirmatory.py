@@ -673,11 +673,13 @@ B_MODEL, S2_MODEL = "claude-opus-5-5", "gpt-6.1-sol"
 def b_parts(
     samples: pd.DataFrame, live: pd.DataFrame, sequences: pd.DataFrame,
     elapsed: dict[str, float], live_start_ms: int, stop_ms: int | None,
+    with_extra: bool = False,
 ) -> dict:  # fmt: skip
     """Test B's cells: the retrospective part (Opus 5.5's clean M>=5 sequences with origin before
     L), the prospective part (included as primary at first detection, origin in [L, S], on-time
     matched items), joined in `both` with each sequence's `parts` label; and the live inputs S2
-    and the contrasts reuse."""
+    and the contrasts reuse. An extra issue (`live_scores.extra_issues`) is left out unless
+    `with_extra`."""
     origin = sequences.set_index("sequence_id")["origin_ms"]
     retro = confirmatory_cells(samples, sequences, elapsed)
     retro = retro[(retro["model"] == B_MODEL)
@@ -688,7 +690,8 @@ def b_parts(
                if live_start_ms <= r["origin_ms"] <= end and r["tier"] == "primary"}  # fmt: skip
     live_elapsed = dict(zip(live["item_id"], live["elapsed_days"], strict=True))
     sets = {m: pro_ids for m in (B_MODEL, S2_MODEL)}
-    matched = live[(live["kind"] == "matched") & live["on_time"]]
+    matched = live[(live["kind"] == "matched") & live["on_time"]
+                   & (with_extra | ~live["extra"].astype(bool))]  # fmt: skip
     pro = confirmatory_cells(matched, sequences, live_elapsed, sets=sets) if len(matched) else (
         retro.iloc[:0])  # fmt: skip
     both = pd.concat([retro.assign(part="retrospective"),
@@ -757,6 +760,10 @@ def live_report(
         {"model": B_MODEL} | test("B prospective part", b_pro),
         {"model": S2_MODEL} | test("S2", pro[pro["model"] == S2_MODEL]),
     ]
+    if live["extra"].any():  # the one added row (docs/deviations.md 2026-12-30T11:18Z)
+        x = b_parts(samples, live, sequences, elapsed, live_start_ms, stop_ms, with_extra=True)
+        st = x["parts"].reindex(sequence_effects(x["both"]).index).to_numpy()
+        rows.append({"model": B_MODEL} | test("B with extra forecasts", x["both"], st))
     # S3 and S4 on each model's full test set: B's two parts for Opus 5.5, S2's for gpt-6.1-sol
     for hyp, ref, kind in CONTRASTS:
         r = confirmatory_cells(samples, sequences, elapsed, reference=ref)
@@ -793,7 +800,8 @@ def live_report(
             idx = sequence_effects(keep).index
             st = idx.map(part_of).to_numpy() if part_of else None
             rows.append({"model": model} | test("informative", keep, st))
-    strict = live[(live["kind"] == "strict") & live["on_time"]]  # sealed before its windows
+    strict = live[(live["kind"] == "strict") & live["on_time"]  # sealed before its windows
+                  & ~live["extra"].astype(bool)]  # fmt: skip
     s5 = contrasts(strict, sequences, live_elapsed, (B_MODEL, S2_MODEL), sets) if len(strict) else (
         pd.DataFrame())  # fmt: skip
     return pd.concat([pd.DataFrame(rows), s5.assign(hypothesis="S5")], ignore_index=True)
