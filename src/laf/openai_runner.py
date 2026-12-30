@@ -347,7 +347,13 @@ def collect(c, name: str) -> int:
     for x in lines:
         row: dict = {"custom_id": x["custom_id"], "model": model[x["custom_id"]]}
         resp = x.get("response") or {}
-        if resp.get("status_code") == 200 and not x.get("error"):
+        ok = resp.get("status_code") == 200 and not x.get("error")
+        if ok and resp["body"].get("status") == "failed":
+            # an error without an answer: a transport error, sent again under prereg v2 section 7
+            # (reading 2.6, docs/deviations.md 2026-12-23T00:31Z); its usage stays billed
+            body = resp["body"]
+            row |= {"result": "errored", "error": body.get("error"), "usage": body.get("usage")}
+        elif ok:
             row |= {"result": "succeeded", **_record(resp["body"])}
         else:
             row |= {"result": "errored", "error": x.get("error") or resp.get("body")}

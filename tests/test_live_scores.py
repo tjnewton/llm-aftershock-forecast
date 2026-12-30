@@ -113,8 +113,35 @@ def test_live_answers_are_scored_like_batch_answers(live):
         listed = L.live_items(root, tables)
     finally:
         issue.write_text(kept)
-    # no registered penalty pool without the baselines: a pipeline failure, listed, not scored
-    assert bare.empty and not listed["baselines"].any()
+    # reading 2.1: the matched item keeps its primary score, without baseline scores (so no S3 or
+    # S4 cell); the strict item is not scored; both are listed
+    want = s[s["kind"] == "matched"].reset_index(drop=True)
+    cols = ["item_id", "window", "model", "sample", "on_time", "valid5", "d5"]
+    pd.testing.assert_frame_equal(bare[cols], want[cols])
+    assert bare[[f"base_d5_{b}" for b in BASELINES]].isna().all(axis=None)
+    assert not listed["baselines"].any()
+    assert set(listed["reason"]) == {"no baselines record: not in S3 and S4",
+                                     "no baselines record: not in S5"}  # fmt: skip
+    seqs = _mature(tables)["sequences"]
+    sets = {"claude-opus-5-5": {PANAMA.id}}
+    elapsed = dict(zip(bare["item_id"], bare["elapsed_days"], strict=True))
+    assert len(C.confirmatory_cells(bare, seqs, elapsed, sets=sets)) == bare["window"].nunique()
+    for ref in BASELINES:
+        assert C.confirmatory_cells(bare, seqs, elapsed, reference=ref, sets=sets).empty
+
+
+def test_the_origin_at_first_detection_governs(live):
+    root, items = live
+    tables = _mature(load_tables(Path("data/processed") / SNAP))
+    assert set(L.live_samples(root, tables)["origin_ms"]) == {items[0].mainshock.origin_ms}
+    inc = root / PANAMA.id / "inclusion.json"
+    kept = inc.read_text()
+    inc.write_text(json.dumps({"tier": "primary", "time_ms": 123}))
+    try:
+        assert set(L.live_samples(root, tables)["origin_ms"]) == {123}
+        assert L.unissued(root, tables, 124).empty  # before L at first detection
+    finally:
+        inc.write_text(kept)
 
 
 def test_a_version_the_event_check_rejects_later_stays_matched(live, tmp_path):
@@ -205,6 +232,7 @@ def test_only_undelivered_calls_are_transport_errors():
     failed = {"model_requested": "m", "error": "APIConnectionError: down"}  # no model reported
     assert L._status(failed, "day") == ("transport_error", None)
     assert L._status(ok | {"error": "x", "text": None}, "day")[0] == "transport_error"
+    assert L._status(openai({"status": "failed"}), "day") == ("transport_error", None)
 
 
 def test_a_model_change_stops_accrual_from_its_issue_on(tmp_path):

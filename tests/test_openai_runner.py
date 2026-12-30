@@ -128,6 +128,22 @@ def test_submit_and_collect_round_trip(items, tmp_path, monkeypatch):
     assert usd == pytest.approx(2 * (2000 * 1.25 + 3000 * 10) / 1e6 / 2)
 
 
+def test_a_failed_response_is_a_transport_error(tmp_path, monkeypatch):
+    monkeypatch.setattr(O, "RUNS", tmp_path)
+    monkeypatch.setattr(O, "scoring_frozen", lambda: True)
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x/batch.json").write_text(json.dumps({"batch_id": "b"}))
+    (tmp_path / "x/requests.jsonl").write_text(
+        "".join(json.dumps({"custom_id": c, "model": "m"}) + "\n" for c in ("a", "b"))
+    )
+    failed = _body(None, "failed") | {"error": {"code": "server_error"}}
+    assert O.collect(FakeClient({"a": failed, "b": _body("{}")}), "x") == 2
+    lines = (tmp_path / "x/results.jsonl").read_text().splitlines()
+    rows = {r["custom_id"]: r for r in map(json.loads, lines)}
+    assert rows["a"]["result"] == "errored" and rows["a"]["error"] == {"code": "server_error"}
+    assert rows["a"]["usage"] and rows["b"]["result"] == "succeeded"  # its tokens stay billed
+
+
 def test_openai_guard_needs_its_own_cap(tmp_path, monkeypatch):
     monkeypatch.delenv("LAF_OPENAI_MONTHLY_CAP_USD", raising=False)
     monkeypatch.chdir(tmp_path)  # no .env here
