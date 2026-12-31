@@ -334,12 +334,14 @@ checks of the ETAS refit against the USGS code.
 
 ### 2.7 Outcomes and scores
 
-The outcome of a cell is whether at least one ComCat event of M≥5 occurred inside the official
-circle and window, counted on one snapshot of the catalog taken after the prospective arm ended
-(Section 2.9). A cell is scored once its window closed at least 21 days before that snapshot,
-because M≥5 counts are still revised for weeks. For a mainshock below M5.5, as 61 of the
-primary set's 89 are, such an event is about as large as the mainshock: a doublet or foreshock
-more than an aftershock.
+The outcome of a cell is whether at least one ComCat event of M≥5 occurred inside the
+official circle and window, counted on one snapshot of the catalog taken after the
+prospective arm ended (Section 2.9). A cell is scored once its window closed at least 21
+days before the end of its sequence's catalog, because M≥5 counts are still revised for
+weeks. That end is the snapshot or 90 days after the mainshock, whichever is earlier;
+Section 4 of the protocol counts the 21 days from the snapshot alone (Supplement Section S3,
+entry 4). For a mainshock below M5.5, as 61 of the primary set's 89 are, such an event is
+about as large as the mainshock: a doublet or foreshock more than an aftershock.
 
 The primary score is the logarithmic score [@Gneiting_2007] of the probability $p$ a
 forecaster gives to that event: $S = -\log p$ if it occurred and $S = -\log(1 - p)$ if it
@@ -468,10 +470,11 @@ The live models (`claude-opus-5-5` and `gpt-6.1-sol`) gave three answers each, a
 of the record that holds them was pushed to a public branch at once (Supplement Section S9).
 An item counts as *on time*, and a matched item enters test B, only if the push of its
 answers, at the time recorded by GitHub, preceded the opening of its first window. Late,
-failed and missed items are listed with their reasons and were never forecast after the
-fact. On-time and late versions are compared on covariates that use no outcome. The full
-forecasts were published after their windows closed, with a notice that they are not
-official forecasts.
+failed and missed items are listed with their reasons, and a missed version was never
+forecast afterward. A version whose first try failed could still be issued late; it is kept
+and reported as issued late (Supplement Section S3, entry 4; [TBD: the number]). On-time and
+late versions are compared on covariates that use no outcome. The full forecasts were
+published after their windows closed, with a notice that they are not official forecasts.
 
 The on-time rule selects, because many first versions are detected after their first window
 has opened: in a dry run 11 of 24 versions were on time: none of 3 first versions, none of 3

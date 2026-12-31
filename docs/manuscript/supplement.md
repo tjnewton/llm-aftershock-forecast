@@ -101,15 +101,16 @@ the count score (Table S1).
 ## S3 Changes after the freeze
 
 This section lists every entry that the repository's deviations log holds since the tag `prereg-v2`,
-once each, with its time (UTC) and expected effect; the log has the full text and the reasons.
-Numbers follow the order of the log. Each entry was made before any confirmatory outcome was
-unsealed. No prompt, item or sealed forecast was changed. The score, margin and bound of test A are
-as registered; two readings in entry 4 and the outcome fetch in entry 10 can touch its cells or
-answers, and are marked there. The entries are in three groups: departures from the protocol,
-readings of the protocol where it leaves a point open, and analyses that the protocol promises and
-that were programmed after the freeze. Only the first group is what this paper calls deviations. One
-entry, a look at collected data that changed nothing, stands by itself at the end. An entry that
-holds matter of more than one group stands in the strictest of them.
+once each, with its time (UTC) and expected effect; the log has the full text and the reasons. In
+this section S1 to S5 name the protocol's tests, not sections of this supplement. Numbers follow the
+order of the log. Each entry was made before any confirmatory outcome was unsealed. No prompt, item
+or sealed forecast was changed. The score, margin and bound of test A are as registered; two
+readings in entry 4 and the outcome fetch in entry 10 can touch its cells or answers, and are marked
+there. The entries are in three groups: departures from the protocol, readings of the protocol where
+it leaves a point open, and analyses that the protocol promises and that were programmed after the
+freeze. Only the first group is what this paper calls deviations. One entry, a look at collected
+data that changed nothing, stands by itself at the end. An entry that holds matter of more than one
+group stands in the strictest of them.
 
 **Departures from the protocol**
 
@@ -123,9 +124,9 @@ because the protocol's cost plan states the smaller amounts.*
 
 **Entry 2, 4 December 2026, 12:33.** The OpenAI cap for February 2027 was raised from 100 to 150
 USD. With the reserve doubled by entry 1, the registered caps left 250 USD for batches estimated at
-274 USD, so part of test A's sensitivity batches might not have been sent before the primary model's
-1 March 2027 deadline. Effect: by the runners' estimates, all of test A's batches can be sent in
-time; their items and analyses are unchanged. *Here because the protocol states the cap.*
+274 USD, so part of test A's batches might not have been sent before the primary model's 1 March
+2027 deadline. Effect: by the runners' estimates, all of test A's batches can be sent in time; their
+items and analyses are unchanged. *Here because the protocol states the cap.*
 
 **Entry 3, 7 December 2026, 10:25.** Two OpenAI batches that are not test A's were sent before test
 A's remaining parts, because the monthly caps would have left them no room later. Effect: none on
@@ -134,25 +135,29 @@ any result. *Here because the protocol says "test A's batches first".*
 **Entry 4, 23 December 2026, 00:31.** An audit compared the protocol with the code at the freeze. It
 found test A's primary path built as registered, apart from the settling rule below, and eight
 places where text and code differ or the text leaves a case open; the entry fixes one reading for
-each and lists eight promised pieces without code. Three readings keep the code against a registered
-text:
+each and lists eight promised pieces without code. Four readings keep the code, the last of them in
+part, against a registered text:
 
 - the 21 days after which a window counts as settled run back from the end of the sequence's
   catalog, at most 90 days after the mainshock, and not from the outcome snapshot as Section 4 of
   the protocol says (its Section 5 agrees with the code). A first official version issued later than
-  about 38 days after its mainshock loses its longer windows, for every forecaster alike. This
-  decides cells of every test, test A included;
+  about 38 to 41 days after its mainshock loses its month window, then its week window (from about
+  day 62) and its day window (from day 68), for every forecaster alike. This decides cells of every
+  test, test A included;
 - a live forecast that the detector builds late, after a failed first try, is kept and scored,
   although the protocol says that missed items are "never backfilled". By the date of the entry it
   had not happened;
 - the live ETAS refit always takes its minimum magnitude from the date rule, where the registered
-  design takes it from the official version.
+  design takes it from the official version;
+- of a live forecast without a baselines record, which the frozen code would have skipped whole, the
+  forecast on our own windows is still not scored, although the protocol says that every released
+  forecast is. Its forecast on the official windows is scored (entry 9).
 
-The other five say how to treat a live forecast without a baselines record, one whose official
-version is rejected later, a decision to exclude made twice, a revised origin time, and an OpenAI
-response with the status `failed`. The last also covers the retrospective batches, test A's
-included: such a response is sent again and is not an invalid answer. *Here because of the three
-readings that keep the code against a registered text; entry 9 has a fourth point of that kind.*
+The other four say how to treat a live forecast whose official version is rejected later, a decision
+to exclude made twice, a revised origin time, and an OpenAI response with the status `failed`. The
+last also covers the retrospective batches, test A's included: such a response is sent again and is
+not an invalid answer. Effect: none on any number so far, because no confirmatory score had been
+computed. *Here because of the four readings that keep the code against a registered text.*
 
 **Entry 5, 25 December 2026, 20:30.** An outage stopped the detector for almost four hours, in which
 the catalog was not polled every 10 minutes as the protocol says, and emptied its local state file.
@@ -213,18 +218,20 @@ Once the diagnostics are built for the prospective answers, this entry becomes a
 which the protocol does not say how they apply to a live forecast. In the non-overlapping subset a
 live forecast is named by the scheduled slot it fills; one that fills no slot keeps only its day
 window. The match with the official count uses the catalog the model was shown. In the row that
-resamples neighboring mainshocks together, clusters are formed over both parts of test B, so there
-the parts are not resampled separately, as the protocol says for test B. In the six rows of the
-count score, nine quantiles of the live ETAS refit stand in for the simulated histogram that the
-protocol names, and a forecast without its baselines record is left out. Effect: none on any number
-so far. *Here because of the last two points; the first two are readings.*
+resamples neighboring mainshocks together, clusters are formed over both parts of test B. The
+protocol says that test B resamples its two parts separately; in this row they are not. In one of
+the six rows of the count score, the one with full distributions, nine quantiles of the live ETAS
+refit stand in for the simulated histogram that the protocol names; this can change only the penalty
+of an invalid answer. A forecast without its baselines record is left out of all six. Effect: none
+on any number so far. *Here because of the last two points; the first two are readings.*
 
 **Readings of the protocol**
 
 **Entry 11, 31 December 2026, 00:59.** The counts of sequences and cells that dropped out, with the
 reason for each; scheduled forecasts never issued are listed apart, and a live cell counts as lost
 also when its forecast was not on time or was an extra one. Effect: none on any score. *Here because
-the protocol says "that attrition is reported" and does not say which losses count.*
+the protocol asks that the attrition of sequences be reported and that late, missed and failed live
+items be listed, but does not say how lost cells are counted.*
 
 **Promised analyses, programmed after the freeze**
 
@@ -476,16 +483,17 @@ hour at least 30 minutes after detection. The matched item allows a comparison w
 official forecast. The strict item's windows open after detection by design; it is compared
 with the baselines, and the on-time rule below is applied to it as well.
 
-For each issue the answers of the live models (`claude-opus-5-5` and `gpt-6.1-sol`, three
-answers each) were written to one record and the baseline forecasts to a second. The SHA-256
-hash of each record was pushed to the public branch at once, the push time recorded by GitHub
-was saved beside it, and an OpenTimestamps proof was requested for each record. A matched item
-counts as *on time*, and enters test B, only if that recorded push preceded the opening of the
-item's first window. Late, failed and missed items (a scheduled version that was never
-forecast, for instance during an outage) are listed with their reasons and were never forecast
-after the fact. On-time and late versions are compared on covariates that use no outcome:
-magnitude, network or region, time since the mainshock and official model type. The full
-forecasts were published after their windows closed, with a notice that they are not official
+For each issue the answers of the live models (`claude-opus-5-5` and `gpt-6.1-sol`, three answers
+each) were written to one record and the baseline forecasts to a second. The SHA-256 hash of each
+record was pushed to the public branch at once, the push time recorded by GitHub was saved beside
+it, and an OpenTimestamps proof was requested for each record. A matched item counts as *on time*,
+and enters test B, only if that recorded push preceded the opening of the item's first window. Late,
+failed and missed items (a scheduled version that was never forecast, for instance during an outage)
+are listed with their reasons, and a missed version was never forecast afterward. A version whose
+first try failed could still be built and issued late; it is kept and reported as issued late
+(Section S3, entry 4; [TBD: the number]). On-time and late versions are compared on covariates that
+use no outcome: magnitude, network or region, time since the mainshock and official model type. The
+full forecasts were published after their windows closed, with a notice that they are not official
 forecasts.
 
 **The dry run's on-time shares by slot.** In a dry run of the detector from 1 to 12 November
