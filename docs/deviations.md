@@ -435,3 +435,22 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     issued stay in `live_missed_*.csv`.
   The count changes nothing that is scored. The sensitivity and scoring tables for test B's
   prospective answers are still to be built. Effect: none on any number so far.
+- 2026-12-31T09:44Z. The sensitivity and scoring rows with test B's prospective answers, the last of the
+  eight pieces of the entry of 2026-12-23T00:31Z, except for four variants named below. Written and
+  tested on development data and synthetic issues; no live answer, score or outcome was read.
+  - `confirmatory_sensitivity_live_*.csv` gives test B on its two-part set and S2, as estimate and
+    bound without a verdict: both clean rules, the 3 forward-excluded candidates, valid answers
+    only, the whole-answer and worst-case rules, the 2-day settling rule, one-sided 0.025, the
+    strata, the clips at 0.0001 and 0.01, the Brier score and the region radius x0.5 and x1.5.
+    The tables of the batches stay as they were. Four readings:
+    - B resamples its two parts separately in every row, as in the test (section 6).
+    - The clean rules and the excluded candidates change B's retrospective part only: every
+      prospective sequence starts after the models' release.
+    - The margins 0.05 and 0.10 have no rows: they change a verdict, and B and S2 carry none.
+      v3B has none either: the live arm asks v3A only.
+    - At x1.5 a live issue counts only if the outcome tables hold its issue time and mark its
+      catalog query as covering that circle, the rule of the batches.
+  - Not built for the prospective answers, because the protocol does not say how they apply there:
+    the non-overlapping subset, the as-of catalog match, the cluster-block bootstrap together with
+    two separate parts, and the count scores. The decision is Tyler's.
+  Effect: none on any number so far; nothing confirmatory has been scored.

@@ -420,3 +420,81 @@ def test_on_time_and_late_items_are_compared_on_outcome_blind_covariates(live):
     t = L.timeliness(root, tables)
     row = t[t["on_time"]].iloc[0].to_dict()
     assert row["items"] == 1 and row["official_models"] == "ETAS 1" and row["mag_median"] > 5
+
+
+def test_the_sensitivity_variants_of_the_live_scores(live):
+    root, items = live
+    tables = _mature(load_tables(Path("data/processed") / SNAP))
+    key = ["item_id", "window", "model", "sample"]
+    main = L.live_samples(root, tables).set_index(key)
+    ok = (main["kind"] == "strict") & main["valid5"]  # relative to 0: the score itself
+    p = np.where(main.loc[ok, "m5_event"], 0.3, 0.7)  # the probability given to what happened
+    got = L.live_samples(root, tables, score="brier").set_index(key)
+    assert got.loc[ok, "d5"].to_numpy() == pytest.approx((1 - p) ** 2)
+    assert (got.loc[ok, "worst_case_d5"] == 1.0).all()
+    tight = L.live_samples(root, tables, clip=0.4).set_index(key)
+    assert tight.loc[ok, "d5"].to_numpy() == pytest.approx(-np.log(np.clip(p, 0.4, 0.6)))
+    # a tiny circle holds no aftershock; the wider one needs a query known to cover it
+    assert not L.live_samples(root, tables, radius=1e-6)["m5_event"].any()
+    m = next(i for i in items if i.item_id.endswith("@live-matched"))
+    its = pd.DataFrame({"sequence_id": [m.sequence_id], "issue_ms": [m.issue_ms]})
+    for covers in (True, False):
+        t = {**tables, "issue_times": its.assign(query_covers_x1_5=covers)}
+        assert ("matched" in set(L.live_samples(root, t, radius=1.5)["kind"])) == covers
+    # three days after the last window: settled by the 2-day rule only
+    end = max(w.end_ms for i in items for w in i.windows) + 3 * 86_400_000
+    seqs = tables["sequences"].assign(catalog_end_ms=end)
+    young = {**tables, "sequences": seqs}
+    assert set(L.live_samples(root, young, settle_days=2)["window"]) == set(WINDOWS)
+    assert "month" not in set(L.live_samples(root, young)["window"])
+
+
+def test_the_sensitivity_rows_with_the_prospective_answers(monkeypatch):
+    from laf import sensitivity as S
+    from laf import splits
+
+    monkeypatch.setattr(splits, "development_ids", lambda: frozenset())
+    b, s2 = C.B_MODEL, C.S2_MODEL
+    start = pd.Timestamp("2026-11-15", tz="UTC").value // 1_000_000
+    rng = np.random.default_rng(1)
+    extra = {"valid5": True, "worst_case_d5": 5.0}
+    retro = pd.DataFrame([_rows(b, f"r{i}", "batch", d=float(d)) | extra
+                          for i, d in enumerate(rng.normal(-0.1, 0.05, 6))])  # fmt: skip
+    live = pd.DataFrame([_rows(m, f"p{i}", origin=start + 10**6, d=float(rng.normal(0, 0.05)))
+                         | extra for m in (b, s2) for i in range(4)])  # fmt: skip
+    # p0 is tracked under a frozen key, and one of its answers is invalid
+    live.loc[live["sequence_id"] == "p0", "sequence_id"] = "pkey"
+    live.loc[0, ["valid5", "status", "d5"]] = [False, "refusal", np.nan]
+    ids = [f"r{i}" for i in range(6)] + [f"p{i}" for i in range(4)]
+    seqs = pd.DataFrame({"sequence_id": ids, "mag": 5.5, "place": "Guam region",
+                         "origin_ms": [start - 10**9] * 6 + [start + 10**6] * 4,
+                         "depth_km": [10.0] * 6 + [100.0] * 4})  # fmt: skip
+    calls = []
+
+    def scored_live(root, tables, data_dir, **kw):
+        calls.append(kw)
+        return live.assign(d5=live["d5"] + 1.0) if kw.get("clip") == 1e-2 else live
+
+    monkeypatch.setattr(L, "live_samples", scored_live)
+    prob = [k for k, v in S.SCORE_VARIANTS if v.get("score") in ("probability", "brier")]
+    scored = {k: retro for k in prob} | {"region radius x1.5": pd.DataFrame()}
+    elapsed = {i: 2.0 for i in retro["item_id"]}
+    t = S.prospective(retro, retro, scored, Path("x"), {"sequences": seqs}, Path("y"), elapsed,
+                      start, None)  # fmt: skip
+    got = t.set_index(["analysis", "hypothesis"])
+    report = C.live_report(retro, live, seqs, elapsed, start, None).set_index("hypothesis")
+    for h in ("B", "S2"):  # the main row is the test's own estimate and bound
+        assert got.loc[("main", h), "mean"] == pytest.approx(report.loc[h, "mean"])
+        assert got.loc[("main", h), "upper"] == pytest.approx(report.loc[h, "upper"])
+    n = got["sequences"]
+    assert n["main", "B"] == 10 and got.loc[("main", "B"), "prospective"] == 4
+    assert n["main", "S2"] == 4 and n["valid answers only", "B"] == 9
+    assert got["mean"]["invalid answers at the worst case", "B"] > got["mean"]["main", "B"]
+    assert got["mean"]["probability clipped at 0.01", "S2"] == pytest.approx(
+        got["mean"]["main", "S2"] + 1.0)  # fmt: skip
+    assert n["region radius x1.5", "B"] == 4  # no batch cell under this variant
+    assert n["stratum: depth 70 km or more", "B"] == 4  # the frozen key finds its own row
+    assert n["stratum: Marianas region", "B"] == 10 and n["stratum: Alaska", "B"] == 0
+    assert set(prob) <= set(t["analysis"]) and "noninferior" not in t
+    assert not t["analysis"].str.contains("count score|quantile|overlap").any()
+    assert {"settle_days": 2} in calls and {"score": "probability", "radius": 0.5} in calls

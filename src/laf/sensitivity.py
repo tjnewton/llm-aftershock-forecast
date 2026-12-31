@@ -7,6 +7,7 @@ the probability, its Brier score, the count score through nine quantiles and its
 and the outcome variants (region radius, the forward-excluded candidates) follow.
 """
 
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -270,9 +271,10 @@ SCORE_VARIANTS: tuple[tuple[str, dict[str, Any]], ...] = (
 def scoring_variants(
     proc, run_dirs, tables: dict[str, pd.DataFrame], elapsed: dict[str, float],
     models: tuple[str, ...], sets: dict[str, set[str]] | None = None,
-    roles: tuple[str, ...] = ("test-post",),
+    roles: tuple[str, ...] = ("test-post",), scored: dict[str, pd.DataFrame] | None = None,
 ) -> pd.DataFrame:  # fmt: skip
-    """The non-inferiority rows again under each scoring variant. The margin is defined for the
+    """The non-inferiority rows again under each scoring variant (`scored` collects each one's
+    samples, for `prospective`). The margin is defined for the
     probability's log score, so only its variants (clips, region radius) carry a verdict: the
     Brier score, the count score and the quantile score give the estimate and bound only."""
     from laf.d2 import analyze
@@ -282,6 +284,8 @@ def scoring_variants(
         kw = dict(variant)
         invalid = kw.pop("invalid", C.INVALID)
         s, _ = analyze(proc, run_dirs, roles=roles, **kw)
+        if scored is not None:
+            scored[label] = s
         if s.empty:  # no cell can be scored under this variant: reported as such
             rows += [{"analysis": label, "model": m, "sequences": 0} for m in models]
             continue
@@ -290,6 +294,83 @@ def scoring_variants(
         # the estimate and bound only
         same = kw.get("score") == C.PRIMARY_SCORE and "clip" not in kw
         rows += _row(label, cells, models, verdict=same)
+    return pd.DataFrame(rows)
+
+
+def _two_part(
+    analysis: str, both: pd.DataFrame, s2: pd.DataFrame, alpha: float = 0.05
+) -> list[dict]:
+    """Test B on its two parts, resampled separately, and S2: an estimate and bound, no verdict."""
+    rows = []
+    for name, model, cells in (("B", C.B_MODEL, both), ("S2", C.S2_MODEL, s2)):
+        e = C.sequence_effects(cells)
+        part = cells.groupby("sequence_id")["part"].first().reindex(e.index)
+        t = C.noninferiority(e.to_numpy(), alpha=alpha, strata=part.to_numpy())
+        rows.append({"analysis": analysis, "hypothesis": name, "model": model,
+                     "sequences": t["sequences"], "prospective": int((part == "prospective").sum()),
+                     "mean": t["mean"], "upper": t["upper"]})  # fmt: skip
+    return rows
+
+
+def prospective(
+    samples: pd.DataFrame, samples_2d: pd.DataFrame, scored: dict[str, pd.DataFrame],
+    live: Path, tables: dict[str, pd.DataFrame], data_dir: Path, elapsed: dict[str, float],
+    start_ms: int, stop_ms: int | None,
+) -> pd.DataFrame:  # fmt: skip
+    """The sensitivity and scoring rows with the prospective answers: test B's two-part set and
+    S2, where `sensitivity` and `scoring_variants` hold the batches alone. `scored` is what
+    `scoring_variants` collected. A margin other than 0.02 changes only a verdict, which these
+    rows do not carry. Left out, in docs/deviations.md: the non-overlapping subset, the as-of
+    catalog match, the cluster-block bootstrap and the count scores."""
+    from laf.analysis import SENSITIVITY_SETTLING_DAYS
+    from laf.live_scores import live_samples
+
+    seqs = tables["sequences"]
+
+    def cells(s=samples, lv=None, **rules) -> tuple[pd.DataFrame, pd.DataFrame]:
+        x = C.b_parts(s, ls if lv is None else lv, seqs, elapsed, start_ms, stop_ms, **rules)
+        s2 = x["pro"][x["pro"]["model"] == C.S2_MODEL]
+        return x["both"], s2.assign(part="prospective")
+
+    def valid(s: pd.DataFrame) -> pd.DataFrame:
+        return s[s["valid5"].astype(bool)]
+
+    ls = live_samples(live, tables, data_dir)
+    main = cells()
+    rows = _two_part("main", *main)
+    for rule in ("unbuffered", "release"):  # the rule changes B's retrospective part only
+        rows += _two_part(f"{rule} clean rule", *cells(rule=rule))
+    rows += _two_part("with the 3 forward-excluded candidates", *cells(include_forward=True))
+    rows += _two_part("valid answers only", *cells(valid(samples), valid(ls)))
+    rows += _two_part("invalid by the whole answer", *cells(whole_answer=True))
+    rows += _two_part("invalid answers at the worst case", *cells(invalid="worst_case"))
+    rows += _two_part(
+        "2-day settling rule",
+        *cells(
+            samples_2d, live_samples(live, tables, data_dir, settle_days=SENSITIVITY_SETTLING_DAYS)
+        ),
+    )
+    rows += _two_part("one-sided 0.025", *main, alpha=0.025)
+    # live rows carry the frozen inclusion key; the tables use the item's own ID
+    own = dict(zip(ls["sequence_id"], ls["table_sequence_id"], strict=True))
+    by_seq = seqs.set_index("sequence_id")
+    kinds = {"depth": by_seq["depth_km"].map(depth_class), "region": by_seq["place"].map(region)}
+    for name in (*(n for _, n in C.STRATA), "depth under 70 km", "depth 70 km or more",
+                 *(n for n, _ in REGIONS), "other regions"):  # fmt: skip
+        of = []
+        for c in main:
+            sid = c["sequence_id"].map(lambda i: own.get(i, i))
+            of.append(c[(c["stratum"] == name) | (sid.map(kinds["depth"]) == name)
+                        | (sid.map(kinds["region"]) == name)])  # fmt: skip
+        rows += _two_part(f"stratum: {name}", *of)
+    for label, variant in SCORE_VARIANTS:
+        kw = dict(variant)
+        invalid = kw.pop("invalid", C.INVALID)
+        if kw.get("score") not in ("probability", "brier"):
+            continue  # the count scores
+        s = scored[label] if len(scored[label]) else samples.iloc[:0]
+        rows += _two_part(label, *cells(s, live_samples(live, tables, data_dir, **kw),
+                                        invalid=invalid))  # fmt: skip
     return pd.DataFrame(rows)
 
 

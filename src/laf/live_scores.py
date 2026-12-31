@@ -23,7 +23,7 @@ from laf.d2 import BASELINES, CONTROL_P
 from laf.items import Item
 from laf.oaf import Circle, parse_forecast_lenient
 from laf.schemas import fields, stated_p5, validate
-from laf.scoring import P_CLIP, log_score_binary
+from laf.scoring import P_CLIP, brier, log_score_binary
 from laf.splits import require_outcomes
 from laf.usgs import read_raw
 
@@ -98,9 +98,11 @@ def _status(call: dict, window: str) -> tuple[str, float | None, str]:
     return status, stated_p5(text, stop)[window], ",".join(warn)
 
 
-def _sp(p: float | None, event: bool) -> float:
-    """The primary score of a probability (clipped log score); NaN without one."""
-    return float("nan") if p is None or p != p else log_score_binary(float(p), event)
+def _sp(p: float | None, event: bool, score: str = "probability", clip: float = P_CLIP) -> float:
+    """The score of a probability (the primary one: its clipped log score); NaN without one."""
+    if p is None or p != p:
+        return float("nan")
+    return brier(float(p), event) if score == "brier" else log_score_binary(float(p), event, clip)
 
 
 def _p_official(bins: pd.DataFrame, item: Item, window: str, data_dir: Path, update_ms: int):
@@ -163,8 +165,10 @@ COLUMNS = ("item_id", "window", "sequence_id", "table_sequence_id", "kind", "on_
 
 
 def live_samples(
-    live: Path, tables: dict[str, pd.DataFrame], data_dir: Path = Path("data")
-) -> pd.DataFrame:
+    live: Path, tables: dict[str, pd.DataFrame], data_dir: Path = Path("data"),
+    score: str = "probability", clip: float = P_CLIP, radius: float = 1.0,
+    settle_days: int | None = None,
+) -> pd.DataFrame:  # fmt: skip
     """One row per released live answer and window, on the outcome snapshot `tables` (the
     columns are kept when nothing is released yet). Item IDs repeat across a sequence's issues
     (`<sequence>@live-matched`), so each row's `item_id` adds the issue's OAF update time.
@@ -173,12 +177,25 @@ def live_samples(
     issue of `extra_issues`. An issue without a baselines record keeps its matched item, with
     no baseline scores, and not its strict one (reading 2.1). A window counts only once it
     closed at least 21 days before its sequence's catalog end in the snapshot, the
-    batch rule (`analysis.PRIMARY_SETTLING_DAYS`)."""
+    batch rule (`analysis.PRIMARY_SETTLING_DAYS`).
+
+    `score` ("probability" or "brier"), `clip`, `radius` (the circle's scale) and `settle_days`
+    are the sensitivity variants of prereg v2 section 6, as `laf.d2.analyze` has them. Above 1,
+    `radius` keeps only issues whose catalog query is known to cover it (`issue_times`)."""
     from laf.analysis import PRIMARY_SETTLING_DAYS
+
+    def sp(p: float | None, event: bool) -> float:
+        return _sp(p, event, score, clip)
+
+    worst_p = 1.0 if score == "brier" else -np.log(clip)
+    covered: set[tuple] = set()
+    if radius > 1.0:
+        its = tables["issue_times"][tables["issue_times"]["query_covers_x1_5"].astype(bool)]
+        covered = set(zip(its["sequence_id"], its["issue_ms"], strict=True))
 
     cat, bins = tables["catalog"], tables["forecast_bins"]
     catalog_end = tables["sequences"].set_index("sequence_id")["catalog_end_ms"]
-    settle_ms = PRIMARY_SETTLING_DAYS * 86_400_000
+    settle_ms = (PRIMARY_SETTLING_DAYS if settle_days is None else settle_days) * 86_400_000
     rows = []
     changes, extras = model_changes(live), extra_issues(live)
     for d in released(live):
@@ -204,18 +221,20 @@ def live_samples(
             kind = "matched" if it.item_id.endswith("@live-matched") else "strict"
             first = seal["items"][it.item_id]["first_window_ms"]
             on_time = receipt_ms is not None and receipt_ms < first
-            circle = Circle(it.region.lat, it.region.lon, it.region.radius_km)
+            if radius > 1.0 and (it.sequence_id, it.issue_ms) not in covered:
+                continue
+            circle = Circle(it.region.lat, it.region.lon, it.region.radius_km * radius)
             own = cat[cat["sequence_id"] == it.sequence_id]  # overlapping catalogs share events
             for w in it.windows:
                 if w.end_ms + settle_ms > catalog_end[it.sequence_id]:
                     continue  # not settled in this snapshot
                 event = count_in_window(own, circle, w.start_ms, w.end_ms, 5.0) >= 1
-                ls = {b: _sp(base.get((b, it.item_id, w.label)), event) for b in BASELINES}
+                ls = {b: sp(base.get((b, it.item_id, w.label)), event) for b in BASELINES}
                 if kind == "matched":
                     p_off = _p_official(bins, it, w.label, data_dir, int(d.name))
                     if p_off is None:
                         continue  # no published probability: listed by `live_items`
-                    ls["official"] = off = _sp(p_off, event)
+                    ls["official"] = off = sp(p_off, event)
                 else:  # strict windows: no official forecast, scores relative to 0, so an
                     off = 0.0  # invalid answer scores log 2 itself, a probability of one half
                 scored = [v for v in ls.values() if not np.isnan(v)]
@@ -232,9 +251,9 @@ def live_samples(
                     "origin_ms": inc.get("time_ms", it.mainshock.origin_ms),
                     "mag": it.mainshock.mag, "tier": tier,
                     "elapsed_days": it.elapsed_days, "worst_base_d5": worst - off,
-                    "worst_case_d5": -np.log(P_CLIP) - off, "m5_event": event,
+                    "worst_case_d5": worst_p - off, "m5_event": event,
                     **{f"base_d5_{b}": ls[b] - off for b in BASELINES},
-                    "base_d5_constant": _sp(CONTROL_P, event) - off,
+                    "base_d5_constant": sp(CONTROL_P, event) - off,
                 }  # fmt: skip
                 for c in calls:
                     if c["item_id"] != it.item_id:
@@ -244,7 +263,7 @@ def live_samples(
                         **cell, "model": c["model_requested"], "effort": c.get("effort"),
                         "variant": c.get("paraphrase"), "sample": c["sample"], "status": status,
                         "warnings": warn,
-                        "valid5": p5 is not None, "d5": _sp(p5, event) - off,
+                        "valid5": p5 is not None, "d5": sp(p5, event) - off,
                     })  # fmt: skip
     return pd.DataFrame(rows, columns=list(COLUMNS))
 

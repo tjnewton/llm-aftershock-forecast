@@ -842,7 +842,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"-> {path}")
         from laf.sensitivity import diagnostics, scoring_variants
 
-        sv = scoring_variants(proc, runs, tables, elapsed, tested)
+        scored: dict = {}
+        sv = scoring_variants(proc, runs, tables, elapsed, tested, scored=scored)
         path = Path("results") / f"confirmatory_scoring_{a.snapshot}.csv"
         sv.to_csv(path, index=False, lineterminator="\n")
         diag = Path("results") / f"confirmatory_diagnostics_{a.snapshot}.csv"
@@ -881,6 +882,14 @@ def main(argv: list[str] | None = None) -> None:
             bp = b_parts(samples, ls, tables["sequences"], elapsed, start, stop_ms())
             live_inputs = (ls, bp, timeliness(a.live, tables))
             live_lost = [attrition.live(a.live, ls, tables, a.data_dir, start, stop_ms())]
+            from laf.sensitivity import prospective as with_live
+
+            path = Path("results") / f"confirmatory_sensitivity_live_{a.snapshot}.csv"
+            wl = with_live(samples, s2d, scored, a.live, tables, a.data_dir, elapsed, start,
+                           stop_ms())  # fmt: skip
+            wl.to_csv(path, index=False, lineterminator="\n")
+            print(wl.round(3).to_string(index=False))
+            print(f"-> {path}")
             path = Path("results") / f"confirmatory_live_{a.snapshot}.csv"
             lv.to_csv(path, index=False, lineterminator="\n")
             # S3/S4, the assay and the informative estimand for Opus 5.5 and gpt-6.1-sol now come
@@ -1060,7 +1069,8 @@ def main(argv: list[str] | None = None) -> None:
         from laf.sensitivity import diagnostics, scoring_variants
 
         # minutes: the NB fits
-        sv = scoring_variants(proc, runs, tables, elapsed, tested, sets, roles=roles)
+        scored: dict = {}
+        sv = scoring_variants(proc, runs, tables, elapsed, tested, sets, roles, scored)
         path = Path("results") / f"confirmatory_dryrun_scoring_{tag}_{a.snapshot}.csv"
         sv.to_csv(path, index=False, lineterminator="\n")
         diag = Path("results") / f"confirmatory_dryrun_diagnostics_{tag}_{a.snapshot}.csv"
@@ -1100,6 +1110,10 @@ def main(argv: list[str] | None = None) -> None:
             bp = b_parts(samples, ls, tables["sequences"], elapsed, start, None)
             dry_live = (ls, bp, timeliness(a.live, lt))
             dry_lost = [attrition.live(a.live, ls, lt, a.data_dir, start, None)]
+            from laf.sensitivity import prospective as with_live
+
+            wl = with_live(samples, s2d, scored, a.live, lt, a.data_dir, elapsed, start, None)
+            print(wl.round(3).to_string(index=False))
         from laf.sensitivity import extras
 
         lost = pd.concat([attrition.retrospective(samples, tables, tested, sets), *dry_lost])
