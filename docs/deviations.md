@@ -421,3 +421,17 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     after unsealing.
   Effect: none on any number so far; nothing confirmatory has been scored. The live service is not
   changed.
+- 2026-12-31T00:59Z. The attrition of sequences and cells (section 4: "that attrition is reported"), one of
+  the two pieces the entry of 2026-12-30T23:51Z leaves open, in `laf.attrition`. Written and tested
+  on development data and synthetic issues; no live answer, score or outcome was read.
+  - `confirmatory_attrition_*.csv` gives, per arm and model, the sequences and cells of the test
+    set, how many are scored, the delivered answers per scored cell, and the losses by reason.
+    `confirmatory_attrition_cells_*.csv` lists every lost cell and sequence.
+  - Batches: every cell of the official versions of the model's clean M>=5 set. A cell is lost
+    because its window is not settled, no probability was published, no answer was collected, or
+    every answer failed; a whole sequence, because it has no valid official version or issue.
+  - Live arm, for B and S2: every matched cell of the sequences included as primary with origin in
+    [L, S], lost also when it was not on time or is an extra forecast. Scheduled versions never
+    issued stay in `live_missed_*.csv`.
+  The count changes nothing that is scored. The sensitivity and scoring tables for test B's
+  prospective answers are still to be built. Effect: none on any number so far.

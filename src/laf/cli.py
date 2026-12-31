@@ -849,10 +849,15 @@ def main(argv: list[str] | None = None) -> None:
         diagnostics(proc, runs, tested).to_csv(diag, index=False, lineterminator="\n")
         print(sv.round(3).to_string(index=False))
         print(f"-> {path}, {diag}")
+        from laf import attrition
+
         live_inputs: tuple = ()
+        live_lost: list = []
+        prospective: set[str] = set()
         if a.live:
             from laf.confirmatory import b_parts, live_report
             from laf.live_scores import (
+                included_ids,
                 live_items,
                 live_samples,
                 live_start_ms,
@@ -869,11 +874,13 @@ def main(argv: list[str] | None = None) -> None:
             from laf.live_scores import live_informative
 
             ls = live_samples(a.live, tables, a.data_dir)
+            prospective = included_ids(a.live)
             # the informative rule on prospective sequences reads their sealed baselines
             keep_all = keep | live_informative(a.live, INFORMATIVE_P)
             lv = live_report(samples, ls, tables["sequences"], elapsed, start, stop_ms(), keep_all)
             bp = b_parts(samples, ls, tables["sequences"], elapsed, start, stop_ms())
             live_inputs = (ls, bp, timeliness(a.live, tables))
+            live_lost = [attrition.live(a.live, ls, tables, a.data_dir, start, stop_ms())]
             path = Path("results") / f"confirmatory_live_{a.snapshot}.csv"
             lv.to_csv(path, index=False, lineterminator="\n")
             # S3/S4, the assay and the informative estimand for Opus 5.5 and gpt-6.1-sol now come
@@ -896,7 +903,12 @@ def main(argv: list[str] | None = None) -> None:
                   "(scheduled versions never issued)")  # fmt: skip
         from laf.sensitivity import extras
 
-        for k, df in extras(samples, cells, *live_inputs).items():
+        lost = attrition.retrospective(samples, tables, tested, prospective=prospective)
+        cells_lost = pd.concat([lost, *live_lost], ignore_index=True)
+        more = {"attrition": attrition.summary(cells_lost),
+                "attrition_cells": cells_lost[cells_lost["reason"] != ""]}  # fmt: skip
+        print(more["attrition"].to_string(index=False))
+        for k, df in (extras(samples, cells, *live_inputs) | more).items():
             path = Path("results") / f"confirmatory_{k}_{a.snapshot}{tag}.csv"
             df.to_csv(path, index=False, lineterminator="\n")
             print(f"-> {path}")
@@ -1055,7 +1067,10 @@ def main(argv: list[str] | None = None) -> None:
         diagnostics(proc, runs, tested, sets, roles).to_csv(diag, index=False, lineterminator="\n")
         print(sv.round(3).to_string(index=False))
         print(f"-> {path}, {diag} (development data)")
+        from laf import attrition
+
         dry_live: tuple = ()
+        dry_lost: list = []
         if a.live:  # the prospective inputs, from a `laf live-rehearsal` folder
             from laf.confirmatory import live_report
             from laf.live_scores import live_items, live_samples, live_start_ms, unissued
@@ -1084,8 +1099,11 @@ def main(argv: list[str] | None = None) -> None:
             print(on_time_by_slot(a.live, lt).to_string(index=False))
             bp = b_parts(samples, ls, tables["sequences"], elapsed, start, None)
             dry_live = (ls, bp, timeliness(a.live, lt))
+            dry_lost = [attrition.live(a.live, ls, lt, a.data_dir, start, None)]
         from laf.sensitivity import extras
 
+        lost = pd.concat([attrition.retrospective(samples, tables, tested, sets), *dry_lost])
+        print(attrition.summary(lost).to_string(index=False))
         for k, df in extras(samples, dev, *dry_live).items():
             path = Path("results") / f"confirmatory_dryrun_{k}_{tag}_{a.snapshot}.csv"
             df.to_csv(path, index=False, lineterminator="\n")
