@@ -17,7 +17,7 @@ the design (margin, power, size).
 
 Every statement in the methods comes from docs/preregistration-v2.md (cited as "prereg" with its
 section) or the ADR it names. The pre-registration was frozen on 3 December 2026 (tag
-`prereg-v2`); changes since then are deviations, listed in Supplement Section S3. Quantities
+`prereg-v2`); every change since then is listed in Supplement Section S3. Quantities
 known only later are marked [TBD: ...].
 
 references.bib is the working reference list: every entry's metadata was fetched from doi.org
@@ -189,8 +189,10 @@ the baseline forecasts. Before the freeze, no confirmatory forecast was scored; 
 lists the prior exposures to confirmatory data, which Supplement Section S1 gives in full. The
 code writes outcome counts of confirmatory sequences as nulls until the freeze tag exists, a
 second tag records the end of the prospective arm and 90 days have passed since then (Section
-2.9). No confirmatory score or test was computed before that date. Changes after the freeze are
-listed in Supplement Section S3.
+2.9). No confirmatory score or test was computed before that date. Every change
+after the freeze is listed in Supplement Section S3, in three groups: departures from the protocol,
+readings of points it leaves open, and analyses it promises that were programmed later. Only the
+first group is called a deviation in this paper.
 
 ### 2.2 Sequences
 
