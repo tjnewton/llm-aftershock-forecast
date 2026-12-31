@@ -67,15 +67,20 @@ def test_the_live_arm_lists_its_lost_cells(tmp_path, monkeypatch):
     issue("a", "2", 100)  # late
     issue("a", "3", 50)  # extra
     issue("sec", "4", 50)
-    windows = [SimpleNamespace(key=k, label=v) for k, v in attrition.WINDOW.items()]
+    issue("a", "5", 50)  # settled, and no call of either model is left: no row in `samples`
+    end = {"day": 0, "week": 1, "month": 0}  # the week window is not settled
+    windows = [SimpleNamespace(key=k, label=v, end_ms=end[k]) for k, v in attrition.WINDOW.items()]
+    tables = {"forecast_bins": pd.DataFrame(), "sequences": pd.DataFrame(
+        {"sequence_id": ["a"], "catalog_end_ms": [21 * 86_400_000]})}  # fmt: skip
     monkeypatch.setattr(L, "_items", lambda d: [
-        SimpleNamespace(item_id=f"{d.parent.name}@live-matched", windows=windows)])  # fmt: skip
+        SimpleNamespace(item_id=f"{d.parent.name}@live-matched", sequence_id=d.parent.name,
+                        windows=windows)])  # fmt: skip
     monkeypatch.setattr(L, "extra_issues", lambda root: {"a/3": "extra"})
     monkeypatch.setattr(L, "_p_official", lambda b, it, w, *a: None if w == "1 Month" else 0.1)
     s = pd.DataFrame({"kind": "matched", "item_id": "a@live-matched#1", "window": "day",
                       "model": [C.B_MODEL, C.B_MODEL, S2],
                       "status": ["ok", "ok", "transport_error"]})  # fmt: skip
-    r = attrition.live(tmp_path, s, {"forecast_bins": pd.DataFrame()}, tmp_path, 10, None)
+    r = attrition.live(tmp_path, s, tables, tmp_path, 10, None)
     assert set(r["sequence_id"]) == {"a", "none"}
     b = r[r["model"] == C.B_MODEL]
     first = b[b["issue_id"] == "a@live-matched#1"].set_index("window")
@@ -89,3 +94,6 @@ def test_the_live_arm_lists_its_lost_cells(tmp_path, monkeypatch):
     assert b.loc[b["sequence_id"] == "none", "reason"].tolist() == ["no released forecast"]
     s2 = r[(r["model"] == S2) & (r["issue_id"] == "a@live-matched#1")].set_index("window")
     assert s2["reason"]["1 Day"] == "no answer delivered"
+    empty = r[r["issue_id"] == "a@live-matched#5"].groupby("window")["reason"].unique()
+    assert empty["1 Day"].tolist() == ["no answer delivered"]
+    assert empty["1 Week"].tolist() == ["window not settled"]

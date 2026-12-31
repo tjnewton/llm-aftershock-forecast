@@ -67,13 +67,14 @@ def live(
     live_start_ms: int, stop_ms: int | None,
 ) -> pd.DataFrame:  # fmt: skip
     """The live arm: every matched cell of the sequences included as primary with origin in
-    [L, S], for B's and S2's model. `samples` is `live_scores.live_samples`' table, which holds
-    the settled cells with a published probability. The scheduled versions never issued are in
-    `live_scores.unissued`."""
+    [L, S], for B's and S2's model. `samples` is `live_scores.live_samples`' table, which has
+    no row for a cell without a retained call, so settling is read from `tables`. The
+    scheduled versions never issued are in `live_scores.unissued`."""
     from laf import live_scores as L
+    from laf.analysis import PRIMARY_SETTLING_DAYS
 
+    catalog_end = tables["sequences"].set_index("sequence_id")["catalog_end_ms"]
     s = samples[samples["kind"] == "matched"]
-    scorable = set(zip(s["item_id"], s["window"], strict=True))
     given = s[s["status"] != "transport_error"].groupby(["model", "item_id", "window"]).size()
     extras, end = L.extra_issues(root), float("inf") if stop_ms is None else stop_ms
     issues = L.released(root)
@@ -102,14 +103,17 @@ def live(
                             reason = "extra forecast"
                         elif late:
                             reason = "not on time"
-                        elif (iid, w.key) in scorable:
-                            reason = "" if n else "no answer delivered"
+                        elif n:
+                            reason = ""
                         elif L._p_official(
                             tables["forecast_bins"], it, w.label, data_dir, int(d.name)
                         ) is None:  # fmt: skip
                             reason = "no published probability"
-                        else:
+                        elif (w.end_ms + PRIMARY_SETTLING_DAYS * 86_400_000
+                              > catalog_end[it.sequence_id]):  # fmt: skip
                             reason = "window not settled"
+                        else:
+                            reason = "no answer delivered"
                         rows.append(("prospective", m, sid, iid, w.label, n, reason))
             if not mine:
                 rows.append(("prospective", m, sid, None, None, 0, "no released forecast"))
