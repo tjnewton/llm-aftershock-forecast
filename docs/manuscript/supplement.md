@@ -123,8 +123,8 @@ holds matter of more than one group stands in the strictest of them.
 2. **4 December 2026, 12:33.** The OpenAI cap for February 2027 was raised from 100 to 150 USD. With
    the reserve doubled by entry 1, the registered caps left 250 USD for batches estimated at 274
    USD, so part of test A's sensitivity batches might not have been sent before the primary model's
-   1 March 2027 deadline. Effect: all of test A's batches can be sent in time; their items and
-   analyses are unchanged. *Here because the protocol states the cap.*
+   1 March 2027 deadline. Effect: by the runners' estimates, all of test A's batches can be sent in
+   time; their items and analyses are unchanged. *Here because the protocol states the cap.*
 3. **7 December 2026, 10:25.** Two OpenAI batches that are not test A's were sent before test A's
    remaining parts, because the monthly caps would have left them no room later. Effect: none on any
    result. *Here because the protocol says "test A's batches first".*
@@ -164,7 +164,8 @@ holds matter of more than one group stands in the strictest of them.
    time, although no answer, score or outcome was looked at.*
 8. **30 December 2026, 11:34.** The code for entry 7 and for one reading of entry 4. A live cell
    whose official version is rejected later by the event check is now scored against the probability
-   which that version published; the frozen code would have dropped it without listing it. A
+   which that version published; the frozen code would have dropped it without listing it. If that
+   version's own product cannot be read, the cell is still left out, now listed with that reason. A
    forecast is extra if the registered schedule, applied to the sequence's own forecasts, does not
    pick it and an earlier one had another mainshock magnitude. Effect: no number has been computed,
    but the first rule already bears on the four earlier forecasts of entry 7's sequence, which the
@@ -173,31 +174,12 @@ holds matter of more than one group stands in the strictest of them.
 9. **30 December 2026, 22:21.** The code for three readings of entry 4. A released live forecast
    without its baselines record counts in test B if it was on time, where the frozen code would have
    skipped it; its forecast on our own windows is not scored, although the protocol says that every
-   released forecast is. The origin time at first detection decides whether a sequence is
-   prospective; the protocol does not say which origin time, and the frozen code used the one in the
-   first scored forecast. An OpenAI response with the status `failed` is a failed delivery, where
-   the frozen code would have scored it as an invalid answer. Effect: none on any number so far.
-   *Here because of the unscored forecast and because it changes what the frozen code would have
-   done.*
-12. **31 December 2026, 12:20.** The sensitivity and scoring rows with test B's prospective answers,
-    with four readings (for example, the margins of 0.05 and 0.10 have no row, because test B
-    carries no verdict). The diagnostics of the count quantiles, which the protocol also lists (how
-    often the log floor binds, the cells above the 97.5% quantile, N-test, PIT, information gain),
-    still cover the retrospective batches only. Effect: none on any number so far. *Here because of
-    that gap. Once the diagnostics are built for the prospective answers, this entry becomes a
-    reading.*
-13. **31 December 2026, 12:29.** Four sensitivity analyses of test B's prospective part, for which
-    the protocol does not say how they apply to a live forecast. In the non-overlapping subset a
-    live forecast is named by the scheduled slot it fills. The match with the official count uses
-    the catalog the model was shown. In the row that resamples neighboring mainshocks together,
-    clusters are formed over both parts of test B, so there the parts are not resampled separately,
-    as the protocol says for test B. In the six rows of the count score, nine quantiles of the live
-    ETAS refit stand in for the simulated histogram that the protocol names, and a forecast without
-    its baselines record is left out. Effect: none on any number so far. *Here because of the last
-    two points; the first two are readings.*
-
-**Readings of the protocol**
-
+   released forecast is, and it is absent from S3 and S4. The origin time at first detection decides
+   whether a sequence is prospective; the protocol does not say which origin time, and the frozen
+   code used the one in the first scored forecast. An OpenAI response with the status `failed` is a
+   failed delivery, where the frozen code would have scored it as an invalid answer. Effect: none on
+   any number so far. *Here because of the unscored forecast and because it changes what the frozen
+   code would have done.*
 10. **30 December 2026, 23:51.** Six of the eight pieces named in entry 4: the trimmed mean, median
     and hierarchical model for test B's two parts; invalid answers by stratum and event for the
     prospective answers; the rates of two probability warnings, over valid answers only; the on-time
@@ -208,14 +190,37 @@ holds matter of more than one group stands in the strictest of them.
     says only "with bootstrap intervals"), or all sequences together if a part has fewer than two;
     the hierarchical model has no term for the part; and in the table by slot an official version
     rejected later keeps its slot and an extra forecast has a row of its own. Effect: none on any
-    number so far. *Here because the protocol promises each piece, and the entry makes choices it
+    number so far. *Here because the new outcome fetch does what the protocol says but changes what
+    the frozen code would have done; the rest are promised pieces with choices that the protocol
     leaves open.*
+12. **31 December 2026, 12:20.** The sensitivity and scoring rows with test B's prospective answers,
+    with four readings (for example, the margins of 0.05 and 0.10 have no row, because test B
+    carries no verdict). The diagnostics of the count quantiles, which the protocol also lists (how
+    often the log floor binds, the cells above the 97.5% quantile, N-test, PIT, information gain),
+    still cover the retrospective batches only. Effect: none on any number so far. *Here because of
+    that gap. Once the diagnostics are built for the prospective answers, this entry becomes a
+    reading.*
+13. **31 December 2026, 12:29.** Four sensitivity analyses of test B's prospective part, for which
+    the protocol does not say how they apply to a live forecast. In the non-overlapping subset a
+    live forecast is named by the scheduled slot it fills; one that fills no slot keeps only its day
+    window. The match with the official count uses the catalog the model was shown. In the row that
+    resamples neighboring mainshocks together, clusters are formed over both parts of test B, so
+    there the parts are not resampled separately, as the protocol says for test B. In the six rows
+    of the count score, nine quantiles of the live ETAS refit stand in for the simulated histogram
+    that the protocol names, and a forecast without its baselines record is left out. Effect: none
+    on any number so far. *Here because of the last two points; the first two are readings.*
+
+**Readings of the protocol**
+
+11. **31 December 2026, 00:59.** The counts of sequences and cells that dropped out, with the reason
+    for each; scheduled forecasts never issued are listed apart, and a live cell counts as lost also
+    when its forecast was not on time or was an extra one. Effect: none on any score. *Here because
+    the protocol says "that attrition is reported" and does not say which losses count.*
 
 **Promised analyses, programmed after the freeze**
 
-11. **31 December 2026, 00:59.** The counts of sequences and cells that dropped out, with the reason
-    for each; scheduled forecasts never issued are listed apart. Effect: none on any score. *Here
-    because the protocol says "that attrition is reported".*
+No entry holds only this. The promised analyses in entries 10 to 13 all needed choices that the
+protocol leaves open, or more, and stand above.
 
 **Neither a change nor a reading**
 
