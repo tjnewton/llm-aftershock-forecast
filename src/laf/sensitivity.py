@@ -19,10 +19,12 @@ NON_OVERLAP = {"day": None, "week": ("first", "7d", "14d", "28d"), "month": ("fi
 AB_MODELS = ("gpt-5.1-2025-11-13", "claude-opus-5-5")  # v3B runs for the A and B models only
 
 
-def non_overlapping(cells: pd.DataFrame) -> pd.Series:
+def non_overlapping(cells: pd.DataFrame, slots: dict[str, str] | None = None) -> pd.Series:
     """One window per issue time, as `analysis.non_overlapping` (prereg v1): every day window,
-    week windows of the first, 7, 14 and 28 day issues, the month window of the first issue."""
-    target = cells["issue_id"].str.split("@").str[1]
+    week windows of the first, 7, 14 and 28 day issues, the month window of the first issue.
+    A batch issue is named by its target; `slots` names the live ones (`matched_slots`)."""
+    names = slots or {}
+    target = cells["issue_id"].map(lambda i: names.get(str(i), str(i).split("@")[1]))
     keep = pd.Series(False, index=cells.index)
     for win, targets in NON_OVERLAP.items():
         sel = cells["window"] == win
@@ -298,17 +300,27 @@ def scoring_variants(
 
 
 def _two_part(
-    analysis: str, both: pd.DataFrame, s2: pd.DataFrame, alpha: float = 0.05
-) -> list[dict]:
-    """Test B on its two parts, resampled separately, and S2: an estimate and bound, no verdict."""
+    analysis: str, both: pd.DataFrame, s2: pd.DataFrame, alpha: float = 0.05,
+    cluster_in: pd.DataFrame | None = None,
+) -> list[dict]:  # fmt: skip
+    """Test B on its two parts, resampled separately, and S2: an estimate and bound, no verdict.
+    With `cluster_in` (the sequences table under the cells' own IDs) clusters of neighboring
+    mainshocks, formed over the whole set, are resampled instead, and the parts are not."""
     rows = []
     for name, model, cells in (("B", C.B_MODEL, both), ("S2", C.S2_MODEL, s2)):
         e = C.sequence_effects(cells)
         part = cells.groupby("sequence_id")["part"].first().reindex(e.index)
-        t = C.noninferiority(e.to_numpy(), alpha=alpha, strata=part.to_numpy())
-        rows.append({"analysis": analysis, "hypothesis": name, "model": model,
-                     "sequences": t["sequences"], "prospective": int((part == "prospective").sum()),
-                     "mean": t["mean"], "upper": t["upper"]})  # fmt: skip
+        how: dict[str, Any] = {"strata": part.to_numpy()}
+        if cluster_in is not None:
+            own = cluster_in[cluster_in["sequence_id"].isin(e.index)]
+            how = {"clusters": e.index.map(C.sequence_clusters(own)).to_numpy()}
+        t = C.noninferiority(e.to_numpy(), alpha=alpha, **how)
+        row = {"analysis": analysis, "hypothesis": name, "model": model,
+               "sequences": t["sequences"], "prospective": int((part == "prospective").sum()),
+               "mean": t["mean"], "upper": t["upper"]}  # fmt: skip
+        if cluster_in is not None:  # one cluster per sequence when no two are neighbors
+            row["clusters"] = t.get("clusters", t["sequences"])
+        rows.append(row)
     return rows
 
 
@@ -320,10 +332,9 @@ def prospective(
     """The sensitivity and scoring rows with the prospective answers: test B's two-part set and
     S2, where `sensitivity` and `scoring_variants` hold the batches alone. `scored` is what
     `scoring_variants` collected. A margin other than 0.02 changes only a verdict, which these
-    rows do not carry. Left out, in docs/deviations.md: the non-overlapping subset, the as-of
-    catalog match, the cluster-block bootstrap and the count scores."""
+    rows do not carry."""
     from laf.analysis import SENSITIVITY_SETTLING_DAYS
-    from laf.live_scores import live_samples
+    from laf.live_scores import count_matches, live_samples, matched_slots
 
     seqs = tables["sequences"]
 
@@ -351,8 +362,18 @@ def prospective(
         ),
     )
     rows += _two_part("one-sided 0.025", *main, alpha=0.025)
+    named = matched_slots(live, tables)
+    slots = dict(zip(named["item_id"], named["slot"], strict=True))
+    both, s2 = (c[non_overlapping(c, slots)] for c in main)
+    rows += _two_part("non-overlapping subset", both, s2)
+    exact = exact_match(tables) | count_matches(live, data_dir)
+    both, s2 = (c[c["issue_id"].isin(exact)] for c in main)
+    rows += _two_part("as-of catalog matches the official count", both, s2)
     # live rows carry the frozen inclusion key; the tables use the item's own ID
     own = dict(zip(ls["sequence_id"], ls["table_sequence_id"], strict=True))
+    keys = {v: k for k, v in own.items()}
+    keyed = seqs.assign(sequence_id=seqs["sequence_id"].map(lambda i: keys.get(i, i)))
+    rows += _two_part("cluster-block bootstrap", *main, cluster_in=keyed)
     by_seq = seqs.set_index("sequence_id")
     kinds = {"depth": by_seq["depth_km"].map(depth_class), "region": by_seq["place"].map(region)}
     for name in (*(n for _, n in C.STRATA), "depth under 70 km", "depth 70 km or more",
@@ -364,10 +385,8 @@ def prospective(
                         | (sid.map(kinds["region"]) == name)])  # fmt: skip
         rows += _two_part(f"stratum: {name}", *of)
     for label, variant in SCORE_VARIANTS:
-        kw = dict(variant)
+        kw = {"score": "registered", **variant}  # a log floor alone is the count score's
         invalid = kw.pop("invalid", C.INVALID)
-        if kw.get("score") not in ("probability", "brier"):
-            continue  # the count scores
         s = scored[label] if len(scored[label]) else samples.iloc[:0]
         rows += _two_part(label, *cells(s, live_samples(live, tables, data_dir, **kw),
                                         invalid=invalid))  # fmt: skip

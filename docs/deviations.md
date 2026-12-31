@@ -435,9 +435,10 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     issued stay in `live_missed_*.csv`.
   The count changes nothing that is scored. The sensitivity and scoring tables for test B's
   prospective answers are still to be built. Effect: none on any number so far.
-- 2026-12-31T09:44Z. The sensitivity and scoring rows with test B's prospective answers, the last of the
-  eight pieces of the entry of 2026-12-23T00:31Z, except for four variants named below. Written and
-  tested on development data and synthetic issues; no live answer, score or outcome was read.
+- 2026-12-31T12:20Z. The sensitivity and scoring rows with test B's prospective answers, from the last
+  of the eight pieces of the entry of 2026-12-23T00:31Z. What that piece still lacks is named below.
+  Written and tested on development data and synthetic issues; no live answer, score or outcome was
+  read.
   - `confirmatory_sensitivity_live_*.csv` gives test B on its two-part set and S2, as estimate and
     bound without a verdict: both clean rules, the 3 forward-excluded candidates, valid answers
     only, the whole-answer and worst-case rules, the 2-day settling rule, one-sided 0.025, the
@@ -453,4 +454,25 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
   - Not built for the prospective answers, because the protocol does not say how they apply there:
     the non-overlapping subset, the as-of catalog match, the cluster-block bootstrap together with
     two separate parts, and the count scores. The decision is Tyler's.
+  - Not built for them either: the diagnostics of the count quantiles (how often each log floor
+    binds, the cells above the 97.5% quantile, N-test, PIT, information gain per earthquake), which
+    still cover the batches only.
+  Effect: none on any number so far; nothing confirmatory has been scored.
+- 2026-12-31T12:29Z. The four sensitivity analyses that the entry before this one leaves open
+  for test B's prospective answers. Written and tested on development data and synthetic issues; no
+  live answer, score or outcome was read. The protocol lists the analyses but does not say how they
+  apply to a live issue; these readings are ours, not the protocol's. Decided by Tyler
+  (2026-12-31T12:25Z, "yes to all three entries"):
+  - The non-overlapping subset: a live issue is named by the scheduled slot it fills, as in the
+    on-time table. An issue that fills no slot keeps its day window only.
+  - The as-of catalog match: the count of M>=5 aftershocks is taken from the catalog the model was
+    shown in that live issue, against the count in the official version it is matched to.
+  - The cluster-block bootstrap: neighbors are joined over test B's whole set (section 6:
+    "mainshocks of a model's set"), so a cluster can hold sequences of both parts. In this row the
+    two parts are therefore not resampled separately.
+  - The count scores (six rows), with two readings. The live record keeps nine quantiles of the ETAS
+    refit and not its full distribution, so in the row "full distributions" the nine stand in for
+    it; this can change only the penalty of an invalid answer. And that penalty is the worst
+    baseline's score (section 7), so an issue published without its baselines record is left out of
+    these six rows; `live_items_*.csv` lists it with that reason.
   Effect: none on any number so far; nothing confirmatory has been scored.

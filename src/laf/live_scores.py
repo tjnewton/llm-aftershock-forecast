@@ -19,11 +19,12 @@ import pandas as pd
 from pydantic import ValidationError
 
 from laf.catalog import count_in_window
-from laf.d2 import BASELINES, CONTROL_P
+from laf.d2 import BASELINES, CONTROL_P, scorer
+from laf.forecast import CellForecast
 from laf.items import Item
-from laf.oaf import Circle, parse_forecast_lenient
-from laf.schemas import fields, stated_p5, validate
-from laf.scoring import P_CLIP, brier, log_score_binary
+from laf.oaf import Circle, Forecast, parse_forecast_lenient
+from laf.schemas import QKEYS, fields, stated_p5, validate
+from laf.scoring import LEVELS, P_CLIP, brier, log_score_binary
 from laf.splits import require_outcomes
 from laf.usgs import read_raw
 
@@ -98,11 +99,46 @@ def _status(call: dict, window: str) -> tuple[str, float | None, str]:
     return status, stated_p5(text, stop)[window], ",".join(warn)
 
 
+def _quantiles(call: dict, window: str) -> list[float] | None:
+    """The answer's nine M>=5 count quantiles for one window; None unless the whole answer is
+    valid, the rule of the count score (prereg v2 section 7)."""
+    targets, probs = fields(call.get("paraphrase"))
+    status, parsed, _ = validate(
+        "direct", call.get("text"), call.get("stop_reason"), targets, probs
+    )
+    if status != "ok" or not parsed:
+        return None
+    return [parsed[window]["m5_count_quantiles"][k] for k in QKEYS]
+
+
 def _sp(p: float | None, event: bool, score: str = "probability", clip: float = P_CLIP) -> float:
     """The score of a probability (the primary one: its clipped log score); NaN without one."""
     if p is None or p != p:
         return float("nan")
     return brier(float(p), event) if score == "brier" else log_score_binary(float(p), event, clip)
+
+
+def _version(item: Item, data_dir: Path, update_ms: int) -> Forecast | None:
+    """The official version a matched item was built from, read from its own product; None if
+    that cannot be read."""
+    try:
+        raw = read_raw(data_dir, f"raw/oaf/{item.sequence_id}/{update_ms}.json")
+        f, _ = parse_forecast_lenient(raw)
+    except (FileNotFoundError, ValidationError):
+        return None
+    return f if f.info_cutoff_ms == item.issue_ms else None
+
+
+def _official_counts(f: Forecast | None, window: str) -> CellForecast | None:
+    """The version's published M>=5 count forecast: its nine levels and its whole fractile grid,
+    as `forecast.official_forecast` takes them from the tables."""
+    values = next((b.fractileValues for w in (f.forecast if f else []) if w.label == window
+                   for b in w.bins if b.magnitude == 5.0), None)  # fmt: skip
+    if f is None or not values:
+        return None
+    grid = tuple(f.fractileProbabilities)
+    m5 = tuple(float(values[int(np.flatnonzero(np.isclose(grid, t))[0])]) for t in LEVELS)
+    return CellForecast(m5, None, None, fractiles_m5=(grid, tuple(float(v) for v in values)))
 
 
 def _p_official(bins: pd.DataFrame, item: Item, window: str, data_dir: Path, update_ms: int):
@@ -114,13 +150,9 @@ def _p_official(bins: pd.DataFrame, item: Item, window: str, data_dir: Path, upd
              & (bins["window"] == window) & (bins["magnitude"] == 5.0)]  # fmt: skip
     if len(b):
         return float(b["probability"].iloc[0])
-    try:
-        raw = read_raw(data_dir, f"raw/oaf/{item.sequence_id}/{update_ms}.json")
-        f, _ = parse_forecast_lenient(raw)
-    except (FileNotFoundError, ValidationError):
+    f = _version(item, data_dir, update_ms)
+    if f is None:
         return None
-    if f.info_cutoff_ms != item.issue_ms:
-        return None  # not the version the item was built from
     return next((b.probability for w in f.forecast if w.label == window
                  for b in w.bins if b.magnitude == 5.0), None)  # fmt: skip
 
@@ -167,7 +199,7 @@ COLUMNS = ("item_id", "window", "sequence_id", "table_sequence_id", "kind", "on_
 def live_samples(
     live: Path, tables: dict[str, pd.DataFrame], data_dir: Path = Path("data"),
     score: str = "probability", clip: float = P_CLIP, radius: float = 1.0,
-    settle_days: int | None = None,
+    settle_days: int | None = None, floor: float | None = None,
 ) -> pd.DataFrame:  # fmt: skip
     """One row per released live answer and window, on the outcome snapshot `tables` (the
     columns are kept when nothing is released yet). Item IDs repeat across a sequence's issues
@@ -179,15 +211,20 @@ def live_samples(
     closed at least 21 days before its sequence's catalog end in the snapshot, the
     batch rule (`analysis.PRIMARY_SETTLING_DAYS`).
 
-    `score` ("probability" or "brier"), `clip`, `radius` (the circle's scale) and `settle_days`
-    are the sensitivity variants of prereg v2 section 6, as `laf.d2.analyze` has them. Above 1,
-    `radius` keeps only issues whose catalog query is known to cover it (`issue_times`)."""
+    `score`, `clip`, `floor`, `radius` (the circle's scale) and `settle_days` are the sensitivity
+    variants of prereg v2 section 6, as `laf.d2.analyze` has them. Above 1, `radius` keeps only
+    issues whose catalog query is known to cover it (`issue_times`). Under the count scores
+    (`d2.SCORES`) an answer is valid only as a whole, the ETAS refit always goes through its nine
+    sealed quantiles, and an issue without its baselines record has no rows: the penalty of an
+    invalid answer is the worst baseline's score."""
     from laf.analysis import PRIMARY_SETTLING_DAYS
 
     def sp(p: float | None, event: bool) -> float:
         return _sp(p, event, score, clip)
 
-    worst_p = 1.0 if score == "brier" else -np.log(clip)
+    prob = score in ("probability", "brier")
+    count = scorer("registered" if prob else score, floor)
+    worst_p = float("nan") if not prob else 1.0 if score == "brier" else -np.log(clip)
     covered: set[tuple] = set()
     if radius > 1.0:
         its = tables["issue_times"][tables["issue_times"]["query_covers_x1_5"].astype(bool)]
@@ -205,9 +242,12 @@ def live_samples(
         receipt = d / "receipt.json"
         receipt_ms = json.loads(receipt.read_text(encoding="utf-8"))["receipt_ms"] if (
             receipt.exists()) else None  # fmt: skip
-        # each baseline's sealed probability (records sealed before prompt v3 have none)
-        base = {(b["forecaster"], b["item_id"], b["window"]): b.get("p_m5")
+        # each baseline's sealed probability (records sealed before prompt v3 have none), or its
+        # sealed quantiles for the count scores
+        base = {(b["forecaster"], b["item_id"], b["window"]): b.get("p_m5" if prob else "m5")
                 for b in _jsonl(d / "baselines.jsonl")}  # fmt: skip
+        if not prob and not base:
+            continue  # listed by `live_items`
         # a model's answers from its first model change on are left out and listed
         sealed = seal["sealed_ms"]
         calls = [c for c in _jsonl(d / "calls.jsonl")
@@ -223,14 +263,25 @@ def live_samples(
             on_time = receipt_ms is not None and receipt_ms < first
             if radius > 1.0 and (it.sequence_id, it.issue_ms) not in covered:
                 continue
+            version = None if prob or kind == "strict" else _version(it, data_dir, int(d.name))
             circle = Circle(it.region.lat, it.region.lon, it.region.radius_km * radius)
             own = cat[cat["sequence_id"] == it.sequence_id]  # overlapping catalogs share events
             for w in it.windows:
                 if w.end_ms + settle_ms > catalog_end[it.sequence_id]:
                     continue  # not settled in this snapshot
-                event = count_in_window(own, circle, w.start_ms, w.end_ms, 5.0) >= 1
-                ls = {b: sp(base.get((b, it.item_id, w.label)), event) for b in BASELINES}
-                if kind == "matched":
+                y = count_in_window(own, circle, w.start_ms, w.end_ms, 5.0)
+                event = y >= 1
+                sealed_fc = {b: base.get((b, it.item_id, w.label)) for b in BASELINES}
+                if prob:
+                    ls = {b: sp(p, event) for b, p in sealed_fc.items()}
+                else:
+                    ls = {b: count(q, y, None, b) for b, q in sealed_fc.items()}
+                if kind == "matched" and not prob:
+                    fc = _official_counts(version, w.label)
+                    if fc is None:
+                        continue
+                    ls["official"] = off = count(fc.m5, y, fc, "official")
+                elif kind == "matched":
                     p_off = _p_official(bins, it, w.label, data_dir, int(d.name))
                     if p_off is None:
                         continue  # no published probability: listed by `live_items`
@@ -253,17 +304,22 @@ def live_samples(
                     "elapsed_days": it.elapsed_days, "worst_base_d5": worst - off,
                     "worst_case_d5": worst_p - off, "m5_event": event,
                     **{f"base_d5_{b}": ls[b] - off for b in BASELINES},
-                    "base_d5_constant": sp(CONTROL_P, event) - off,
+                    "base_d5_constant": sp(CONTROL_P, event) - off if prob else float("nan"),
                 }  # fmt: skip
                 for c in calls:
                     if c["item_id"] != it.item_id:
                         continue
                     status, p5, warn = _status(c, w.key)
+                    if prob:
+                        valid, s = p5 is not None, sp(p5, event)
+                    else:
+                        q = _quantiles(c, w.key) if status == "ok" else None
+                        valid, s = q is not None, count(q, y)
                     rows.append({
                         **cell, "model": c["model_requested"], "effort": c.get("effort"),
                         "variant": c.get("paraphrase"), "sample": c["sample"], "status": status,
                         "warnings": warn,
-                        "valid5": p5 is not None, "d5": sp(p5, event) - off,
+                        "valid5": valid, "d5": s - off,
                     })  # fmt: skip
     return pd.DataFrame(rows, columns=list(COLUMNS))
 
@@ -297,7 +353,7 @@ def live_items(
     model change, as the prereg lists late, missed and failed items. `reason` says why an item
     is left out of the tests although it was answered: an extra issue (`extra_issues`), a
     matched item with windows whose published probability cannot be read, or, for the tests
-    against the baselines only, an issue without its baselines record."""
+    against the baselines and the count scores only, an issue without its baselines record."""
     rows = []
     changes, extras = model_changes(live), extra_issues(live)
     for seal_path in sorted(live.glob("*/*/answers.seal.json")):
@@ -334,7 +390,8 @@ def live_items(
                     "no published probability: " + ", ".join(lost[item_id])
                     if lost.get(item_id) else "",
                     "" if has_base else "no baselines record: not in " + (
-                        "S3 and S4" if item_id.endswith("@live-matched") else "S5"),
+                        "S3, S4 and the count scores" if item_id.endswith("@live-matched")
+                        else "S5"),
                 ])),
             })  # fmt: skip
     return pd.DataFrame(rows)
@@ -414,12 +471,11 @@ def timeliness(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     ).reset_index()  # fmt: skip
 
 
-def on_time_by_slot(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """The on-time share of the released matched items by scheduled slot (prereg v2 section 5):
-    of the sequences included as primary, and beside it of all sequences (ADR 0019 reading 13).
+def matched_slots(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """The scheduled slot of every released matched item, by its scoring ID (`live_samples`).
     The slot is the ADR 0004 target the issue fills among the sequence's valid versions in the
-    outcome snapshot and its own issues (a version rejected later keeps its slot); an extra
-    issue (`extra_issues`) has a row of its own. Reads no answer and no outcome."""
+    outcome snapshot and its own issues (a version rejected later keeps its slot); "extra" for
+    an extra issue (`extra_issues`), "other" if it fills none. Reads no answer and no outcome."""
     from laf.tables import select_issue_times
 
     ov, extras = tables["oaf_versions"], extra_issues(live)
@@ -435,6 +491,7 @@ def on_time_by_slot(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame
         for it in _items(d):
             if it.item_id.endswith("@live-matched"):
                 issues.append({
+                    "id": f"{it.item_id}#{d.name}",
                     "key": inc.get("key") or d.parent.name, "tier": inc.get("tier"), "item": it,
                     "extra": d.relative_to(live).as_posix() in extras,
                     "on_time": at is not None and at < seal["items"][it.item_id]["first_window_ms"],
@@ -447,9 +504,42 @@ def on_time_by_slot(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame
                                       "info_cutoff_ms"]}  # fmt: skip
         picks = select_issue_times(x["item"].mainshock.origin_ms, list(cuts))
         slot = next((p.target for p in picks if p.issue_ms == x["item"].issue_ms), "other")
-        rows.append({"slot": "extra" if x["extra"] else slot, "on_time": x["on_time"],
-                     "primary": x["tier"] == "primary"})  # fmt: skip
-    df = pd.DataFrame(rows, columns=["slot", "on_time", "primary"])
+        rows.append({"item_id": x["id"], "slot": "extra" if x["extra"] else slot,
+                     "on_time": x["on_time"], "primary": x["tier"] == "primary"})  # fmt: skip
+    return pd.DataFrame(rows, columns=["item_id", "slot", "on_time", "primary"])
+
+
+def count_matches(live: Path, data_dir: Path = Path("data")) -> set[str]:
+    """The released matched items (scoring IDs) whose shown catalog holds as many M>=5
+    aftershocks as the official version counted, the live form of `sensitivity.exact_match`:
+    after the mainshock, before the cutoff, at M >= 5 - 0.01. Reads no answer and no outcome."""
+    out = set()
+    for d in released(live):
+        for it in _items(d):
+            f = (
+                _version(it, data_dir, int(d.name))
+                if it.item_id.endswith("@live-matched")
+                else None
+            )
+            if f is None:
+                continue
+            official = next(
+                (o.count for o in f.observations if abs(o.magnitude - 5.0) < 1e-9), None
+            )
+            # ponytail: a catalog cut to its last 800 rows adds only its 20 largest events, so a
+            # count above 20 could be low there; use `daily_counts` if that ever happens
+            shown = {(r.utc_time, r.mag, r.dist_km) for r in (*it.catalog, *(it.largest or []))
+                     if r.t_days > 0 and r.mag >= 5.0 - 0.01}  # fmt: skip
+            if official == len(shown):
+                out.add(f"{it.item_id}#{d.name}")
+    return out
+
+
+def on_time_by_slot(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """The on-time share of the released matched items by scheduled slot (`matched_slots`; prereg
+    v2 section 5): of the sequences included as primary, and beside it of all sequences (ADR
+    0019 reading 13); an extra issue has a row of its own."""
+    df = matched_slots(live, tables)
     out = {}
     for name, g in (("primary", df[df["primary"].astype(bool)]), ("all", df)):
         t = g["on_time"].astype(float).groupby(g["slot"])
