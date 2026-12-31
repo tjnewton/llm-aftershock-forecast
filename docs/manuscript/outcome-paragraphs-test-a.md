@@ -261,10 +261,16 @@ questions 1, 3, 4 (the trigger) and 6.
 
 > I ran the registered analysis once, on the outcome snapshot taken at *S* + 90 days
 > ([date_outcome_snapshot]), after both software gates had opened (Section 2.1). No score or
-> test of a confirmatory sequence was computed before that. {The [N_dev] deviations from the
-> protocol are listed in Supplement Section S3; none changed the primary analysis. | The
-> [N_dev] deviations from the protocol are listed in Supplement Section S3; [N_dev_analysis]
-> of them touched the primary analysis: [what changed, and its expected effect].}
+> test of a confirmatory sequence was computed before that. The [N_dev] deviations from the
+> protocol are listed in Supplement Section S3. The score, the margin and the bound of the
+> primary test are as registered. Three points could touch its cells or answers, all fixed
+> before any outcome was opened. A window counts as settled if it closed at least 21 days
+> before the end of its sequence's catalog, not before the snapshot; [N_cells_unsettled] cells
+> were not settled by that rule. A
+> response that the vendor marked as failed was sent again and not scored as invalid
+> ([N_failed_status] {response | responses}). A sequence whose catalog ID had changed was
+> accepted, where the frozen code stopped ([N_seq_id_changed] {sequence | sequences}).
+> {*only if a later deviation touched the primary analysis:* [what changed, and its effect].}
 >
 > The primary set was registered with an expected 89 sequences; on the frozen forecast tables
 > they have 472 issue times and 1,415 cells, a cell being one forecast window at one issue time. The analysis used [N_seq]
@@ -298,9 +304,10 @@ Notes for the author, not for the paper:
 
 - The sentence "The result turns on those sequences" restates L 247 and Section 4.1 of the
   manuscript. It says nothing about which way.
-- The first deviation alternative matches the three entries logged under prereg v2 when this
-  text was written (live reserves, the OpenAI cap for one month, the order of two batches):
-  none changes code, prompt, items or analysis. Check the log again before pasting.
+- [N_dev] is the number of entries in the first group of Supplement Section S3, not of all
+  entries in the log: 11 of 13 when this was written. Three points in them can touch test A: the
+  settling rule and the failed responses of entry 4 (coded in entry 9), and the outcome fetch of
+  entry 10. Check the log and S3 again before pasting.
 - If not all of the primary model's requests could be sent before the model was withdrawn,
   add after the request counts: "[N_unsent] requests were not sent before the model was
   withdrawn; the test uses what was answered" (L 314 to L 317).
@@ -335,9 +342,9 @@ Notes for the author, not for the paper:
 > and generic RJ they give the one-sided 95% upper bound and *p*~sup~, each test at 0.05
 > without correction; against the ETAS refit they give a 95% interval and no test. S3 and S4
 > use each model's own test cells, S5 the on-time strict items of the primary sequences, for
-> which no official forecast exists. For A, for S1 and for the retrospective part of B
-> alone, the table also gives the 10% trimmed mean and the median of the sequence effects
-> (95% percentile bootstrap intervals) and the hierarchical model's mean with its one-sided
+> which no official forecast exists. For A, B and S1 the table also gives the 10% trimmed mean
+> and the median of the sequence effects (95% percentile bootstrap intervals, for B with its two
+> parts resampled separately) and the hierarchical model's mean with its one-sided
 > 95% upper bound; that model estimates an unweighted mean over windows and strata, not the
 > mean over sequences. None of these carries a label (Supplement Section S10).
 
@@ -1010,15 +1017,17 @@ Registered outputs, as section 6 of the protocol names them:
 | `[N_transport]` | requests of the primary set with no answer after ten attempts | `confirmatory_failures_*.csv`, rows of the model, the registered prompt and the primary set's sequences |
 | `[Table S_failures]`, `[Table S_invalid_cells]`, `[Table S_sensitivity]`, `[Sections 3.x]` | numbers of supplement tables and of Results subsections | the manuscript, once laid out |
 | `[date_outcome_snapshot]` | date of the outcome snapshot at *S* + 90 days | `laf outcome-snapshot` (L 483), the snapshot's name |
-| `[N_dev]`, `[N_dev_analysis]` | deviations logged under prereg v2; those that touch the primary analysis | `docs/deviations.md`, prereg v2 section (protocol section 12) |
+| `[N_dev]` | deviations: the entries of the first group in Supplement Section S3 | Supplement Section S3, against the prereg v2 part of `docs/deviations.md` (protocol section 12) |
+| `[N_cells_unsettled]` | cells of the primary set left out because their window had not settled | `confirmatory_attrition_cells_*.csv`, rows of the model and the retrospective arm with `reason` `window not settled` |
 
 **Placeholders that no registered table holds as a column.** Each needs a count made with
 the registered code on the outcome snapshot, and the count is reported as descriptive.
 
 | Placeholder | What it is | Where it can come from |
 |---|---|---|
-| `[N_cells]`, `[N_issues]` | cells and issue times in the primary analysis | rows, and distinct `issue_id`, of the model's cells in `laf.confirmatory` (`confirmatory_cells`), the frame the test table is computed from |
-| `[N_seq_dropped]`, `[N_seq_no_official]`, `[N_seq_no_cell]`, `[N_seq_no_answer]`, `[N_cells_dropped]`, `[N_cells_no_answer]` | attrition against the registered 89 sequences and 1,415 cells, by reason (L 351 to L 352) | the frozen candidate and item tables against the same cells frame; `confirmatory_failures_*.csv` for the cells with no delivered answer |
+| `[N_cells]`, `[N_issues]` | cells and issue times in the primary analysis | cells: also `confirmatory_attrition_*.csv` (`what` cells, `scored`); rows, and distinct `issue_id`, of the model's cells in `laf.confirmatory` (`confirmatory_cells`), the frame the test table is computed from |
+| `[N_seq_dropped]`, `[N_seq_no_official]`, `[N_seq_no_cell]`, `[N_seq_no_answer]`, `[N_cells_dropped]`, `[N_cells_no_answer]` | attrition against the registered 89 sequences and 1,415 cells, by reason (L 351 to L 352) | `confirmatory_attrition_*.csv` (counts by reason) and `confirmatory_attrition_cells_*.csv` (every lost cell and sequence), rows of the model and the retrospective arm; a sequence without a scorable cell, or without a delivered answer in any, is one of which every cell is listed |
+| `[N_failed_status]`, `[N_seq_id_changed]` | responses of the primary set that the vendor delivered with the status `failed`; sequences of the primary set whose catalog ID changed | the batch records: rows with `result` `errored` that have a `usage` key; the outcome snapshot's event files whose `id` differs from the ID in the file name (the tables keep the old ID) |
 | `[N_cells_event]`, `[N_seq_event]` | cells, and sequences, of the primary analysis with at least one M≥5 earthquake | `m5_event` of the scored samples (`d2.analyze`) joined to the same cells frame |
 | `[N_requests]`, `[N_delivered]`, `[N_unsent]` | requests for the primary set with the registered prompt, those answered, those never sent | the batch records. `confirmatory_invalid_*.csv` counts answers per model and prompt over every item the model answered, the sensitivity set included, so it cannot be quoted for the primary set without restricting it |
 | `[N_invalid_by_cause]` | invalid answers for the primary score by cause | the scored samples. The `status` counts of `confirmatory_invalid_*.csv` are by the whole answer and per answer, not per window |

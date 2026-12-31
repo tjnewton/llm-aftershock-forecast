@@ -21,7 +21,7 @@ Not here, and referred to only as "the outcome of (A)": test A itself, its negat
 - **Authority.** The frozen protocol, cited as "prereg" with its section or decision number.
   Section numbers without "prereg" are those of the manuscript. Where the protocol and the
   manuscript's methods differ, the protocol is followed and the difference is listed in
-  Section 7.
+  Section 7; the two points of G8 there follow Supplement Section S3 instead.
 - **Placeholders.** Every quantity is a named placeholder in square brackets, for example
   [mean_B] or [on-time share, slot 1 d]. A comma inside a placeholder separates the quantity
   from what it is indexed by: [upper_S3, model] is one value per model. Section 8 lists every
@@ -440,7 +440,13 @@ the primary set the count of Section 2.8 makes it unlikely).
 > No two mainshocks of [model]'s set lie within 100 km and 30 days of each other, so the
 > cluster-block bootstrap repeats the main analysis.
 
-For `claude-opus-5-5` (retrospective part) and `claude-opus-4-6` the row is an estimate and
+Not for `claude-opus-5-5`: its cluster row resamples test B's two parts together, where the test
+resamples them separately, so without neighbors it still is not the main analysis. There write:
+"No two mainshocks of test B lie within 100 km and 30 days of each other; the row differs from
+the test only in resampling the two parts together."
+
+For `claude-opus-5-5` (test B's two parts, live sensitivity table; in this row the clusters are
+resampled over both parts together) and `claude-opus-4-6` the row is an estimate and
 a bound without a verdict: "[N_clusters, model] clusters among [N_seq_sens, cluster, model]
 sequences; upper bound [upper_sens, cluster, model] against [upper_sens, main, model]".
 
@@ -515,6 +521,11 @@ largest, and the paper says so" (prereg 5).
 > bootstrap recovers an event that the sample missed. Test B therefore cannot rule out a
 > deficit that shows only when such an earthquake occurs. [N_seq_B_event] of its
 > [N_seq_B] sequences had an M≥5 earthquake in at least one scored window.
+
+**Extra forecasts** (*only if there is any; Supplement Section S3, entry 7*). "[N_extra_B] on-time
+live {forecast | forecasts}, issued for a slot that already had a forecast after the catalog
+magnitude had been revised, {is | are} not in test B; with {it | them} the mean is [mean_B_extra]
+([lower_B_extra] to [upper_B_extra])."
 
 **The three patterns** (*the registered row decides; no other wording; docs/adr/0019,
 reading 14*):
@@ -704,10 +715,9 @@ model [...] is a robustness check that estimates an unweighted mean over windows
 not the mean of sequence means. If it fails to converge or cannot be fitted (too few
 sequences), that is reported in its row and the analysis goes on." (prereg 6) The template is
 written for a test [test]; for (A) it belongs with A's paragraph and Figure 3, and is given
-here so that the wording is the same across tests. For B the registered tables carry the
-trimmed mean, the median and the hierarchical model on its retrospective part only (Section
-7, gap G1), so in those templates write "the retrospective part of test B" for [test] and
-compare with [mean_B_retro]. The influence template covers test B as a whole.
+here so that the wording is the same across tests. For B the live table's row `B` carries the
+trimmed mean, the median and the hierarchical model on its two parts together, so in those
+templates compare with [mean_B]. The influence template covers test B as a whole too.
 
 **Template, trimmed mean and median (labeled: descriptive, beside the mean).**
 
@@ -800,8 +810,10 @@ says whether the row records, for the primary model, that the bound is below the
 | `count score (nine quantiles)` and its five variants | count, count floor 1e-4, count floor 1e-8, count NB tail, count full, log-QS | all three | no (3.11) |
 | `region radius x0.5`, `x1.5` | radius 0.5, radius 1.5 | all three | yes (3.11) |
 
-For `claude-opus-5-5` every row is computed on the retrospective part of test B (Section 7,
-gap G1).
+For `claude-opus-5-5` the row to quote is the one on test B's two parts, in the live
+sensitivity table, which also has S2. The margins 0.05 and 0.10 and v3B exist for its
+retrospective part only, in the sensitivity table, and are named so: the margins change a
+verdict that B does not carry, and the live arm never asks v3B. It has no release contrast (3.9).
 
 **Template (labeled: sensitivity analyses).**
 
@@ -891,7 +903,7 @@ upper bound.
 - in every case, after it: "No test of a difference between strata was registered, so I do
   not interpret the order."
 
-For `claude-opus-5-5` (retrospective part of B) and `claude-opus-4-6` the same sentence with
+For `claude-opus-5-5` (test B's two parts) and `claude-opus-4-6` the same sentence with
 their placeholders, moved to the supplement if space is short.
 
 **Template, depth and region (labeled: estimates without a verdict).**
@@ -1134,8 +1146,8 @@ scored in (A); "information gain" without "over the official forecast" and "coun
 **What the protocol fixes.** "Invalid rates are reported per model and arm (retrospective
 batches, prospective answers)"; by stratum and by whether an M≥5 earthquake occurred in the
 cell; "Persistent failures are listed and left out"; inconsistent probabilities "are
-warnings with reported rates, not invalid" (prereg 7). The registered table by stratum and
-event covers the retrospective batches (Section 7, gap G2).
+warnings with reported rates, not invalid" (prereg 7). The table by stratum and event
+holds both arms, one `arm` each.
 
 **Template (labeled: reported rates).**
 
@@ -1167,9 +1179,9 @@ event covers the retrospective batches (Section 7, gap G2).
 
 > Two kinds of inconsistency inside an answer were counted and not penalized, because each
 > target is scored on its own numbers. The probability at a larger magnitude exceeded the
-> one at a smaller magnitude in [warn_rate_prob_order, model] of [model]'s answers, and the
+> one at a smaller magnitude in [warn_rate_prob_order, model] of [model]'s valid answers, and the
 > stated probability lay outside the range that the same answer's nine quantiles leave for
-> it in [warn_rate_prob_outside_quantiles, model] (*per model, or a table*).
+> it in [warn_rate_prob_outside_quantiles, model] (*per model and arm, or a table*).
 
 (b) No abstract or conclusions sentence. (c) May not say: that invalid answers "did not
 affect the result" unless outcome W-0 or W-1 of 2.4 holds; an invalid answer described as
@@ -1265,9 +1277,10 @@ reported." (prereg 4)
   cell, so the analyses use all of them."
 - some: "[N_seq_dropped, test] of [test]'s sequences dropped out
   ([N_seq_dropped_no_version, test] without a valid official version,
-  [N_seq_dropped_no_cell, test] without a cell whose window had been closed for 21 days at
-  the outcome snapshot or without a delivered answer), leaving [N_seq_A], [N_seq_S1] and
-  [N_seq_B_retro]. The sequences that dropped out are listed in Table [attrition table]."
+  [N_seq_dropped_no_cell, test] without a cell that had settled, had a published probability
+  and had a delivered answer), leaving [N_seq_A], [N_seq_S1] and
+  [N_seq_B_retro]. A cell had settled when its window closed at least 21 days before the end of
+  its sequence's catalog (Section 2.7). The sequences that dropped out are listed in Table [attrition table]."
 
 (b) None. (c) May not say: "all 89 sequences" (or 23, or 7) where the registered output
 holds fewer; any reason for a drop-out that the listing does not give.
@@ -1423,8 +1436,12 @@ without text, is scored under section 7, never excluded." (prereg 5)
 > [N_matched_late, all sequences] were late. Of the answers due on the issued items,
 > [N_failed_answers, claude-opus-5-5] of `claude-opus-5-5`'s and [N_failed_answers, gpt-6.1-sol] of
 > `gpt-6.1-sol`'s were never delivered and [N_missed_budget, all] were not requested for
-> lack of budget (Section 3.x). Nothing was forecast after the fact. A delivered answer that
-> was invalid is not among these: it was scored with the registered penalty ([N_invalid,
+> lack of budget (Section 3.x). No missed version was forecast afterward. {*only if any:*
+> [N_versions_late_built] {version | versions} whose first try failed {was | were} built and
+> issued later, and {is | are} kept and scored (Supplement Section S3, entry 4).} {*only if any:*
+> [N_extra] extra {forecast | forecasts} {is | are} listed and {enters | enter} no test
+> (Supplement Section S3, entry 7).} A delivered
+> answer that was invalid is not among these: it was scored with the registered penalty ([N_invalid,
 > claude-opus-5-5, prospective] and [N_invalid, gpt-6.1-sol, prospective] forecasts of a
 > window).
 
@@ -1492,7 +1509,8 @@ against its own, which opens "at the next full hour at least 30 minutes after de
 > time: those issues enter S5 and neither test B nor S2. In [N_issues_both_late] both were
 > late ([both late reasons]), and they enter no test. The answers to late items were still
 > sealed and released with the others; like every released issue they are scored on the
-> outcome snapshot and listed, and they enter no registered test.
+> outcome snapshot and listed{*only if any:* , except a strict item without a baselines record,
+> which is listed only}, and they enter no registered test.
 
 - no issue with both late: drop the sentence on them.
 - S5 and test B therefore differ in what they hold: "S5 therefore holds early issues that
@@ -1582,7 +1600,7 @@ outside them is marked.
 
 > **Figure 4.** Score differences from the official forecast by time since the mainshock.
 > Each panel is one tested model on its own sequences: `gpt-5.1` ([N_seq_A] sequences),
-> `claude-opus-5-5` on the retrospective part of test B ([N_seq_B_retro]) and
+> `claude-opus-5-5` on the two parts of test B ([N_seq_B]) and
 > `claude-opus-4-6` ([N_seq_S1]). Filled symbols: the mean over sequences of each sequence's
 > mean dS, in nats per cell, in the three registered strata: under 1 day
 > ([N_seq_sens, under 1 day, model] sequences with a cell there), 1 to 7 days
@@ -1785,19 +1803,19 @@ and 10 (the text follows the registered output or the narrower set).
 **Gaps between what the protocol lists and what the registered outputs hold.** None changes
 a decision rule; each decides which placeholder can be filled without a new computation.
 
-- G1. For `claude-opus-5-5`, the main table's row (trimmed mean, median, hierarchical
-  model), the sensitivity table, the scoring variants, the diagnostics and the invalid
-  rates by cell are computed from the batch answers, that is, on the retrospective part of
-  test B. For B as a whole and for its prospective part the registered live table holds the
-  mean and both bounds; the influence table covers both parts.
-- G2. Invalid rates by stratum and by whether an M≥5 earthquake occurred are registered for
-  the retrospective batches. The prospective answers have rates per model and arm only.
-- G3. No registered table gives the on-time share by slot. The timeliness table compares
-  on-time with late matched items by counts and medians, over primary and secondary
-  sequences together. The share by slot comes from the listing of live items joined to the
-  slot in the detector's log, as prereg 5 describes for the dry run.
-- G4. The warning rates of prereg 7 have no table named in prereg 6; they come from the
-  `warnings` column of the per-sample table.
+G1 to G4 were open when this file was written and have been closed since, before any
+confirmatory outcome was opened, by code that Supplement Section S3 lists (entries 10, 12 and
+13).
+
+- G1 (closed). For `claude-opus-5-5` the live table's row `B` holds the trimmed mean, the median
+  and the hierarchical model on test B's two parts, and the live sensitivity table the
+  sensitivity and scoring rows on the two parts and for S2. The main, sensitivity and scoring
+  tables still hold its retrospective part alone. The diagnostics are G6.
+- G2 (closed). The invalid cells table has the prospective answers of B and S2 as an arm of its
+  own.
+- G3 (closed). The slot table gives the on-time share by slot, for the primary sequences and for
+  all.
+- G4 (closed). The invalid table has the two warning rates, over valid answers only.
 - G5. S3, S4 and S5 superiority rows hold the mean, the one-sided upper bound and a p-value,
   and no lower bound, so they have no two-sided interval.
 - G6. The diagnostics cover the three models tested on batches, the official forecast and
@@ -1806,10 +1824,15 @@ a decision rule; each decides which placeholder can be filled without a new comp
 - G7. Several counts in the templates are descriptive and have no named output: the
   sequences with an M≥5 earthquake in a scored window, the first-day cells of a prospective
   set, the share of stated probabilities at or below the clip, the number of M≥6
-  earthquakes, the reasons for attrition, and the cells lost to failures or to budget.
+  earthquakes, and the cells lost to budget (the attrition tables say only that no answer was
+  delivered).
   Section 8 marks each "no named output" with the table it can be counted from.
-- G8. I found no place where the manuscript's methods (Sections 2.7 to 2.10) contradict the
-  protocol on any test or analysis written here.
+- G8. The manuscript's methods (Sections 2.7 to 2.10) differ from the protocol's text on an
+  analysis written here in two places that I know of, both in Supplement Section S3, entry 4.
+  Section 2.7 counts the 21 days of settling back from the end of the sequence's catalog, as the
+  code does, where Section 4 of the protocol counts them from the outcome snapshot. Section 2.9
+  keeps a version whose first try failed and that was issued late, where the protocol says
+  "never backfilled".
 
 ## 8 Placeholders
 
@@ -1823,7 +1846,10 @@ the main table (`confirmatory_<snapshot>.csv`; `confirmatory.report` and
 `sensitivity.diagnostics`), the influence table (`confirmatory_influence_*`;
 `confirmatory.influence`), the invalid tables (`confirmatory_invalid_*` and
 `confirmatory_invalid_cells_*`), the failures table (`confirmatory_failures_*`), the
-timeliness table (`confirmatory_timeliness_*`; `live_scores.timeliness`), the descriptive
+timeliness table (`confirmatory_timeliness_*`; `live_scores.timeliness`), the live sensitivity
+table (`confirmatory_sensitivity_live_*`; `sensitivity.prospective`), the slot table
+(`live_on_time_by_slot_*`; `live_scores.on_time_by_slot`), the attrition tables
+(`confirmatory_attrition_*` and `confirmatory_attrition_cells_*`; `laf.attrition`), the descriptive
 table (`confirmatory_descriptive_*`; `laf.descriptive`), the live items listing
 (`live_items_*`; `live_scores.live_items`) and the missed listing (`live_missed_*`;
 `live_scores.unissued`). "No named output" means that prereg 6 names no table for the
@@ -1841,7 +1867,7 @@ quantity; the entry says what it can be counted from.
 | Placeholder | What it is | Supplied by |
 |---|---|---|
 | [model], [baseline], [forecaster], [test], [group], [variant], [slot] | the index of a sentence that is repeated: a model, a baseline (the rule of thumb, generic RJ, the ETAS refit), a forecaster (a model, the official forecast or a baseline), a test (A, B, S1, S2), a stratum group, a scoring variant, a slot of the issue schedule | chosen by the author |
-| [sensitivity table], [invalid table], [invalid cells table], [failures table], [descriptive table], [attrition table], [timeliness table], [live items table], [missed table] | numbers of the supplement's tables | assigned when the supplement is assembled |
+| [sensitivity table], [invalid table], [invalid cells table], [failures table], [descriptive table], [attrition table], [timeliness table], [slot table], [live items table], [missed table] | numbers of the supplement's tables | assigned when the supplement is assembled |
 | "Section 3.x" | a cross-reference inside the Results | assigned when Section 3 is assembled |
 
 ### 8.3 Secondary tests with a rule (Section 2)
@@ -1853,7 +1879,7 @@ quantity; the entry says what it can be counted from.
 | [N_seq_S4, model], [mean_S4_RJ, model], [upper_S4_RJ, model], [p_S4_RJ, model] | S4 against generic RJ, as S3 | the same tables, rows `S4` with `reference` `generic_rj` |
 | [N_superior_S4], [models_superior_S4] | as for S3 | the same rows |
 | [mean_S4_ETAS, model], [lower95_S4_ETAS, model], [upper95_S4_ETAS, model] | S4 against the ETAS refit: mean and 95% interval | the same tables, rows `S4` with `reference` `etas` (`lower95`, `upper95`) |
-| [N_seq_S5], [N_items_S5], [N_items_S5, model] | sequences and on-time strict items in S5, in all and answered by a model | sequences: live table, rows `S5`; items: live items listing (strict items with `on_time`), no named count |
+| [N_seq_S5], [N_items_S5], [N_items_S5, model] | sequences and on-time strict items in S5, in all and answered by a model | sequences: live table, rows `S5`; items: live items listing (released strict items with `on_time`, of the primary sequences, whose `reason` names neither an extra forecast nor a missing baselines record), no named count |
 | [N_seq_S5, model], [N_cells_S5, model] | S5 per model: sequences and cells | live table, rows `S5` (`sequences`); cells: no named output, counted from the on-time strict rows of `live_scores.live_samples` |
 | [mean_S5, model, baseline], [upper_S5, model, baseline], [p_S5, model, baseline] | S5 per model and baseline (rule of thumb, generic RJ): mean difference, upper bound, p-value | live table, rows `S5` with `reference` `naive` or `generic_rj` |
 | [mean_S5, model, ETAS refit], [lower95_S5_ETAS, model], [upper95_S5_ETAS, model] | S5 against the ETAS refit: mean and 95% interval | live table, rows `S5` with `reference` `etas` |
@@ -1865,30 +1891,32 @@ quantity; the entry says what it can be counted from.
 |---|---|---|
 | [N_seq_B], [mean_B], [lower_B], [upper_B] | test B joined: sequences, mean dS, the two ends of its 90% interval | live table, row `B` (`sequences`, `mean`, `lower`, `upper`) |
 | [N_seq_B_retro], [mean_B_retro], [lower_B_retro], [upper_B_retro] | the retrospective part alone | live table, row `B retrospective part` |
+| [N_extra], [N_extra_B] | live forecasts left out as extra, in all; those of them that would enter test B (on-time matched items of its prospective sequences) | live items listing: distinct `issue` whose `reason` starts with "extra"; the second, of these the on-time matched items of primary sequences with a mainshock from *L* to *S* |
+| [mean_B_extra], [lower_B_extra], [upper_B_extra] | test B with the extra forecasts | live table, row `B with extra forecasts` (there only if any) |
 | [N_seq_B_pro], [mean_B_pro], [lower_B_pro], [upper_B_pro] | the prospective part alone | live table, row `B prospective part` |
 | [N_seq_B_retro_cand], [N_seq_B_retro_supp] | retrospective sequences from the candidate list and from the supplementary snapshot | no named output; the sequences of the row above, split by the snapshot they come from |
-| [N_cells_B_retro], [N_cells_B_pro], [N_cells_B_pro_day1] | cells in each part, and prospective cells from the first day | no named output; the cells of `confirmatory.b_parts` (`part`, `stratum`) |
+| [N_cells_B_retro], [N_cells_B_pro], [N_cells_B_pro_day1] | cells in each part, and prospective cells from the first day | prospective: attrition table (`what` cells, `scored`); the retrospective part and the first day: no named output, the cells of `confirmatory.b_parts` (`part`, `stratum`) |
 | [N_seq_B_event], [N_seq_S1_event], [N_seq_S2_event] | sequences of the test with an M≥5 earthquake in at least one scored window | no named output; the `m5_event` column of the per-sample tables (`d2.analyze`, `live_scores.live_samples`) |
 | [size_B_sim] | simulated size of the bound at a nominal 0.05 and 33 sequences | not a result of this analysis: prereg 6, "Simulated size", the line "At N = 33"; as in Section 2.8 |
 | [size_S1_sim] | the same at 23 sequences | prereg 6, same paragraph, the line "S1 (Opus 4.6-like effects, N = 23)"; as in Section 2.8 |
-| [N_seq_S1], [N_cells_S1], [mean_S1], [lower_S1], [upper_S1] | S1: sequences, cells, mean dS, 90% interval | main table, row `claude-opus-4-6` (`sequences`, `mean`, `lower`, `upper`); cells: no named output, from `confirmatory.confirmatory_cells` |
-| [N_seq_S2], [N_cells_S2], [mean_S2], [lower_S2], [upper_S2] | S2: the same | live table, row `S2`; cells: no named output, from `confirmatory.b_parts` |
+| [N_seq_S1], [N_cells_S1], [mean_S1], [lower_S1], [upper_S1] | S1: sequences, cells, mean dS, 90% interval | main table, row `claude-opus-4-6` (`sequences`, `mean`, `lower`, `upper`); cells: attrition table (`what` cells, `scored`) |
+| [N_seq_S2], [N_cells_S2], [mean_S2], [lower_S2], [upper_S2] | S2: the same | live table, row `S2`; cells: attrition table (`what` cells, `scored`) |
 | [N_seq_inf, test], [mean_inf, test], [upper_inf, test], [lower_inf, test] | informative-sequence estimand per test: sequences, mean dS, bounds (a lower bound exists for B and S2 only) | A and S1: secondary table, rows `informative`; B and S2: live table, rows `informative` |
 | [mean_RJ, test], [lower_RJ, test], [upper_RJ, test] | generic RJ minus the official forecast on B's and S1's cells | B: live table, row `assay` for `claude-opus-5-5`; S1: secondary table, row `assay` for `claude-opus-4-6` (`generic_rj_mean`, `generic_rj_lower`, `generic_rj_upper`) |
-| [mean, test], [trimmed, test], [trimmed_lo, test], [trimmed_hi, test], [median, test], [median_lo, test], [median_hi, test] | mean, 10% trimmed mean and median of the sequence effects, the last two with 95% bootstrap intervals; also used with a model's name in 3.14 | main table (`trimmed_mean`, `trimmed_lo`, `trimmed_hi`, `median`, `median_lo`, `median_hi`); for `claude-opus-5-5` the retrospective part of B (gap G1) |
+| [mean, test], [trimmed, test], [trimmed_lo, test], [trimmed_hi, test], [median, test], [median_lo, test], [median_hi, test] | mean, 10% trimmed mean and median of the sequence effects, the last two with 95% bootstrap intervals; also used with a model's name in 3.14 | main table (`trimmed_mean`, `trimmed_lo`, `trimmed_hi`, `median`, `median_lo`, `median_hi`); for test B the live table, row `B`, the same columns |
 | [mean_without_min, test], [mean_without_max, test], [seq_max_influence, test], [effect_max, test], [mean_without_top, test], [upper_without_top, test] | leave-one-sequence-out: the range of the mean, the sequence whose removal moves it most, that sequence's effect, and the mean and bound without it | influence table, `hypothesis` A or B (`sequence_id`, `effect`, `mean_without`, `upper_without`) |
 | [N_seq_flip, A], [seqs_flip, A] | sequences whose removal moves (A)'s bound across the margin | influence table (`noninferior_without` against the main table's `noninferior`) |
-| [hier_mu, test], [hier_se, test], [hier_upper, test], [hier_warnings, test], [hier_error, test] | hierarchical model: mean, standard error, one-sided 95% upper bound, warnings, error text | main table (`hier_mu`, `hier_se`, `hier_upper`, `hier_converged`, `hier_warnings`, `hier_error`) |
+| [hier_mu, test], [hier_se, test], [hier_upper, test], [hier_warnings, test], [hier_error, test] | hierarchical model: mean, standard error, one-sided 95% upper bound, warnings, error text | main table (`hier_mu`, `hier_se`, `hier_upper`, `hier_converged`, `hier_warnings`, `hier_error`); for test B the live table, row `B` |
 
 ### 8.5 Sensitivity, strata, contamination, scores (Sections 2.4 to 2.6, 3.7 to 3.11)
 
 | Placeholder | What it is | Supplied by |
 |---|---|---|
-| [N_seq_sens, row, model], [mean_sens, row, model], [upper_sens, row, model] | a sensitivity row for a model: sequences, mean dS, one-sided 95% upper bound. Rows by short name: main, margin 0.05, margin 0.10, all clean, unbuffered, release-date rule, forward-excluded, non-overlapping, v3B, valid only, whole answer, worst case, exact match, 2-day settling, one-sided 0.025, cluster, under 1 day, 1 to 7 days, 7 days or more, shallow, deep, Alaska, Marianas, other regions | sensitivity table (`analysis`, `model`, `sequences`, `mean`, `upper`, `noninferior`); the table in 3.7 maps short names to `analysis` |
-| the same with rows clip 0.0001, clip 0.01, Brier, count (and its variants), radius 0.5, radius 1.5 | score and outcome variants | scoring table, same columns |
+| [N_seq_sens, row, model], [mean_sens, row, model], [upper_sens, row, model] | a sensitivity row for a model: sequences, mean dS, one-sided 95% upper bound. Rows by short name: main, margin 0.05, margin 0.10, all clean, unbuffered, release-date rule, forward-excluded, non-overlapping, v3B, valid only, whole answer, worst case, exact match, 2-day settling, one-sided 0.025, cluster, under 1 day, 1 to 7 days, 7 days or more, shallow, deep, Alaska, Marianas, other regions | sensitivity table (`analysis`, `model`, `sequences`, `mean`, `upper`, `noninferior`); for `claude-opus-5-5` the live sensitivity table, rows with `hypothesis` B (no `noninferior`), except the rows that 3.7 names; the table in 3.7 maps short names to `analysis` |
+| the same with rows clip 0.0001, clip 0.01, Brier, count (and its variants), radius 0.5, radius 1.5 | score and outcome variants | scoring table, same columns; for `claude-opus-5-5` the live sensitivity table |
 | [N_rows_verdict], [N_rows_differ], [rows_differ] | rows that carry a verdict for the primary model, without `main`, `margin 0.05`, `margin 0.1` and `one-sided 0.025` (Section 2.6 reports the last three); those of them whose `noninferior` differs from the main row's | sensitivity and scoring tables, `noninferior` for `gpt-5.1-2025-11-13` |
 | [mean_sens_min], [row_min], [mean_sens_max], [row_max] | smallest and largest mean dS among the verdict rows, and their rows | the same |
-| [N_clusters, model] | clusters of neighboring mainshocks in a model's set | sensitivity table, row `cluster-block bootstrap` (`clusters`) |
+| [N_clusters, model] | clusters of neighboring mainshocks in a model's set | sensitivity table, row `cluster-block bootstrap` (`clusters`); for `claude-opus-5-5` the live sensitivity table |
 | [N_before, model], [N_after, model], [mean_release, model], [lower_release, model], [upper_release, model] | release contrast: sequences before and after the model's release, difference of mean dS, 90% interval | sensitivity table, row `before minus after the model's release` (`mean`, `lower`, `upper`; the row gives the total, the two group sizes are counted from the sequences table and the release dates of prereg 6) |
 | [share_p_at_clip, model] | share of a model's answer-windows with a stated M≥5 probability at or below 0.001 | no named output; the per-sample table of `d2.analyze` |
 | [scores_sign_differ] | score variants whose mean has the other sign than the primary score's | scoring table |
@@ -1900,11 +1928,11 @@ quantity; the entry says what it can be counted from.
 | [n_test_fail, forecaster], [pit_ks, forecaster], [above_q975, forecaster], [ig_per_quake, forecaster], [floor_binds, 1e-6, forecaster], [N_answers_diag, forecaster] | per forecaster's M≥5 count quantiles: share failing the number test, largest distance of the PIT from uniform, forecasts with the observed count above the 97.5% quantile, information gain per earthquake over the official forecast, share where the floor binds, forecasts counted | diagnostics table (`n_test_fail`, `pit_ks`, `above_q975`, `ig_per_quake`, `floor_1e-06_binds`, `answers`) |
 | [N_quakes_diag, forecaster] | M≥5 earthquakes counted in the gain per earthquake | no named output; computed inside `sensitivity.diagnostics` and not written |
 | PIT histogram shape (the pattern chosen in 3.12) | read from Figure 5a | the per-cell PIT values of `sensitivity.diagnostics` (not written to the table) |
-| [N_answers, model, arm]; [N_answer_windows, model, arm], [N_invalid, model, arm], [invalid_rate, model, arm], [N_invalid_whole, model, arm] | whole answers; then, in forecasts of a window (one answer, one window, so up to three per answer): all of them, those invalid for the primary score, their rate, and those invalid by the whole answer, per model and arm (retrospective, prospective; `v3B` as its own prompt) | invalid table (`sensitivity.invalid_rates`, counts by `status` and `invalid_rate`), which follows the whole-answer rule; for the primary score, invalid cells table (`invalid`, beside `invalid_whole_answer`) for the registered prompt in the retrospective arm; for `v3B` and for the prospective arm, no named output: the `valid5` column of the per-sample tables (`d2.analyze`, `live_scores.live_samples`) |
+| [N_answers, model, arm]; [N_answer_windows, model, arm], [N_invalid, model, arm], [invalid_rate, model, arm], [N_invalid_whole, model, arm] | whole answers; then, in forecasts of a window (one answer, one window, so up to three per answer): all of them, those invalid for the primary score, their rate, and those invalid by the whole answer, per model and arm (retrospective, prospective; `v3B` as its own prompt) | invalid table (`sensitivity.invalid_rates`, counts by `status` and `invalid_rate`), which follows the whole-answer rule; for the primary score, invalid cells table (`invalid`, beside `invalid_whole_answer`, by `arm`) for the registered prompt on the cells of the tests; for `v3B` and for prospective answers outside those cells, no named output: the `valid5` column of the per-sample tables (`d2.analyze`, `live_scores.live_samples`) |
 | [N_invalid_event_cells], [share_invalid_event_cells], [share_event_cells, model], [share_invalid_day1] | invalid answer-windows in cells with an M≥5 earthquake, their share, the share of all answer-windows in such cells, and the share of invalid ones in the first day | invalid cells table (`stratum`, `m5_event`, `answers`, `invalid`) |
-| [N_failures, model], [N_cells_lost_failures, model] | requests never answered after the retries, and the cells they remove | failures table; cells: no named output |
+| [N_failures, model], [N_cells_lost_failures, model] | requests never answered after the retries, and the cells they remove | failures table; cells: attrition cells table, `reason` `every answer failed` (batches) |
 | [N_model_mismatch, model] | batch answers that named another model | invalid table, status `model_mismatch` |
-| [warn_rate_prob_order, model], [warn_rate_prob_outside_quantiles, model] | share of answers with a probability at a larger magnitude above the one at a smaller, and with a probability outside the range of the same answer's quantiles | no named output (gap G4); `warnings` of the per-sample table (`incoherent_probabilities`, `probability_outside_quantiles`) |
+| [warn_rate_prob_order, model], [warn_rate_prob_outside_quantiles, model] | share of answers with a probability at a larger magnitude above the one at a smaller, and with a probability outside the range of the same answer's quantiles | invalid table (`incoherent_probabilities_rate`, `probability_outside_quantiles_rate`), over the valid answers |
 | [N_seq_desc, model], [mean_desc, model] | descriptive models (`claude-sonnet-4-6`, retrospective `gpt-6.1-sol`): sequences and mean dS at M≥5 | main table, the model's row (no bound, no status) |
 | [dP_m4, model], [dS_m4, model], [dP_m3, model], [dS_m3, model], [N_seq_m3, model], [N_cells_m3, model] | mean difference from the official forecast at M≥4 and M≥3, for the probability and for the count quantiles; sequences and cells at M≥3 | descriptive table, measures `dP_m4`, `dS_m4`, `dP_m3`, `dS_m3` (`sequences`, `cells`, `mean`) |
 | [models_sign_differ] | models whose M≥4 or M≥3 mean has the other sign than their M≥5 mean | descriptive table against the main table |
@@ -1913,7 +1941,7 @@ quantity; the entry says what it can be counted from.
 | [D1 result: ...] | the behavioral probes' registered summary | the D1 tables (`laf d1`), development items, no outcome |
 | [share_hindsight_changed], [hindsight forecast change: ...], [hindsight score change, development, ...] | hindsight effect: share of cells whose forecast changes, the size of the change per forecaster, and the score change on development data | `laf hindsight` (ADR 0016): forecast differences on every sequence, score differences on development data only |
 | [N_seq_supp_M5] | M≥5 sequences of the supplementary snapshot before any drop-out; drop-outs of test B's retrospective part are counted against 7 plus this number | no named output; the supplementary snapshot's sequences table |
-| [N_seq_dropped, test], [N_seq_dropped_no_version, test], [N_seq_dropped_no_cell, test] | sequences of a registered set that contribute no cell, by reason | no named output; the expected set (`confirmatory.eligible`) against the `sequences` of the test's row |
+| [N_seq_dropped, test], [N_seq_dropped_no_version, test], [N_seq_dropped_no_cell, test] | sequences of a registered set that contribute no cell, by reason | attrition table (`what`, `expected`, `scored`; whole sequences by reason) and attrition cells table (sequences of which every cell is listed as lost) |
 
 ### 8.7 Prospective arm (Section 4, Figure 6)
 
@@ -1923,13 +1951,14 @@ quantity; the entry says what it can be counted from.
 | [N_seq_pro_eligible], [N_seq_pro_detected_late], [N_seq_pro_secondary] | sequences with a mainshock from *L* to *S* included as primary at first detection; those of them detected after the 26th; sequences followed as secondary | `laf live-status`; the `inclusion.json` records of the `live` branch |
 | [N_seq_pro_no_on_time], [N_seq_pro_no_issue], [N_seq_pro_not_scorable], [N_seq_pro_mag_down], [N_seq_pro_mag_up] | eligible sequences without an on-time matched item, without any issue, without a scorable cell; sequences whose magnitude crossed M5 after first detection | no named output; live items listing, missed listing, and the outcome snapshot's sequences table against `inclusion.json` |
 | [N_matched, primary], [N_matched_on_time, primary], [N_matched, all sequences], [N_matched_on_time, all sequences], [N_matched_late, all sequences] | matched items issued, on time and late, on primary sequences and on all | live items listing (`on_time`); all sequences: timeliness table (`items` by `on_time`) |
-| [on-time share, slot first], [on-time share, slot 1 d], [on-time share, slot 3 d], [on-time share, slot 7 d], [on-time share, slot 14 d], [on-time share, slot 28 d], [on-time share, all slots], [on-time share, all slots, all sequences], [on-time share, slot], [N_on_time, slot ...], [N_issued, slot ...] | share and counts of matched items sealed on time, by slot of the issue schedule | no named output (gap G3); live items listing (`on_time`) with the slot from the detector's log (`detection` records) |
+| [on-time share, slot first], [on-time share, slot 1 d], [on-time share, slot 3 d], [on-time share, slot 7 d], [on-time share, slot 14 d], [on-time share, slot 28 d], [on-time share, all slots], [on-time share, all slots, all sequences], [on-time share, slot], [N_on_time, slot ...], [N_issued, slot ...] | share and counts of matched items sealed on time, by slot of the issue schedule | slot table (`primary_share`, `primary_on_time`, `primary_items`, and the same for `all`). A share over several rows is their summed `on_time` over their summed `items`. A version that fills two targets has a row of its own with both names (`first+1d`) and counts in both slots; `extra` and `other` have their own rows and belong to no slot |
 | [on-time share, strict] | share of strict items sealed on time | live items listing |
 | [dry-run on-time shares] | the dry run's shares by slot | not a result of this analysis: prereg 5, "What the rule selects"; as in Section 2.9 |
 | [mag_median, on time], [mag_median, late], [elapsed_median, on time], [elapsed_median, late], [networks, on time], [networks, late], [official_models, on time], [official_models, late] | on-time against late matched items on covariates that use no outcome | timeliness table (`mag_median`, `elapsed_days_median`, `networks`, `official_models`) |
 | [covariates_differ], [what_on_time_over_represents] | the author's reading of the timeliness table | timeliness table |
 | [N_versions_scheduled], [N_versions_issued], [N_versions_unissued], [N_versions_unissued, slot], [unissued reasons, with counts], [unissued pattern: ...] | scheduled official versions of the included sequences; those issued; those never issued, by slot and reason | missed listing (`slot`, `reason`) and live items listing |
 | [N_failed_answers, model], [N_missed_budget, model, item kind], [N_missed_budget, all], [N_missed_budget, secondary], [N_after_change, model] | answers never delivered; answers not requested for budget (per model and item kind, in all, on secondary sequences); answers made after a model change | live items listing (`failed`, `missed_budget`, `after_model_change`) |
+| [N_versions_late_built] | versions whose first try failed and that were built and issued later (reading 2.3 of the log's entry of 2026-12-23T00:31Z) | no named output; the detector's log |
 | [months_budget_bound], [N_cells_lost_budget, test] | months in which a reserve bound; cells a test loses to budget | no named output; the spend files published with the answers seals, and the live items listing |
 | [N_seq_pro_after_S] | sequences admitted with a mainshock after *S* | no named output; `inclusion.json` on the live branch against *S* |
 | [share_zero_counts] | share of the observed M≥5 counts equal to 0, over the cells of the three batch-tested models | no named output; the outcome tables |
