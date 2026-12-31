@@ -856,6 +856,7 @@ def main(argv: list[str] | None = None) -> None:
                 live_items,
                 live_samples,
                 live_start_ms,
+                on_time_by_slot,
                 timeliness,
                 unissued,
             )
@@ -888,6 +889,9 @@ def main(argv: list[str] | None = None) -> None:
             live_items(a.live, tables, a.data_dir).to_csv(listing, index=False, lineterminator="\n")
             missed = Path("results") / f"live_missed_{a.snapshot}.csv"
             unissued(a.live, tables, start).to_csv(missed, index=False, lineterminator="\n")
+            slots = Path("results") / f"live_on_time_by_slot_{a.snapshot}.csv"
+            on_time_by_slot(a.live, tables).to_csv(slots, index=False, lineterminator="\n")
+            print(f"-> {slots}")
             print(f"-> {path}, {listing} (every live item: on time, failed, missed), {missed} "
                   "(scheduled versions never issued)")  # fmt: skip
         from laf.sensitivity import extras
@@ -1075,8 +1079,9 @@ def main(argv: list[str] | None = None) -> None:
             print(unissued(a.live, tables, start).to_string(index=False))  # never issued
             print(f"-> {path} (rehearsal: synthetic answers, development data)")
             from laf.confirmatory import b_parts
-            from laf.live_scores import timeliness
+            from laf.live_scores import on_time_by_slot, timeliness
 
+            print(on_time_by_slot(a.live, lt).to_string(index=False))
             bp = b_parts(samples, ls, tables["sequences"], elapsed, start, None)
             dry_live = (ls, bp, timeliness(a.live, lt))
         from laf.sensitivity import extras

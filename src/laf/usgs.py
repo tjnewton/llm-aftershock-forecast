@@ -189,7 +189,8 @@ def fetch_sequence(
     if not (data_dir / rel).exists():
         keep(store(data_dir, rel, get(event_url(event_id)), event_url(event_id), compress=True))
     event = json.loads(read_raw(data_dir, rel))
-    if event.get("id") != event_id:
+    # a changed preferred ID is the same event (prereg v2 section 4: associated IDs)
+    if event_id not in {event.get("id"), *(event["properties"].get("ids") or "").split(",")}:
         raise ValueError(f"{event_id}: event document has id {event.get('id')!r}")
 
     lon, lat, _ = event["geometry"]["coordinates"]

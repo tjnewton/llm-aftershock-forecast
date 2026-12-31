@@ -185,6 +185,41 @@ def test_an_extra_first_forecast_after_a_magnitude_revision(live, tmp_path):
     assert L.extra_issues(tmp_path) == {extra: "extra: mainshock revised from M5.6 to M5.3"}
 
 
+def test_the_on_time_share_by_slot(live, tmp_path):
+    day = 86_400_000
+    m = next(i for i in live[1] if i.item_id.endswith("@live-matched"))
+    o = m.mainshock.origin_ms
+
+    def issue(folder: str, days: float, on_time: bool, mag: float = 5.6) -> None:
+        cut = o + int(days * day)
+        d = tmp_path / folder / str(cut)
+        d.mkdir(parents=True)
+        shock = m.mainshock.model_copy(update={"mag": mag})
+        it = m.model_copy(update={"mainshock": shock, "issue_ms": cut, "sequence_id": folder})
+        (d / "items.jsonl").write_text(it.model_dump_json() + "\n")
+        (d / "NOTICE.txt").write_text("x")
+        seal = {"items": {it.item_id: {"first_window_ms": cut + 100}}}
+        (d / "answers.seal.json").write_text(json.dumps(seal))
+        (d / "receipt.json").write_text(json.dumps({"receipt_ms": cut + (50 if on_time else 100)}))
+
+    for folder, tier in (("a", "primary"), ("b", "secondary")):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "inclusion.json").write_text(json.dumps({"tier": tier}))
+    issue("a", 0.01, False)
+    issue("a", 1.0, False)
+    issue("a", 3.0, True)
+    issue("a", 7.0, True)
+    issue("a", 10.0, True, 5.3)  # after a magnitude revision: an extra issue
+    issue("b", 3.0, False)  # its first version was missed: this is its day 3, not its first
+    ov = pd.DataFrame({"sequence_id": ["b"], "info_cutoff_ms": [o + day // 2], "valid": [True],
+                       "duplicate": [False]})  # fmt: skip
+    t = L.on_time_by_slot(tmp_path, {"oaf_versions": ov}).set_index("slot")
+    assert t["primary_share"].to_dict() == {"first": 0, "1d": 0, "3d": 1, "7d": 1, "extra": 1}
+    assert [t[c]["3d"] for c in ("primary_items", "all_items", "all_share")] == [1, 2, 0.5]
+    empty = L.on_time_by_slot(tmp_path / "none", {"oaf_versions": ov})
+    assert empty.empty and "primary_share" in empty
+
+
 def test_nothing_released_yet_keeps_the_report_running(tmp_path, monkeypatch):
     from laf import splits
 
@@ -228,11 +263,11 @@ def test_only_undelivered_calls_are_transport_errors():
     assert openai_cap["text"] is None and openai_refusal["text"] is None
     for call, want in ((claude_cap, "max_tokens"), (claude_refusal, "refusal"),
                        (openai_cap, "max_tokens"), (openai_refusal, "refusal")):  # fmt: skip
-        assert L._status(call, "day") == (want, None)
+        assert L._status(call, "day") == (want, None, "")
     failed = {"model_requested": "m", "error": "APIConnectionError: down"}  # no model reported
-    assert L._status(failed, "day") == ("transport_error", None)
+    assert L._status(failed, "day") == ("transport_error", None, "")
     assert L._status(ok | {"error": "x", "text": None}, "day")[0] == "transport_error"
-    assert L._status(openai({"status": "failed"}), "day") == ("transport_error", None)
+    assert L._status(openai({"status": "failed"}), "day")[0] == "transport_error"
 
 
 def test_a_model_change_stops_accrual_from_its_issue_on(tmp_path):
@@ -331,6 +366,15 @@ def test_test_b_joins_its_two_parts_and_s2_s5_use_the_live_items(monkeypatch):
     recs = C.live_report(retro, aliased, seqs2, elapsed, start, None, keep2).to_dict("records")
     info = {r["model"]: r["sequences"] for r in recs if r["hypothesis"] == "informative"}
     assert info == {"claude-opus-5-5": 5, "gpt-6.1-sol": 3}
+    e = pd.Series(
+        np.r_[effects, live.iloc[:6]["d5"]],
+        [f"r{i}" for i in range(6)] + [f"p{i}" for i in range(6)],
+    ).sort_index()
+    robust = C.robust(e.to_numpy(), strata=e.index.str[0].to_numpy())  # each part by itself
+    assert robust["trimmed_lo"] != C.robust(e.to_numpy())["trimmed_lo"]
+    for k, v in robust.items():
+        assert t["B"][k] == pytest.approx(v)
+    assert np.isfinite(t["B"]["trimmed_mean"]) and pd.isna(t["B"]["hier_noninferior"])
     assert t["B"]["sequences"] == 12  # 6 retrospective + 6 prospective; late and M4.6 out
     assert t["B retrospective part"]["sequences"] == t["B prospective part"]["sequences"] == 6
     assert t["S2"]["sequences"] == 6 and t["S2"]["noninferior"]

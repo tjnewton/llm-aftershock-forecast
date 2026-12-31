@@ -108,6 +108,17 @@ def test_one_table_with_every_variant():
     assert set(by_cell["stratum"]) == {"under 1 day", "1 to 7 days"}
     assert by_cell["invalid_rate"].tolist() == pytest.approx([1 / 3] * len(by_cell))
     assert by_cell["answers"].sum() == (s["variant"] == "v3A").sum()  # the scored prompt only
+    # the two probability warnings, over the valid answers; the prospective cells beside
+    w = s.assign(warnings=np.where(s["sample"] == s["sample"].max(),
+                                   "notes_too_long,incoherent_probabilities", ""))  # fmt: skip
+    got = S.invalid_rates(w)
+    assert (got["probability_outside_quantiles_rate"].fillna(0) == 0).all()
+    assert got["incoherent_probabilities_rate"].between(0, 1).all()
+    assert got["incoherent_probabilities_rate"].max() > 0
+    flagged = s.assign(m5_event=False)
+    parts = {"pro": cells, "both": cells[:0], "parts": None}
+    arms = S.extras(flagged, cells, flagged, parts)["invalid_cells"]
+    assert set(arms["arm"]) == {"retrospective", "prospective"}
 
 
 def test_the_release_rule_skips_models_without_a_release_date(monkeypatch):

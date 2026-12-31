@@ -173,10 +173,14 @@ def sensitivity(
     return pd.DataFrame(rows)
 
 
+PROBABILITY_WARNINGS = ("incoherent_probabilities", "probability_outside_quantiles")
+
+
 def invalid_rates(samples: pd.DataFrame, live: pd.DataFrame | None = None) -> pd.DataFrame:
     """Invalid answers per arm (the retrospective batches; with `live`, the prospective
     answers of `live_scores.live_samples`), model, effort and prompt, by status; transport
-    errors apart (they are retried and left out, not penalized)."""
+    errors apart (they are retried and left out, not penalized). The two probability warnings
+    of prereg v2 section 7 are rates over the valid answers, the only ones checked for them."""
     arms = [samples.assign(arm="retrospective")]
     if live is not None and len(live):
         arms.append(live.assign(arm="prospective"))
@@ -185,11 +189,17 @@ def invalid_rates(samples: pd.DataFrame, live: pd.DataFrame | None = None) -> pd
     out = g.value_counts().unstack(fill_value=0)
     scored = out.drop(columns=["transport_error"], errors="ignore").sum(axis=1)
     out["invalid_rate"] = 1 - out.get("ok", 0) / scored.where(scored > 0)
+    if "warnings" in s:
+        ok = s[s["status"] == "ok"]
+        by = [ok[k] for k in ("arm", "model", "effort", "variant")]
+        for w in PROBABILITY_WARNINGS:
+            has = ok["warnings"].fillna("").str.split(",").map(lambda x, w=w: w in x)
+            out[f"{w}_rate"] = has.astype(float).groupby(by, dropna=False).mean()
     return out.reset_index()
 
 
 def invalid_by_cell(samples: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
-    """Invalid answers of the retrospective batches by elapsed-time stratum and by whether an
+    """Invalid answers of one arm by elapsed-time stratum and by whether an
     M>=5 earthquake occurred in the cell (prereg v2 section 7): a fixed penalty is mild where
     a valid answer would have lost more, so a concentration in hard cells must be visible.
     One row per model, stratum and event, counted over the tests' cells (`cells`)."""
@@ -228,8 +238,11 @@ def extras(
     if b_parts and len(b_parts["both"]):
         b = C.influence(b_parts["both"], b_parts["parts"])
         inf.append(b.assign(hypothesis="B", model=C.B_MODEL))
+    by_cell = [invalid_by_cell(samples, cells).assign(arm="retrospective")]
+    if live is not None and b_parts:  # the prospective cells of B and S2
+        by_cell.append(invalid_by_cell(live, b_parts["pro"]).assign(arm="prospective"))
     out = {"failures": failures(samples), "invalid": invalid_rates(samples, live),
-           "invalid_cells": invalid_by_cell(samples, cells),
+           "invalid_cells": pd.concat(by_cell, ignore_index=True),
            "influence": pd.concat(inf, ignore_index=True) if inf else pd.DataFrame()}  # fmt: skip
     if timeliness is not None:
         out["timeliness"] = timeliness

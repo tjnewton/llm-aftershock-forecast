@@ -231,12 +231,22 @@ def holm(p_values: dict[str, float], alpha: float = 0.05) -> dict[str, bool]:
     return out
 
 
-def robust(effects: np.ndarray, b: int = B, seed: int = SEED) -> dict:
+def robust(
+    effects: np.ndarray, b: int = B, seed: int = SEED, strata: np.ndarray | None = None
+) -> dict:
     """Reported beside the mean (ADR 0018): the 10% trimmed mean and the median, each with a
-    95% sequence-bootstrap interval."""
-    x = np.sort(np.asarray(effects, dtype=float))
+    95% sequence-bootstrap interval. `strata` (test B's two parts) resamples each part at its
+    own size, with `noninferiority`'s rule: all together if a part has fewer than two."""
+    x = np.asarray(effects, dtype=float)
+    order = np.argsort(x, kind="stable")
+    x, groups = x[order], [np.arange(len(x))]
+    if strata is not None:
+        labels = np.asarray(strata)[order]
+        parts = [np.flatnonzero(labels == h) for h in np.unique(labels)]
+        groups = parts if all(len(p) >= 2 for p in parts) else groups
     rng = np.random.default_rng(seed)
-    draws = np.sort(x[rng.integers(0, len(x), size=(b, len(x)))], axis=1)
+    picks = [g[rng.integers(0, len(g), size=(b, len(g)))] for g in groups]
+    draws = np.sort(x[np.concatenate(picks, axis=1)], axis=1)
     k = int(0.1 * len(x))
 
     def trim(a: np.ndarray) -> np.ndarray:
@@ -752,10 +762,19 @@ def live_report(
         row = {"hypothesis": label, "sequences": t["sequences"], "mean": t["mean"]}
         return row | {k: t[k] for k in TEST_COLUMNS} | dict.fromkeys(VERDICT_COLUMNS)
 
+    b_strata = parts.reindex(sequence_effects(both).index).to_numpy()
     b_retro, b_pro = retro, pro[pro["model"] == B_MODEL]
     rows = [
         {"model": B_MODEL}
-        | test("B", both, parts.reindex(sequence_effects(both).index).to_numpy()),
+        | test("B", both, b_strata)
+        # the robust summaries on the two-part set, without a verdict (prereg v2 section 6)
+        | (
+            robust(sequence_effects(both).to_numpy(), strata=b_strata)
+            | hierarchical(both)
+            | {"hier_noninferior": None}
+            if len(both)
+            else {}
+        ),
         {"model": B_MODEL} | test("B retrospective part", b_retro),
         {"model": B_MODEL} | test("B prospective part", b_pro),
         {"model": S2_MODEL} | test("S2", pro[pro["model"] == S2_MODEL]),

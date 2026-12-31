@@ -84,18 +84,18 @@ def _after_change(call: dict, sealed_ms: int, changes: dict[str, int]) -> bool:
     return stop is not None and sealed_ms >= stop
 
 
-def _status(call: dict, window: str) -> tuple[str, float | None]:
-    """A live answer's status and its stated probability of at least one M>=5 earthquake for
-    one window, as the batch answers are read (`laf.d2.samples`). The probability is usable
-    whatever else is wrong with the answer (prereg v2 section 7); a delivered answer cut off
-    at the cap or refused, even without text, has none and is penalized; only an undelivered
-    call is a transport error. Answers from a model change on never get here
-    (`model_changes`)."""
+def _status(call: dict, window: str) -> tuple[str, float | None, str]:
+    """A live answer's status, its stated probability of at least one M>=5 earthquake for one
+    window, and its warnings (comma-joined), as the batch answers are read (`laf.d2.samples`).
+    The probability is usable whatever else is wrong with the answer (prereg v2 section 7); a
+    delivered answer cut off at the cap or refused, even without text, has none and is
+    penalized; only an undelivered call is a transport error. Answers from a model change on
+    never get here (`model_changes`)."""
     if not _delivered(call):
-        return "transport_error", None  # a pipeline or transport failure: listed, left out
+        return "transport_error", None, ""  # a pipeline or transport failure: listed, left out
     text, stop = call.get("text"), call.get("stop_reason")
-    status, _, _ = validate("direct", text, stop, *fields(call.get("paraphrase")))
-    return status, stated_p5(text, stop)[window]
+    status, _, warn = validate("direct", text, stop, *fields(call.get("paraphrase")))
+    return status, stated_p5(text, stop)[window], ",".join(warn)
 
 
 def _sp(p: float | None, event: bool) -> float:
@@ -159,7 +159,7 @@ def extra_issues(live: Path) -> dict[str, str]:
 COLUMNS = ("item_id", "window", "sequence_id", "table_sequence_id", "kind", "on_time", "extra",
            "part", "origin_ms", "mag", "tier", "elapsed_days", "worst_base_d5", "worst_case_d5",
            "m5_event", *(f"base_d5_{b}" for b in (*BASELINES, "constant")), "model", "effort",
-           "variant", "sample", "status", "valid5", "d5")  # fmt: skip
+           "variant", "sample", "status", "warnings", "valid5", "d5")  # fmt: skip
 
 
 def live_samples(
@@ -239,10 +239,11 @@ def live_samples(
                 for c in calls:
                     if c["item_id"] != it.item_id:
                         continue
-                    status, p5 = _status(c, w.key)
+                    status, p5, warn = _status(c, w.key)
                     rows.append({
                         **cell, "model": c["model_requested"], "effort": c.get("effort"),
                         "variant": c.get("paraphrase"), "sample": c["sample"], "status": status,
+                        "warnings": warn,
                         "valid5": p5 is not None, "d5": _sp(p5, event) - off,
                     })  # fmt: skip
     return pd.DataFrame(rows, columns=list(COLUMNS))
@@ -392,3 +393,47 @@ def timeliness(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
         elapsed_days_median=("elapsed_days", "median"),
         networks=("network", counts), official_models=("model", counts),
     ).reset_index()  # fmt: skip
+
+
+def on_time_by_slot(live: Path, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """The on-time share of the released matched items by scheduled slot (prereg v2 section 5):
+    of the sequences included as primary, and beside it of all sequences (ADR 0019 reading 13).
+    The slot is the ADR 0004 target the issue fills among the sequence's valid versions in the
+    outcome snapshot and its own issues (a version rejected later keeps its slot); an extra
+    issue (`extra_issues`) has a row of its own. Reads no answer and no outcome."""
+    from laf.tables import select_issue_times
+
+    ov, extras = tables["oaf_versions"], extra_issues(live)
+    valid = ov[ov["valid"] & ~ov["duplicate"].fillna(False).astype(bool)]
+    issues = []
+    for d in released(live):
+        inclusion = d.parent / "inclusion.json"
+        inc = json.loads(inclusion.read_text(encoding="utf-8")) if inclusion.exists() else {}
+        seal = json.loads((d / "answers.seal.json").read_text(encoding="utf-8"))
+        receipt = d / "receipt.json"
+        at = json.loads(receipt.read_text(encoding="utf-8"))["receipt_ms"] if (
+            receipt.exists()) else None  # fmt: skip
+        for it in _items(d):
+            if it.item_id.endswith("@live-matched"):
+                issues.append({
+                    "key": inc.get("key") or d.parent.name, "tier": inc.get("tier"), "item": it,
+                    "extra": d.relative_to(live).as_posix() in extras,
+                    "on_time": at is not None and at < seal["items"][it.item_id]["first_window_ms"],
+                })  # fmt: skip
+    rows = []
+    for x in issues:
+        own = [y["item"] for y in issues if y["key"] == x["key"]]
+        cuts = {i.issue_ms for i in own} | {
+            int(c) for c in valid.loc[valid["sequence_id"].isin({i.sequence_id for i in own}),
+                                      "info_cutoff_ms"]}  # fmt: skip
+        picks = select_issue_times(x["item"].mainshock.origin_ms, list(cuts))
+        slot = next((p.target for p in picks if p.issue_ms == x["item"].issue_ms), "other")
+        rows.append({"slot": "extra" if x["extra"] else slot, "on_time": x["on_time"],
+                     "primary": x["tier"] == "primary"})  # fmt: skip
+    df = pd.DataFrame(rows, columns=["slot", "on_time", "primary"])
+    out = {}
+    for name, g in (("primary", df[df["primary"].astype(bool)]), ("all", df)):
+        t = g["on_time"].astype(float).groupby(g["slot"])
+        out |= {f"{name}_items": t.size(), f"{name}_on_time": t.sum(), f"{name}_share": t.mean()}
+    counts = {f"{n}_{k}": 0 for n in ("primary", "all") for k in ("items", "on_time")}
+    return pd.DataFrame(out).fillna(counts).rename_axis("slot").reset_index()
