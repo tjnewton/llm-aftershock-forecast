@@ -405,7 +405,7 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
       fewer than two sequences, all are resampled together, as for the mean. Section 6 says of
       these two only "with bootstrap intervals". Decided by Tyler (2026-12-30T23:50Z): option
       A, "The lead changes these intervals to resample each part separately, as the primary test
-      does." The first version of this code resampled all sequences together.
+      does."
     - The hierarchical model is fitted to both parts together, without a term for the part: the
       registered formula has none.
   - Invalid answers by stratum and by whether an M>=5 earthquake occurred are also counted for the
