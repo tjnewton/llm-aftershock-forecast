@@ -6,6 +6,7 @@ the snooping guard stay with the callers (laf.splits, ADR 0013).
 """
 
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -683,15 +684,15 @@ B_MODEL, S2_MODEL = "claude-opus-5-5", "gpt-6.1-sol"
 def b_parts(
     samples: pd.DataFrame, live: pd.DataFrame, sequences: pd.DataFrame,
     elapsed: dict[str, float], live_start_ms: int, stop_ms: int | None,
-    with_extra: bool = False,
+    with_extra: bool = False, **rules: Any,
 ) -> dict:  # fmt: skip
     """Test B's cells: the retrospective part (Opus 5.5's clean M>=5 sequences with origin before
     L), the prospective part (included as primary at first detection, origin in [L, S], on-time
     matched items), joined in `both` with each sequence's `parts` label; and the live inputs S2
     and the contrasts reuse. An extra issue (`live_scores.extra_issues`) is left out unless
-    `with_extra`."""
+    `with_extra`. `rules` go to `confirmatory_cells` (the sensitivity analyses)."""
     origin = sequences.set_index("sequence_id")["origin_ms"]
-    retro = confirmatory_cells(samples, sequences, elapsed)
+    retro = confirmatory_cells(samples, sequences, elapsed, **rules)
     retro = retro[(retro["model"] == B_MODEL)
                   & (retro["sequence_id"].map(origin) < live_start_ms)]  # fmt: skip
     first = live.sort_values("elapsed_days").drop_duplicates("sequence_id").set_index("sequence_id")
@@ -702,8 +703,8 @@ def b_parts(
     sets = {m: pro_ids for m in (B_MODEL, S2_MODEL)}
     matched = live[(live["kind"] == "matched") & live["on_time"]
                    & (with_extra | ~live["extra"].astype(bool))]  # fmt: skip
-    pro = confirmatory_cells(matched, sequences, live_elapsed, sets=sets) if len(matched) else (
-        retro.iloc[:0])  # fmt: skip
+    pro = confirmatory_cells(matched, sequences, live_elapsed, sets=sets, **rules) if (
+        len(matched)) else retro.iloc[:0]  # fmt: skip
     both = pd.concat([retro.assign(part="retrospective"),
                       pro[pro["model"] == B_MODEL].assign(part="prospective")])  # fmt: skip
     parts = both.groupby("sequence_id")["part"].first()

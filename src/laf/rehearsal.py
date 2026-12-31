@@ -84,13 +84,13 @@ def build(data_dir: Path, snapshot: str, seq, out: Path, now_ms: int) -> Path:
     first = min(v["first_window_ms"] for v in rec["answers"]["items"].values())
     # synthetic: GitHub's receipt a minute before the first window, so every item is on time
     (d / "receipt.json").write_text(json.dumps({"receipt_ms": first - 60_000, "synthetic": True}))
+    origin = json.loads((d / "items.jsonl").read_text().split("\n")[0])["mainshock"]["origin_ms"]
     (out / seq.id / "inclusion.json").write_text(
-        json.dumps({"key": seq.id, "tier": "primary", "synthetic": True})
+        json.dumps({"key": seq.id, "tier": "primary", "time_ms": origin, "synthetic": True})
     )
     (d / "NOTICE.txt").write_text("Rehearsal: synthetic answers on development data.\n")
     # L, as the paid detector records it before its first poll; here the development mainshock's
     # origin, so the rehearsal's sequence counts as prospective (origin >= L)
-    origin = json.loads((d / "items.jsonl").read_text().split("\n")[0])["mainshock"]["origin_ms"]
     start = out / "start.json"
     if start.exists():
         origin = min(origin, json.loads(start.read_text())["start_ms"])
