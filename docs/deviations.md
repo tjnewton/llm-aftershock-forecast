@@ -476,3 +476,20 @@ v2 section 12). A change made after outcomes are unsealed is exploratory.
     baseline's score (section 7), so an issue published without its baselines record is left out of
     these six rows; `live_items_*.csv` lists it with that reason.
   Effect: none on any number so far; nothing confirmatory has been scored.
+- 2026-12-31T18:55Z. The diagnostics of the count quantiles for the prospective answers
+  (section 6), which the entry of 2026-12-31T12:20Z names as not built, in
+  `laf.sensitivity.live_diagnostics`. Written and tested on development data and synthetic issues;
+  no live answer, score or outcome was read. The protocol lists the diagnostics but does not say how
+  they apply to a live issue; the three readings are ours. Decided by Tyler
+  (2026-12-31T18:46Z, "diagnostics yes").
+  - `confirmatory_diagnostics_live_*.csv` gives, per forecaster at M>=5, how often each log floor
+    binds, the cells above the 97.5% quantile, N-test failures, the PIT's KS distance and the
+    information gain per earthquake, computed as for the batches, whose table stays as it was.
+  - The live forecasts have a table of their own and are not pooled with the batches.
+  - The cells are those of test B's prospective part and of S2. A model's forecasts are its wholly
+    valid answers on its own cells; the official forecast and the baselines count once per cell of
+    either model. The official quantiles are read from the matched version's own product; a cell
+    where that cannot be read has no official forecast here and no information gain.
+  - An issue published without its baselines record keeps the model's and the official forecasts and
+    has no baseline ones.
+  Effect: none on any number so far; nothing confirmatory has been scored.

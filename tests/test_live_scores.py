@@ -478,6 +478,43 @@ def test_the_count_scores_of_the_live_answers(live):
             assert row["worst_base_d5"] == pytest.approx(max(ls(sealed, y) - off, 0.0))
 
 
+def test_the_live_forecasts_get_the_count_diagnostics(live, tmp_path):
+    import shutil
+
+    from laf.sensitivity import live_diagnostics
+
+    root, items = live
+    tables = _mature(load_tables(Path("data/processed") / SNAP))
+    s = L.live_samples(root, tables)
+    s = s[(s["kind"] == "matched") & (s["window"] != "month")]  # only the cells it is given
+    pro = s.rename(columns={"item_id": "issue_id"})[["model", "issue_id", "window"]]
+    pro = pd.concat([pro, pro.assign(model=C.S2_MODEL)])  # its answers must fall to the filters
+    # a missed and an undelivered call that hold a readable answer all the same
+    root = Path(shutil.copytree(root, tmp_path / "live"))
+    path = next(root.glob("*/*/calls.jsonl"))
+    calls = L._jsonl(path)
+    ok = next(c for c in calls if c["item_id"].endswith("@live-matched") and c.get("text"))
+    calls += [{**ok, "sample": 3, "missed": "budget"}, {**ok, "sample": 4, "status": "failed"}]
+    path.write_text("".join(json.dumps(c) + "\n" for c in calls))
+    by, y5 = L.live_counts(root, tables, pro)
+    m = next(i for i in items if i.item_id.endswith("@live-matched"))
+    cat = tables["catalog"][tables["catalog"]["sequence_id"] == m.sequence_id]
+    assert {w for _, w in y5} == {"day", "week"}
+    assert {k[1]: y for k, y in y5.items()} == {
+        w.key: L.count_in_window(cat, m.region, w.start_ms, w.end_ms, 5.0)
+        for w in m.windows if w.key != "month"}  # fmt: skip
+    # one valid answer per cell: the cut-off one, the missed one and the other model's are out
+    assert len(by[C.B_MODEL]) == len(by["official"]) == len(by["etas"]) == 2
+    assert C.S2_MODEL not in by  # its answers named another model: none count
+    t = live_diagnostics(root, tables, pro).set_index("forecaster")
+    assert t["ig_per_quake"].dropna().get("official", 0.0) == 0.0  # against itself
+    assert t["answers"].eq(2).all() and t["pit_ks"].between(0, 1).all()
+    # without the baselines record the model and the official forecast keep their rows
+    next(root.glob("*/*/baselines.jsonl")).unlink()
+    assert set(live_diagnostics(root, tables, pro)["forecaster"]) == {
+        C.B_MODEL, "official"}  # fmt: skip
+
+
 def test_the_live_issues_get_a_slot_and_a_count_match(live, tmp_path):
     from laf import sensitivity as S
 

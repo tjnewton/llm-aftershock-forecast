@@ -408,11 +408,7 @@ def diagnostics(
     its own, summed over cells, over the earthquakes counted). Each model counts on its own
     eligible sequences (its test set), the baselines on those of any tested model; `sets`
     replaces them (the development rehearsal)."""
-    import numpy as np
-    from scipy import stats
-
     from laf import analysis as A
-    from laf.countdist import from_quantiles, log_score, n_test, pit
     from laf.d2 import BASELINES, samples
 
     tables, items = A.load_tables(proc), A.load_items(proc)
@@ -436,7 +432,28 @@ def diagnostics(
                 and r["effort"] == C.study_effort(r["model"]) and key in y5
                 and seq_of[key] in sets.get(r["model"], set())):  # fmt: skip
             by.setdefault(r["model"], []).append((key, r["m5_count_quantiles"]))
-    rng = np.random.default_rng(A.PIT_SEED)
+    return _diagnose(by, y5)
+
+
+def live_diagnostics(
+    live: Path, tables: dict[str, pd.DataFrame], pro: pd.DataFrame, data_dir: Path = Path("data")
+) -> pd.DataFrame:  # fmt: skip
+    """`diagnostics` for the live forecasts, on the prospective cells of test B and S2 (`pro`,
+    from `confirmatory.b_parts`), in a table apart from the batches'."""
+    from laf.live_scores import live_counts
+
+    return _diagnose(*live_counts(live, tables, pro, data_dir))
+
+
+def _diagnose(by: dict[str, list], y5: dict[tuple, int]) -> pd.DataFrame:
+    """The rows of `diagnostics`: `by` holds each forecaster's (cell, nine quantiles), `y5` the
+    count observed in each cell."""
+    from scipy import stats
+
+    from laf.analysis import PIT_SEED
+    from laf.countdist import from_quantiles, log_score, n_test, pit
+
+    rng = np.random.default_rng(PIT_SEED)
     ls_off = {k: log_score(from_quantiles(q).cdf, y5[k])[0] for k, q in by.get("official", [])}
     rows = []
     for name, fcs in sorted(by.items()):

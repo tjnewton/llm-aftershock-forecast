@@ -324,6 +324,51 @@ def live_samples(
     return pd.DataFrame(rows, columns=list(COLUMNS))
 
 
+def live_counts(
+    live: Path, tables: dict[str, pd.DataFrame], pro: pd.DataFrame, data_dir: Path = Path("data")
+) -> tuple[dict[str, list], dict[tuple, int]]:  # fmt: skip
+    """The M>=5 count quantiles behind the cells `pro` (`confirmatory.b_parts`: on-time matched
+    items of the primary sequences, settled, no extra issue) and the count observed in each.
+    A model's forecasts are its wholly valid answers on its own cells. The official forecast and
+    the sealed baselines count once per cell of any model; an issue without its baselines record
+    has no baseline forecasts."""
+    own = set(zip(pro["model"], pro["issue_id"], pro["window"], strict=True))
+    cells = {k[1:] for k in own}
+    by: dict[str, list] = {}
+    y5: dict[tuple, int] = {}
+    changes, cat = model_changes(live), tables["catalog"]
+    for d in released(live):
+        items = [i for i in _items(d) if any((f"{i.item_id}#{d.name}", w.key) in cells
+                                             for w in i.windows)]  # fmt: skip
+        if not items:
+            continue
+        require_outcomes({i.sequence_id for i in items})  # the second gate (laf.splits)
+        sealed = json.loads((d / "answers.seal.json").read_text(encoding="utf-8"))["sealed_ms"]
+        calls = [c for c in _jsonl(d / "calls.jsonl")
+                 if not c.get("missed") and not _after_change(c, sealed, changes)]  # fmt: skip
+        base = {(b["forecaster"], b["item_id"], b["window"]): b["m5"]
+                for b in _jsonl(d / "baselines.jsonl")}  # fmt: skip
+        for it in items:
+            version = _version(it, data_dir, int(d.name))
+            events = cat[cat["sequence_id"] == it.sequence_id]
+            circle = Circle(it.region.lat, it.region.lon, it.region.radius_km)
+            for w in it.windows:
+                cell = (f"{it.item_id}#{d.name}", w.key)
+                if cell not in cells:
+                    continue
+                y5[cell] = count_in_window(events, circle, w.start_ms, w.end_ms, 5.0)
+                official = _official_counts(version, w.label)
+                fcs = [("official", official.m5 if official else None)]
+                fcs += [(b, base.get((b, it.item_id, w.label))) for b in BASELINES]
+                fcs += [(c["model_requested"], _quantiles(c, w.key)) for c in calls
+                        if c["item_id"] == it.item_id and _delivered(c)
+                        and (c["model_requested"], *cell) in own]  # fmt: skip
+                for name, q in fcs:
+                    if q:
+                        by.setdefault(name, []).append((cell, q))
+    return by, y5
+
+
 def live_informative(live: Path, threshold: float) -> set[str]:
     """The prospective sequences of the informative-sequence estimand (prereg v2 section 2):
     generic RJ's sealed probability of at least one M>=5 earthquake is at least `threshold`

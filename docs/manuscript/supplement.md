@@ -216,13 +216,6 @@ its slot and an extra forecast has a row of its own. Effect: none on any number 
 because the new outcome fetch does what the protocol says but changes what the frozen code would
 have done; the rest are promised pieces with choices that the protocol leaves open.*
 
-**Entry 12, 31 December 2026, 12:20.** The sensitivity and scoring rows with the prospective answers
-of test B and S2, with four readings (for example, the margins of 0.05 and 0.10 have no row, because
-test B carries no verdict). The diagnostics of the count quantiles, which the protocol also lists
-(how often the log floor binds, the cells above the 97.5% quantile, N-test, PIT, information gain),
-still cover the retrospective batches only. Effect: none on any number so far. *Here because of that
-gap. Once the diagnostics are built for the prospective answers, this entry becomes a reading.*
-
 **Entry 13, 31 December 2026, 12:29.** Four sensitivity analyses of test B's prospective part, for
 which the protocol does not say how they apply to a live forecast. In the non-overlapping subset a
 live forecast is named by the scheduled slot it fills; one that fills no slot keeps only its day
@@ -241,6 +234,22 @@ reason for each; scheduled forecasts never issued are listed apart, and a live c
 also when its forecast was not on time or was an extra one. Effect: none on any score. *Here because
 the protocol asks that the attrition of sequences be reported and that late, missed and failed live
 items be listed, but does not say how lost cells are counted.*
+
+**Entry 12, 31 December 2026, 12:20.** The sensitivity and scoring rows with the prospective answers
+of test B and S2, with four readings (for example, the margins of 0.05 and 0.10 have no row, because
+test B carries no verdict). The diagnostics of the count quantiles, which the entry names as not
+built for the prospective answers, are entry 14. Effect: none on any number so far. *Here because it
+only adds promised analyses, with choices that the protocol leaves open. It stood among the
+departures until entry 14.*
+
+**Entry 14, 31 December 2026, 18:55.** The diagnostics of the count quantiles for the prospective
+answers, which the protocol lists (how often the log floor binds, the cells above the 97.5%
+quantile, N-test, PIT, information gain). Three choices are ours: the live forecasts have a table of
+their own and are not pooled with the batches; the cells are those of test B's prospective part and
+of S2, each model on its own, the official forecast and the baselines once per cell of either; and
+an issue published without its baselines record keeps the model's and the official forecasts.
+Effect: none on any number so far. *Here because it only adds a promised analysis, with choices that
+the protocol leaves open.*
 
 **Neither a change nor a reading**
 
