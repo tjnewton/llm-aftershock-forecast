@@ -100,9 +100,13 @@ the count score (Table S1).
 
 ## S3 Changes after the freeze
 
-This section lists every entry that the repository's deviations log holds since the tag `prereg-v2`,
-once each, with its time (UTC) and expected effect; the log has the full text and the reasons. In
-this section S1 to S5 name the protocol's tests, not sections of this supplement. Numbers follow the
+This section lists every entry in the part of the repository's deviations log that belongs to this
+protocol (tag `prereg-v2`), once each, with its time (UTC) and expected effect; the log has the full
+text and the reasons. Two later entries stand in the log's part for the earlier protocol (tag
+`prereg-v1`) and are not numbered here: a security change to an automatic check of the repository
+(13 December 2026), with no effect on any analysis, and the follow-up of the Panama sequence that
+the earlier protocol sets (15 December 2026), reported apart from its registered results. In this
+section S1 to S5 name the protocol's tests, not sections of this supplement. Numbers follow the
 order of the log. Each entry was made before any confirmatory outcome was unsealed. No prompt, item
 or sealed forecast was changed. The score, margin and bound of test A are as registered; two
 readings in entry 4 and the outcome fetch in entry 10 can touch its cells or answers, and are marked
@@ -150,7 +154,8 @@ part, against a registered text:
   although the protocol says that missed items are "never backfilled". By the date of the entry it
   had not happened;
 - the live ETAS refit always takes its minimum magnitude from the date rule, where the registered
-  design takes it from the official version; this touches only the comparisons with ETAS;
+  design takes it from the official version; this touches only the comparisons with ETAS and, in the
+  count-score rows, the penalty of an invalid answer;
 - of a live forecast without a baselines record, which the frozen code would have skipped whole, the
   forecast on our own windows is still not scored, although the protocol says that every released
   forecast is. Its forecast on the official windows is scored (entry 9).
