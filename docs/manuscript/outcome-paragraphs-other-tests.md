@@ -1065,12 +1065,18 @@ than the registered one.
 **What the protocol fixes.** "CSEP-style N-test, PIT and information gain per earthquake (ADR
 0015)" and, per forecaster, "the floor-binding rate [...] and the number of cells above each
 forecaster's 97.5% quantile" (prereg 6). All are computed from the nine count quantiles at
-M≥5, on valid answers, for the three models tested on batches (`claude-opus-5-5` on B's
-retrospective part), the official forecast and the four baselines. No test is registered.
+M≥5, on valid answers; the batches' table covers the three models tested on batches
+(`claude-opus-5-5` on B's retrospective part), the official forecast and the four baselines. No
+test is registered.
 They describe the counts, not the stated probability that the primary score reads; no
 registered analysis describes the calibration of that probability (Section 6).
 
-**Template (labeled: descriptive diagnostics; Figure 5).**
+**Template (labeled: descriptive diagnostics; Figure 5).** The live forecasts have a table of
+their own (Section 7, G6); quote it beside the batches' numbers, never pooled with them: "On the
+live forecasts the share that fails the number test was [n_test_fail_live, claude-opus-5-5] for
+`claude-opus-5-5` ([N_answers_diag_live, claude-opus-5-5] forecasts), [n_test_fail_live,
+gpt-6.1-sol] for `gpt-6.1-sol` ([N_answers_diag_live, gpt-6.1-sol]) and [n_test_fail_live, official]
+for the official forecast."
 
 > Figure 5 describes the calibration of the count forecasts at M≥5, for each forecaster's
 > nine quantiles rebuilt as in Supplement Section S7. The number test asks, cell by cell,
@@ -1800,9 +1806,12 @@ a decision rule; each decides which placeholder can be filled without a new comp
   `warnings` column of the per-sample table.
 - G5. S3, S4 and S5 superiority rows hold the mean, the one-sided upper bound and a p-value,
   and no lower bound, so they have no two-sided interval.
-- G6. The diagnostics cover the three models tested on batches, the official forecast and
-  the baselines. There are none for `gpt-6.1-sol`, for `claude-sonnet-4-6` or for the
-  prospective answers.
+- G6 (closed for the prospective answers by Supplement Section S3, entry 14). The diagnostics
+  table covers the three models tested on batches, the official forecast and the baselines; the
+  live diagnostics table (`confirmatory_diagnostics_live_*`; `sensitivity.live_diagnostics`) covers
+  `claude-opus-5-5` and `gpt-6.1-sol` on the prospective cells of test B and S2, with the official
+  forecast and the baselines on the cells of either. There are none for `claude-sonnet-4-6` or for
+  the retrospective `gpt-6.1-sol`.
 - G7. Several counts in the templates are descriptive and have no named output: the
   sequences with an M≥5 earthquake in a scored window, the first-day cells of a prospective
   set, the share of stated probabilities at or below the clip, the number of M≥6
@@ -1819,8 +1828,8 @@ the main table (`confirmatory_<snapshot>.csv`; `confirmatory.report` and
 `confirmatory.secondary`), the live table (`confirmatory_live_*`;
 `confirmatory.live_report`), the sensitivity table (`confirmatory_sensitivity_*`;
 `laf.sensitivity`), the scoring table (`confirmatory_scoring_*`;
-`sensitivity.scoring_variants`), the diagnostics table (`confirmatory_diagnostics_*`;
-`sensitivity.diagnostics`), the influence table (`confirmatory_influence_*`;
+`sensitivity.scoring_variants`), the diagnostics table (`confirmatory_diagnostics_<snapshot>.csv`;
+`sensitivity.diagnostics`; for the live forecasts `confirmatory_diagnostics_live_*`), the influence table (`confirmatory_influence_*`;
 `confirmatory.influence`), the invalid tables (`confirmatory_invalid_*` and
 `confirmatory_invalid_cells_*`), the failures table (`confirmatory_failures_*`), the
 timeliness table (`confirmatory_timeliness_*`; `live_scores.timeliness`), the descriptive
@@ -1898,6 +1907,7 @@ quantity; the entry says what it can be counted from.
 | Placeholder | What it is | Supplied by |
 |---|---|---|
 | [n_test_fail, forecaster], [pit_ks, forecaster], [above_q975, forecaster], [ig_per_quake, forecaster], [floor_binds, 1e-6, forecaster], [N_answers_diag, forecaster] | per forecaster's M≥5 count quantiles: share failing the number test, largest distance of the PIT from uniform, forecasts with the observed count above the 97.5% quantile, information gain per earthquake over the official forecast, share where the floor binds, forecasts counted | diagnostics table (`n_test_fail`, `pit_ks`, `above_q975`, `ig_per_quake`, `floor_1e-06_binds`, `answers`) |
+| [n_test_fail_live, forecaster], [N_answers_diag_live, forecaster] | the same for the live forecasts, on the prospective cells of test B and S2 | live diagnostics table (`confirmatory_diagnostics_live_*`), row by `forecaster` |
 | [N_quakes_diag, forecaster] | M≥5 earthquakes counted in the gain per earthquake | no named output; computed inside `sensitivity.diagnostics` and not written |
 | PIT histogram shape (the pattern chosen in 3.12) | read from Figure 5a | the per-cell PIT values of `sensitivity.diagnostics` (not written to the table) |
 | [N_answers, model, arm]; [N_answer_windows, model, arm], [N_invalid, model, arm], [invalid_rate, model, arm], [N_invalid_whole, model, arm] | whole answers; then, in forecasts of a window (one answer, one window, so up to three per answer): all of them, those invalid for the primary score, their rate, and those invalid by the whole answer, per model and arm (retrospective, prospective; `v3B` as its own prompt) | invalid table (`sensitivity.invalid_rates`, counts by `status` and `invalid_rate`), which follows the whole-answer rule; for the primary score, invalid cells table (`invalid`, beside `invalid_whole_answer`) for the registered prompt in the retrospective arm; for `v3B` and for the prospective arm, no named output: the `valid5` column of the per-sample tables (`d2.analyze`, `live_scores.live_samples`) |

@@ -890,6 +890,13 @@ def main(argv: list[str] | None = None) -> None:
             wl.to_csv(path, index=False, lineterminator="\n")
             print(wl.round(3).to_string(index=False))
             print(f"-> {path}")
+            from laf.sensitivity import live_diagnostics
+
+            path = Path("results") / f"confirmatory_diagnostics_live_{a.snapshot}.csv"
+            live_diagnostics(a.live, tables, bp["pro"], a.data_dir).to_csv(
+                path, index=False, lineterminator="\n"
+            )
+            print(f"-> {path}")
             path = Path("results") / f"confirmatory_live_{a.snapshot}.csv"
             lv.to_csv(path, index=False, lineterminator="\n")
             # S3/S4, the assay and the informative estimand for Opus 5.5 and gpt-6.1-sol now come
@@ -1114,6 +1121,11 @@ def main(argv: list[str] | None = None) -> None:
 
             wl = with_live(samples, s2d, scored, a.live, lt, a.data_dir, elapsed, start, None)
             print(wl.round(3).to_string(index=False))
+            from laf.sensitivity import live_diagnostics
+
+            print(
+                live_diagnostics(a.live, lt, bp["pro"], a.data_dir).round(3).to_string(index=False)
+            )
         from laf.sensitivity import extras
 
         lost = pd.concat([attrition.retrospective(samples, tables, tested, sets), *dry_lost])
