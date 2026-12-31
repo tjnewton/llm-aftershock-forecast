@@ -181,18 +181,19 @@ the candidates in Section 2.2: 7 of the 11 registered sequences, the 39 and 3 fr
 adaptation experiments. Every other sequence is *confirmatory*: exposure of outcomes, not of
 inputs, makes a sequence development data.
 
-The protocol for the confirmatory stage was frozen as a pre-registration at the commit tagged
-`prereg-v2` (commit `ba1eced2`, 15:55 UTC on 3 December 2026) and registered the same day on
-the Open Science Framework [@Newton_2026] (Supplement Section S1). The frozen material includes
-the prompt templates, the analysis code, the candidate sequences with their forecast items, and
-the baseline forecasts. Before the freeze, no confirmatory forecast was scored; the protocol
-lists the prior exposures to confirmatory data, which Supplement Section S1 gives in full. The
-code writes outcome counts of confirmatory sequences as nulls until the freeze tag exists, a
-second tag records the end of the prospective arm and 90 days have passed since then (Section
-2.9). No confirmatory score or test was computed before that date. Every change
-after the freeze is listed in Supplement Section S3, in three groups: departures from the protocol,
-readings of points it leaves open, and analyses it promises that were programmed later. Only the
-first group is called a deviation in this paper.
+The protocol for the confirmatory stage was frozen as a pre-registration at the commit
+tagged `prereg-v2` (commit `ba1eced2`, 15:55 UTC on 3 December 2026) and registered the same
+day on the Open Science Framework [@Newton_2026] (Supplement Section S1). The frozen
+material includes the prompt templates, the analysis code, the candidate sequences with
+their forecast items, and the baseline forecasts. Before the freeze, no confirmatory
+forecast was scored; the protocol lists the prior exposures to confirmatory data, which
+Supplement Section S1 gives in full. The code writes outcome counts of confirmatory
+sequences as nulls until the freeze tag exists, a second tag records the end of the
+prospective arm and 90 days have passed since then (Section 2.9). No confirmatory score or
+test was computed before that date. Every change after the freeze is listed in Supplement
+Section S3, in two groups: departures from the protocol or from what the frozen code would
+have done, which this paper calls deviations, and readings of points that the protocol
+leaves open.
 
 ### 2.2 Sequences
 

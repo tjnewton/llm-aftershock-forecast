@@ -106,11 +106,13 @@ this section S1 to S5 name the protocol's tests, not sections of this supplement
 order of the log. Each entry was made before any confirmatory outcome was unsealed. No prompt, item
 or sealed forecast was changed. The score, margin and bound of test A are as registered; two
 readings in entry 4 and the outcome fetch in entry 10 can touch its cells or answers, and are marked
-there. The entries are in three groups: departures from the protocol, readings of the protocol where
-it leaves a point open, and analyses that the protocol promises and that were programmed after the
-freeze. Only the first group is what this paper calls deviations. One entry, a look at collected
-data that changed nothing, stands by itself at the end. An entry that holds matter of more than one
-group stands in the strictest of them.
+there. The entries are in two groups: departures from the protocol, which are what this paper calls
+deviations, and readings of points that the protocol leaves open, among them the choices made in
+programming an analysis that the protocol promises. A change to what the frozen code would have done
+with a forecast, an answer or an outcome also counts as a departure, even where it follows the
+protocol's text; code that only adds a promised analysis does not. An entry that holds matter of
+both groups stands among the departures. One entry, a look at collected data that changed nothing,
+stands by itself at the end.
 
 **Departures from the protocol**
 
@@ -148,7 +150,7 @@ part, against a registered text:
   although the protocol says that missed items are "never backfilled". By the date of the entry it
   had not happened;
 - the live ETAS refit always takes its minimum magnitude from the date rule, where the registered
-  design takes it from the official version;
+  design takes it from the official version; this touches only the comparisons with ETAS;
 - of a live forecast without a baselines record, which the frozen code would have skipped whole, the
   forecast on our own windows is still not scored, although the protocol says that every released
   forecast is. Its forecast on the official windows is scored (entry 9).
@@ -171,15 +173,17 @@ from M5.6 to M5.3, the detector issued a second "first" forecast on day 10 (the 
 from its log and the code). Such an extra forecast does not count in test B or S2 to S5; it is
 listed, and an added row gives test B with it included. The rule holds for every later case of the
 kind. Effect: one live forecast that was on time, and that the frozen code would have counted, is
-left out. *Here because the choice was made after the forecast was issued and knowing that it was on
-time, although no answer, score or outcome was looked at.*
+left out. *Here because it leaves out a forecast that the frozen code would have counted, a choice
+made after the forecast was issued and knowing that it was on time, although no answer, score or
+outcome was looked at.*
 
 **Entry 8, 30 December 2026, 11:34.** The code for entry 7 and for one reading of entry 4. A live
 cell whose official version is rejected later by the event check is now scored against the
 probability which that version published; the frozen code would have dropped it without listing it.
 If that version's own product cannot be read, the cell is still left out, now listed with that
 reason. A forecast is extra if the registered schedule, applied to the sequence's own forecasts,
-does not pick it and an earlier one had another mainshock magnitude. Effect: no number has been
+does not pick it and an earlier one had another mainshock magnitude; a first forecast that came
+late, or one after a revision that fills an empty target day, counts. Effect: no number has been
 computed, but the first rule already bears on the four earlier forecasts of entry 7's sequence,
 which the frozen code would drop. *Here because it changes which live cells the frozen code would
 have scored.*
@@ -207,12 +211,12 @@ its slot and an extra forecast has a row of its own. Effect: none on any number 
 because the new outcome fetch does what the protocol says but changes what the frozen code would
 have done; the rest are promised pieces with choices that the protocol leaves open.*
 
-**Entry 12, 31 December 2026, 12:20.** The sensitivity and scoring rows with test B's prospective
-answers, with four readings (for example, the margins of 0.05 and 0.10 have no row, because test B
-carries no verdict). The diagnostics of the count quantiles, which the protocol also lists (how
-often the log floor binds, the cells above the 97.5% quantile, N-test, PIT, information gain), still
-cover the retrospective batches only. Effect: none on any number so far. *Here because of that gap.
-Once the diagnostics are built for the prospective answers, this entry becomes a reading.*
+**Entry 12, 31 December 2026, 12:20.** The sensitivity and scoring rows with the prospective answers
+of test B and S2, with four readings (for example, the margins of 0.05 and 0.10 have no row, because
+test B carries no verdict). The diagnostics of the count quantiles, which the protocol also lists
+(how often the log floor binds, the cells above the 97.5% quantile, N-test, PIT, information gain),
+still cover the retrospective batches only. Effect: none on any number so far. *Here because of that
+gap. Once the diagnostics are built for the prospective answers, this entry becomes a reading.*
 
 **Entry 13, 31 December 2026, 12:29.** Four sensitivity analyses of test B's prospective part, for
 which the protocol does not say how they apply to a live forecast. In the non-overlapping subset a
@@ -223,7 +227,7 @@ protocol says that test B resamples its two parts separately; in this row they a
 the six rows of the count score, the one with full distributions, nine quantiles of the live ETAS
 refit stand in for the simulated histogram that the protocol names; this can change only the penalty
 of an invalid answer. A forecast without its baselines record is left out of all six. Effect: none
-on any number so far. *Here because of the last two points; the first two are readings.*
+on any number so far. *Here because of the last two analyses; the first two are readings.*
 
 **Readings of the protocol**
 
@@ -232,11 +236,6 @@ reason for each; scheduled forecasts never issued are listed apart, and a live c
 also when its forecast was not on time or was an extra one. Effect: none on any score. *Here because
 the protocol asks that the attrition of sequences be reported and that late, missed and failed live
 items be listed, but does not say how lost cells are counted.*
-
-**Promised analyses, programmed after the freeze**
-
-No entry holds only this. The promised analyses in entries 10 to 13 all needed choices that the
-protocol leaves open, or more, and stand above.
 
 **Neither a change nor a reading**
 
