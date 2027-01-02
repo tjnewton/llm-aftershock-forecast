@@ -29,7 +29,9 @@ design, docs/reviews/mock-review-design.md, finding 20): scoring rare events (Se
 Brehmer_2023, Brehmer_2024, Nandan_2019); operational and pseudo-prospective evaluation
 (Savran_2020, Mizrahi_2024, Omi_2013); three-arm non-inferiority designs (Pigeot_2003); LLM
 forecasting and numerical distributions (Halawi_2024, Schoenegger_2024, Gruver_2023,
-Requeima_2024, Paleka_2025). They are cited in the text only once read.
+Requeima_2024, Paleka_2025). They are cited in the text only once read. The works added for
+Supplement Section S12 are cited for what their abstracts state (docs/reviews/
+referee-round-citations.md and literature-refresh.md); their full texts were not read.
 
 The mock review's design findings were decided by the author (docs/preregistration-v2.md,
 decisions 32 to 44: primary score, margin, negative controls, invalid-answer rule). Sections
@@ -112,10 +114,14 @@ task, yet they have read much of the seismological literature and can be asked f
 in plain language. There is evidence that they hold quantitative knowledge about earthquakes:
 they estimate shaking intensity from reports and descriptions of an event [@Mousavi_2024;
 @Li_2025]. Outside seismology, they are now scored as probabilistic forecasters against human
-forecasters and betting markets [@Karger_2024; @Ding_2026]. A member of the public can consult
+forecasters and betting markets [@Karger_2024; @Ding_2026]. In early tests on tropical cyclones and
+an epidemic they mostly did not beat simple or trained baselines [@Yu_2026; @Ghewari_2026;
+@Schmid_2026]. A member of the public can consult
 one within minutes of an earthquake, whether or not an official forecast exists for it. To my
 knowledge, no study has scored the aftershock forecasts of a general-purpose LLM with proper
 scoring rules against an operational forecast (the search is logged in the project repository).
+Supplement Section S12 places the study among related work, including transformers trained on
+earthquake catalogs, which are a different tool.
 
 A fair test of that kind has to solve four problems, and each has undone evaluations before.
 
@@ -219,7 +225,7 @@ The primary set for each model is the candidates with a mainshock of M≥5 in th
 period (Section 2.5); a secondary set holds M4.0–4.9 mainshocks located by United States
 regional networks. Magnitudes are those of the frozen snapshot, or those at first detection in
 the prospective arm. A sequence without a valid official forecast or a scorable cell drops out;
-that attrition is reported. The primary model's set is narrow in region, depth and magnitude
+that attrition is reported. The primary model's set is narrow in region and magnitude
 (Section 4.1).
 
 ### 2.3 Official forecasts, issue times and cells
@@ -573,7 +579,8 @@ These hold whatever the results are.
   against +0.017 under the adopted rule. The earlier rule is a registered sensitivity analysis.
 - **A few sequences decide.** The result turns on the sequences with M≥5 aftershocks. In
   development two of 39 sequences carried the primary model's mean, and without them it was
-  negative.
+  negative. Likewise, when forecasts of a tail are
+  compared, the effective sample size is the number of exceedances [@Coelho_2026].
 - **Small samples and rare events.** The secondary comparisons on about 33 and 23 sequences
   carry no verdict: there the bound's size is not controlled (Section 2.8), and a sample that
   small cannot rule out a deficit that shows only when a rare large aftershock occurs.
@@ -597,7 +604,8 @@ These hold whatever the results are.
   network and magnitude type; they use no outcome.
 - **Contamination.** In the retrospective arm, cleanliness rests on the cutoffs that the
   vendors document (for the primary model a "knowledge cutoff") and a three-month buffer, and a
-  model's effective cutoff can differ from the documented one [@Cheng_2024]. No recall probe
+  model's effective cutoff can differ from the documented one [@Cheng_2024], and a
+  stated cutoff does not certify a test as free of leaks [@Qian_2026]. No recall probe
   was run on the confirmatory mainshocks. Of the primary model's 89 sequences, only the 62 that
   predate its public release can have been in material published before the model existed. The
   difference between them and the 27 after the release is reported with its 90% interval; the
@@ -627,8 +635,9 @@ These hold whatever the results are.
   (Section 2.7).
 - **Two forecasts in one answer.** An answer's stated probability and its nine quantiles can
   disagree, and in development they did, at some magnitude, in 17% of the primary model's
-  answers and in 85% of two other models' (Supplement Section S11). The primary score reads
-  the probability.
+  answers and in 85% of two other models' (Supplement Section S11). Language
+  models' probabilities for related events are often incoherent too [@Zhu_2024; @Yuan_2026]. The
+  primary score reads the probability.
 - **Wording.** A change of prompt moved one model's count forecasts in development (Supplement
   Section S11). The paraphrase check runs for two models only and keeps the structure, the
   order of the requested numbers and the answer schema.
@@ -642,7 +651,8 @@ These hold whatever the results are.
   time. For sequences added after the candidate list was built, only the backward-looking half
   of the rule applies, so a sequence later followed by a larger event nearby stays in.
 - **Reproducibility of the models.** The primary model is withdrawn by its vendor in April
-  2027; its answers are archived, but they cannot be regenerated. Only its identifier carries a
+  2027; its answers are archived, but they cannot be regenerated, a common fate of studies that use
+  closed models [@Dong_2026]. Only its identifier carries a
   date: for the others the logged model name shows a redirect to another model, not a silent
   update under the same name. Reasoning settings differ between models.
 - **One host.** The prospective arm ran on a single machine. Forecasts missed during outages
