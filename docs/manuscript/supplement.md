@@ -741,4 +741,102 @@ in full there. They hold whatever the results are.
   order (for `claude-opus-5-5` the matched item before the strict one), so forecasts missed for
   budget fall in busy months (their count is in Section 4.1).
 
+## S12 Related work
+
+The introduction names the work this study rests on. This section places it among its neighbors.
+Several of the works cited are preprints.
+
+**Forecasting aftershocks.** Public forecasts of aftershocks are older than the operational system
+tested here: daily maps of the chance of shaking were computed for California two decades ago
+[@Gerstenberger_2005], and automatic aftershock forecasts have been tested on real-time data in
+Japan [@Omi_2016]. The chance that an earthquake is followed by a larger one was estimated for
+southern California by @Jones_1985, and @Reasenberg_1999 measured worldwide how often large
+earthquakes have foreshocks. Forecasts need no model of triggering at all: one alternative takes the
+outcomes of similar past sequences as the forecast [@van_der_Elst_2018]. ETAS models have been run
+during a sequence [@Milner_2020], and prospective tests exist for Italy [@Taroni_2018] and, over a
+decade of next-day forecasts, for California [@Bayona_2026]. USGS scientists
+have evaluated their public ETAS forecasts for one sequence [@van_der_Elst_2022] and, in a meeting
+abstract, simulated forecasts from a prototype ETAS system [@Schneider_2025_SSA]. Two known difficulties matter here. Small events are missing from the catalog
+in the first hours after a large shock, which hampers early forecasts [@Lippiello_2019], and errors
+in magnitudes carry over into rate estimates, forecasts and their evaluation [@Werner_2008]. How
+many aftershocks a mainshock has varies with its depth and tectonic setting
+[@Dascher_Cousineau_2020]; the primary test's set comes mostly from two regions (Section 4.1). My
+rule for leaving out foreshocks and aftershocks of larger events is a simple window in time and
+distance; methods that link events by their distance in space, time and magnitude exist
+[@Zaliapin_2013].
+
+**Models trained on earthquake catalogs.** Neural models that learn from catalogs are a separate
+line of work from this study, and their names can mislead. QuakeGPT is a transformer trained on
+simulated catalogs, not a general-purpose language model [@Rundle_2024; @Nanjo_2026]. Pretrained
+models for time series have been applied to earthquake activity in Southern California
+[@Jafari_2024], and QuakeZero is a network trained on earthquake sequences from other regions to
+estimate ETAS parameters [@Selberg_2026]. Whether such models beat ETAS depends on the data and on
+the benchmark. One neural model and ETAS did about equally well above M3, and the neural model did
+better when smaller events were included [@Stockman_2023]. Outside seismology, much of the reported
+lead of neural models over classical self-exciting ones, the family ETAS belongs to, closes once the
+classical models are made flexible [@Mehrtens_2026]. In one careful re-evaluation of sparse
+earthquake counts, the network's remaining gain over a linear model came from a single cell and week
+out of 4,420 [@Igilik_2026], the same dependence on a few events that limits the present study.
+
+**Language models in seismology.** Language models have been adapted to read seismic waveforms
+[@Wang_2025; @Blanco_2026] and built into agents that fetch seismic data [@Hill_2026] or run hazard
+calculations [@Vemula_2026]. SeisLM, despite its name, is trained on waveforms and not on text
+[@Liu_2024]. None of these works forecasts aftershocks.
+
+**Language models as forecasters.** In an early tournament, GPT-4 was clearly less accurate than the
+median of the human crowd [@Schoenegger_2023]; later systems with retrieval came close to the crowd
+[@Halawi_2024], and so did the combined forecasts of several models [@Schoenegger_2024]. Benchmarks
+now draw on news and open questions as they arise [@Dai_2024; @Yang_2025]. Where a simple or a
+trained baseline is at hand, the results are more sober. Prompted models did worse than simple
+models built for the task on time series [@Park_2025], and in three published methods built around a
+language model, removing or replacing it did no harm [@Tan_2024]. For tropical cyclones, models
+without task-specific training added no measurable skill to fixed combinations of the available
+guidance [@Yu_2026], and for the rapid strengthening of storms they had some skill, but less than a
+trained model [@Ghewari_2026]. In a prospective evaluation during an epidemic, 3 of 13
+configurations beat a forecast of no change one week ahead [@Schmid_2026]. A model trained on
+epidemic data did better than existing models [@Du_2025], but that is a model trained for its task.
+The present study asks the same question for aftershocks, and its baselines play the same part.
+
+**Stated probabilities and ranges.** Language models can express a numerical forecast in text
+[@Gruver_2023; @Requeima_2024], but the ranges they state tend to be too narrow: none of 11 models
+reached the stated coverage in one benchmark [@Qin_2026], and in another study 95% intervals held
+the true value 9% to 44% of the time [@Hobor_2026]. Their probabilities for related events are often
+incoherent [@Zhu_2024; @Yuan_2026], such incoherence goes with worse forecasts [@Paleka_2024], and
+simple ways of forcing them to agree can cost accuracy [@Yuan_2026]. In this study the stated
+probability and the nine quantiles are scored separately, and how often they disagree is reported
+(Section 4.1). Answers also depend on formatting [@Sclar_2023], on a required output format
+[@Tam_2024] and on the one prompt chosen [@Mizrahi_2024_multiprompt].
+
+**Contamination.** Several ways of testing a model on past events have been examined. Telling a
+model to ignore what it learned after a date does not work reliably [@Li_2026_ignorance;
+@Gao_2025_rewind]. Better recall of similar past events goes with lower errors on prediction markets
+that have been resolved [@Bhaskara_2026]. Models built to hold no memory of the test period can
+still score above chance from dates alone, so chance is the wrong yardstick for a leak
+[@Arunkumar_2026]. The documented cutoff is itself uncertain: it can be estimated from a model's
+answers [@Pezik_2025], and a model's own account of what it knows is unreliable, in both directions
+[@Qian_2026]. Running an agent's web searches again after a question has closed can leak the answer
+[@Tao_2026], the counterpart of showing a forecaster today's catalog. @Paleka_2025 review these and
+other pitfalls. An audit of forecasts for Phase 3 cancer trials recommends probing recall directly
+and reporting skill on outcomes dated after each model's cutoff [@Fezzi_2026]. This study does the
+second, with a buffer (Section 2.5), but no recall probe was run on its confirmatory mainshocks
+(Section 4.1); only the prospective arm needs neither.
+
+**Registration, error bars and reproducibility.** Pre-registration has been proposed for natural
+language processing [@van_Miltenburg_2021] and for predictive modeling [@Hofman_2023]. One proposal
+is to run the registered analysis on the first eligible model released afterward [@Thomas_2026]; my
+prospective arm fixes the models and waits for new earthquakes instead. Calls for error bars on
+evaluations of language models [@Miller_2024], and for equivalence tests with a margin set in
+advance when training methods are compared [@Knopov_2026], point the same way as Section 2.8. So
+does the finding that, when forecasts of a tail are compared, the number of exceedances is the
+effective sample size [@Coelho_2026]. Models served by a vendor change [@Chen_2023] and are
+withdrawn: among papers in computational linguistics that used closed models, 71.6% used at least
+one version that has since been deprecated, and a third used one already shut down [@Dong_2026]. In
+one registered study, identical requests repeated the next day agreed in 78% of cases
+[@Zhu_2026_unstable], and of 50 findings tested again on later models, 22 no longer held
+[@Queen_2026]. Others have argued against closed models in research for such reasons, or asked that
+their use be justified [@Ollion_2024; @Palmer_2023]. My justification is that closed models, asked
+without tools, are the closest I can test to what the public consults. The cost is that the result
+belongs to the models as they were served, and the archived answers are the only record of them
+(Section 4.1).
+
 ## References
