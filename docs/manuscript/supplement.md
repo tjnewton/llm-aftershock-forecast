@@ -754,9 +754,9 @@ southern California by @Jones_1985, and @Reasenberg_1999 measured worldwide how 
 earthquakes have foreshocks. Forecasts need no model of triggering at all: one alternative takes the
 outcomes of similar past sequences as the forecast [@van_der_Elst_2018]. ETAS models have been run
 during a sequence [@Milner_2020], and prospective tests exist for Italy [@Taroni_2018] and, over a
-decade of next-day forecasts, for California [@Bayona_2026]. USGS scientists have begun to evaluate
-the performance of their own aftershock forecasts, so far in a meeting abstract
-[@Schneider_2025_SSA]. Two known difficulties matter here. Small events are missing from the catalog
+decade of next-day forecasts, for California [@Bayona_2026]. USGS scientists
+have evaluated their public ETAS forecasts for one sequence [@van_der_Elst_2022] and, in a meeting
+abstract, simulated forecasts from a prototype ETAS system [@Schneider_2025_SSA]. Two known difficulties matter here. Small events are missing from the catalog
 in the first hours after a large shock, which hampers early forecasts [@Lippiello_2019], and errors
 in magnitudes carry over into rate estimates, forecasts and their evaluation [@Werner_2008]. How
 many aftershocks a mainshock has varies with its depth and tectonic setting
